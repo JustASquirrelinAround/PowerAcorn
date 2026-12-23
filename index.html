@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=14">
+  <link rel="stylesheet" href="site/style.css?v=15">
   <script src="site/page.js?v=14" defer></script>
 </head>
 <body>
@@ -185,7 +185,7 @@
           <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
         </div>
         <div role="status" class="message"></div>
-        <p>To update, run the same command while the power is stable. <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">Back up your settings and NUT configuration</a> first. Your password, settings and shutdown switches stay in place.</p>
+        <p>To update, wait for stable power and <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">back up your settings and NUT configuration</a>. From Build 28, sign in and select <strong>Update available</strong> below the version number, then run <code>sudo poweracorn -up</code> on the server. It waits if any UPS is on battery. For Build 27 and earlier, run the command above once. Your password, settings and shutdown switches stay in place.</p>
         <ol>
           <li><h3>Run the command</h3>Open a terminal on the Linux computer or connect over SSH. The installer finds the right release for x64 or ARM64 and checks its signature.</li>
           <li><h3>Open the dashboard</h3>On first install, choose an administrator password. Open the printed HTTPS address on your network and compare the certificate fingerprint with the one in the terminal.</li>
