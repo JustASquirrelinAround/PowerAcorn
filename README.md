@@ -2,6 +2,8 @@
 
 > **PowerAcorn is in beta.**
 
+[Project website](https://justasquirrelinaround.github.io/PowerAcorn/) · [Screenshots](https://justasquirrelinaround.github.io/PowerAcorn/#screenshots) · [Installation guide](INSTALL.md)
+
 PowerAcorn is a browser dashboard for [Network UPS Tools (NUT)](https://networkupstools.org/), the software many Linux systems use to monitor an uninterruptible power supply (UPS).
 
 Setting up NUT by hand usually means choosing a driver, editing several files and checking the readings from the command line. PowerAcorn walks you through that in your browser. Connect a supported UPS by USB, give it a name and review the driver PowerAcorn found. When you confirm, PowerAcorn backs up the original settings, configures NUT and checks for live readings. If setup fails, it tries to restore the previous settings and tells you if you need to finish recovery.

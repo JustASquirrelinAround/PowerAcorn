@@ -21,6 +21,10 @@ Keep source code and development history in PowerAcorn-Dev. This repository hold
 - [ ] If a file changes, repeat verification and testing before requesting approval.
 - [ ] Compare `install.sh` on the release repository’s main branch with the output of `packaging/public-installer.sh` in Dev. Verify the pinned key against the release signer. Only publish once all signed files are available together.
 
+## Publish website changes
+
+GitHub Pages serves [the project website](https://justasquirrelinaround.github.io/PowerAcorn/) from the root of `gh-pages`. Keep the site files in `main`. When the website changes, preview the repository under `/PowerAcorn/`, check the gallery and Copy button, then fast-forward `gh-pages` to the reviewed commit with `git push origin main:gh-pages`. Check the Pages deployment and the public URL. Publishing the website does not publish a new PowerAcorn release.
+
 ## Publish the release
 
 - [ ] Review repository history, metadata and screenshots for private information. Confirm a working private vulnerability reporting channel, supported versions, release terms and a trusted way to verify the signing key.
