@@ -75,8 +75,8 @@ These examples use simulated UPS readings.
 [Setup checklist](screenshots/setup-checklist.png) · [Server protection](screenshots/system-shutdown.png) · [Battery health](screenshots/battery-health.png) · [Events](screenshots/history-events.png) · [Outages](screenshots/history-outages.png) · [Shutdown history](screenshots/history-shutdowns.png)
 
 <p>
-  <img src="screenshots/monitor-dark.png" alt="UPS monitor in the dark theme on a tablet" width="480">
-  <img src="screenshots/monitor-phone.png" alt="UPS monitor in the dark theme on a phone" width="240">
+  <img src="screenshots/monitor-tablet-dark.png" alt="UPS monitor in the dark theme on a tablet" width="480">
+  <img src="screenshots/monitor-phone-dark.png" alt="UPS monitor in the dark theme on a phone" width="240">
 </p>
 
 ## Help and licensing

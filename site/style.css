@@ -47,6 +47,10 @@ header { border-bottom: 1px solid #285048 }
 nav { gap: clamp(1.3rem, 3vw, 2.6rem); margin-left: auto }
 nav a, .github { font-size: .96rem; font-weight: 550 }
 nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration: underline }
+.theme { display: flex; align-items: center; gap: .5rem; margin-left: 1.2rem; padding: 0 .7rem; border-color: #41645d; color: #f0faf6; font-size: .9rem }
+.theme:hover { background: #205448 }
+.theme[aria-pressed=true] { background: #1f5446; border-color: var(--mint); color: var(--mint) }
+.theme svg { width: 1.1rem; height: 1.1rem }
 .bar .github { margin-left: 1.2rem; gap: .58rem }
 .github::before { content: ""; height: 1.4rem; width: 1px; background: #41645d; margin-right: 1.5rem }
 .github svg:last-child { width: 1rem }
@@ -60,7 +64,15 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 
 /* Outage example. With JavaScript the whole hero stays on screen while the
    page scrolls past the .track spacer, and scroll progress picks the step. */
-.hero { border-bottom: 3px solid #5dbb97 }
+.hero { position: relative; isolation: isolate; border-bottom: 3px solid #5dbb97 }
+/* Texture: faint rows of the mains waveform. It moves with the page while
+   the scene stays pinned, so scrolling stays visible. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 72% 30%, #12463b 0, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='36'%3E%3Cpath d='M0 18c20 0 20-11 40-11s20 22 40 22 20-11 40-11 20-11 40-11' fill='none' stroke='%238cedc8' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, #000, #0009 60%, #0004);
+  mask-image: linear-gradient(to bottom, #000, #0009 60%, #0004) }
 .scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5%; align-items: center; padding-block: 2.5rem }
 .scene h1 { font-size: clamp(2.3rem, 3.5vw, 3.2rem) }
 .intro { padding-block: 1rem }
@@ -84,7 +96,7 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .ups-stats div:first-child { padding-left: 0; border: 0 }
 .ups-stats span { color: #4b6560; font-size: .78rem }
 .ups-stats b { font-size: 1.6rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
-.ups-stats i { height: 5px; margin-top: .35rem; border-radius: 3px; background: linear-gradient(to right, var(--accent) calc(var(--value) * 100%), #c8d6d2 0) }
+.ups-stats i { height: 5px; margin-top: .35rem; border-radius: 3px; background: linear-gradient(to right, #00745b calc(var(--value) * 100%), #c8d6d2 0) }
 
 /* The ruler is the outage in order. Each device sits at its trigger. */
 .ruler { grid-area: ruler; position: relative; list-style: none; margin: 0; padding: 0; --line: 4px }
@@ -138,7 +150,12 @@ summary:hover, details[open] summary, summary svg { color: var(--accent) }
 .views a:hover, .views a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--pale) }
 .screen { display: block; background: var(--shade); border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; box-shadow: 0 12px 32px #09272212; cursor: zoom-in }
 .screen img { display: block; width: 100%; height: auto; aspect-ratio: 1280/950; object-fit: contain; background: #eaf1f0; object-position: top }
-.screen.portrait img { object-position: center; background: #132425 }
+/* Phone and tablet screenshots are tall. Show them at a readable width and
+   let them scroll inside the same frame as the desktop views. */
+.screen.portrait { aspect-ratio: 1280 / 950; overflow-y: auto; overscroll-behavior: contain; background: var(--shade); padding: 1.2rem 0 }
+.screen.portrait img { aspect-ratio: auto; height: auto; margin-inline: auto; border-radius: .9rem; border: 1px solid var(--line); background: none }
+.screen.phone img { width: min(19rem, 62%) }
+.screen.tablet img { width: min(30rem, 80%) }
 figcaption, .controls, dialog > div:first-child, .command, .command button { display: flex; align-items: center; gap: .6rem }
 figcaption { justify-content: space-between; font-size: .89rem; color: var(--muted); min-height: 3.5rem; padding-top: .6rem }
 .controls { gap: .15rem; font-variant-numeric: tabular-nums }
@@ -156,7 +173,7 @@ dialog button { padding-inline: .8rem; border-color: var(--line) }
 dialog img { display: block; margin: auto; max-width: 100% }
 @media (max-width: 54rem) {
   dialog img { max-width: none }
-  dialog img[src$="monitor-phone.png"] { max-width: 100% }
+  dialog img[src*="monitor-phone"] { max-width: 100% }
 }
 
 .install { padding-block: var(--space); background: var(--shade) }
@@ -176,8 +193,22 @@ code { user-select: all; overflow-wrap: anywhere; font: 1rem/1.65 ui-monospace, 
 footer .wrap { flex-wrap: wrap; gap: 1.2rem 2rem; justify-content: space-between; padding-block: 2.2rem; font-size: .92rem }
 footer a { color: #b2f1db }
 
+/* Dark theme: chosen with the header button, or from the system setting
+   when no choice is saved. */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #101d20;
+  --ink: #edf8f5;
+  --muted: #afc7c2;
+  --line: #38504f;
+  --accent: #81e0c1;
+  --shade: #1a2c2f;
+  --pale: #234940;
+  --panel: #101d20;
+}
+:root[data-theme=dark] .command { border: 1px solid #48756b }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme=light]) {
     color-scheme: dark;
     --paper: #101d20;
     --ink: #edf8f5;
@@ -188,7 +219,7 @@ footer a { color: #b2f1db }
     --pale: #234940;
     --panel: #101d20;
   }
-  .command { border: 1px solid #48756b }
+  :root:not([data-theme=light]) .command { border: 1px solid #48756b }
 }
 @media (max-width: 68rem) {
   .wrap { width: 91% }
@@ -213,6 +244,9 @@ footer a { color: #b2f1db }
   .brand { font-size: 1.25rem }
   .brand svg { width: 1.55rem }
   .bar .github { margin-left: auto }
+  .theme { margin-left: auto; min-width: 44px; justify-content: center; padding: 0 }
+  .theme + .github { margin-left: .6rem }
+  .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
   nav { order: 1; width: 100%; justify-content: space-between; gap: .3rem }
   nav a, .github { font-size: .9rem }
   .intro { min-height: 0; padding-block: 2.4rem 1rem }
@@ -250,7 +284,8 @@ footer a { color: #b2f1db }
   .js .scene { position: static; min-height: 0 }
   .js .scene .track { display: block; height: 70vh }
   .story small { margin-top: .5rem }
-  .js .pin { position: sticky; top: 0; z-index: 1; background: var(--pine); padding-bottom: .5rem }
+  .js .pin { position: sticky; top: 0; z-index: 1; padding-bottom: .5rem }
+  .js .pin.stuck { background: var(--pine); box-shadow: 0 0 0 100vmax var(--pine), 0 14px 18px -10px #00000080; clip-path: inset(0 -100vmax -2rem) }
   .js .log li:not(.latest) span { display: none }
 
   .actions { gap: .65rem }

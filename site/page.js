@@ -1,8 +1,30 @@
+// Theme: a saved choice wins, otherwise the page follows the system setting.
+const root = document.documentElement;
+const themeButton = document.querySelector('.theme');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (root.dataset.theme || (systemDark.matches ? 'dark' : 'light')) === 'dark';
+function applyTheme() {
+  const dark = isDark();
+  themeButton.setAttribute('aria-pressed', dark);
+  if (links.length) show(links[current]);
+}
+themeButton.hidden = false;
+themeButton.onclick = () => {
+  root.dataset.theme = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('poweracorn.site.theme', root.dataset.theme) } catch {}
+  applyTheme();
+};
+systemDark.addEventListener('change', () => { if (!root.dataset.theme) applyTheme() });
+
+// Each screenshot has a dark version named with a -dark suffix.
+const themed = href => isDark() ? href.replace(/\.png$/, '-dark.png') : href;
+
 const links = [...document.querySelectorAll('.views a')];
 const screenLink = document.querySelector('.screen');
 const screenImage = screenLink.querySelector('img');
 const controls = document.querySelector('.controls');
 const viewer = document.querySelector('dialog');
+const caption = document.querySelector('figcaption > span');
 let current = 0;
 
 function show(link) {
@@ -11,12 +33,15 @@ function show(link) {
   links[current].removeAttribute('aria-current');
   current = links.indexOf(link);
   link.setAttribute('aria-current', 'true');
-  screenLink.href = screenImage.src = link.href;
+  const portrait = link.pathname.match(/monitor-(phone|tablet)\.png$/)?.[1];
+  screenLink.href = screenImage.src = themed(link.href);
   screenImage.alt = link.dataset.alt;
-  screenLink.classList.toggle('portrait', /monitor-(phone|dark)\.png$/.test(link.pathname));
+  screenLink.className = 'screen' + (portrait ? ' portrait ' + portrait : '');
+  screenLink.scrollTop = 0;
+  caption.textContent = portrait ? 'Simulated readings. Scroll to see more.' : 'Simulated UPS readings';
   controls.querySelector('span').textContent = `${current + 1} of ${links.length}`;
   viewer.querySelector('strong').textContent = link.textContent;
-  viewer.querySelector('a').href = link.href;
+  viewer.querySelector('a').href = themed(link.href);
 }
 
 for (const link of links) {
@@ -32,6 +57,7 @@ for (const group of document.querySelectorAll('.choices details')) {
   });
 }
 show(links[0]);
+applyTheme();
 controls.hidden = false;
 controls.querySelector('.prev').onclick = () => show(links[(current + links.length - 1) % links.length]);
 controls.querySelector('.next').onclick = () => show(links[(current + 1) % links.length]);
@@ -136,6 +162,7 @@ function update() {
   const pinned = track.previousElementSibling;
   const top = parseFloat(getComputedStyle(pinned).top) || 0;
   const moved = top + pinned.offsetHeight - track.getBoundingClientRect().top;
+  pinned.classList.toggle('stuck', moved > 0 && moved < track.offsetHeight + pinned.offsetHeight);
   render(Math.min(1, Math.max(0, moved / track.offsetHeight)));
 }
 function queue() {
