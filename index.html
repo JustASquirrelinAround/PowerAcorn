@@ -7,8 +7,8 @@
   <meta name="description" content="Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser.">
   <meta name="theme-color" content="#092722">
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=4">
-  <script src="site/page.js?v=4" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=5">
+  <script src="site/page.js?v=5" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -65,25 +65,28 @@
           <small>Simulated readings</small>
         </div>
         <section class="story" aria-labelledby="outage-title">
-          <h2 id="outage-title">What happens in an outage</h2>
-          <ol class="steps">
-            <li class="current">
-              <h3>Power goes out</h3>
-              <p>The UPS switches to battery and reports 18 minutes of runtime. PowerAcorn emails you. Everything keeps running.</p>
-            </li>
-            <li>
-              <h3>The NAS shuts down</h3>
-              <p>Runtime drops to the 5-minute limit you set for the NAS. PowerAcorn signs in over SSH and runs its shutdown command. The router and server stay on.</p>
-            </li>
-            <li>
-              <h3>The router and server shut down</h3>
-              <p>The UPS reports low battery, the trigger you chose for the router. PowerAcorn sends the router its shutdown command. NUT shuts down the server running PowerAcorn on its own, so this step doesn't depend on PowerAcorn.</p>
-            </li>
-            <li>
-              <h3>Power comes back</h3>
-              <p>The UPS starts recharging. Devices set to turn on when power returns start up again. Others wait for you to press the power button. <strong>History → Shutdowns</strong> lists the result for each device.</p>
-            </li>
-          </ol>
+          <div class="panel">
+            <h2 id="outage-title">What happens in an outage</h2>
+            <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <ol class="steps">
+              <li class="current">
+                <h3>Power goes out</h3>
+                <p>The UPS switches to battery and reports 18 minutes of runtime. PowerAcorn emails you. Everything keeps running.</p>
+              </li>
+              <li>
+                <h3>The NAS shuts down</h3>
+                <p>Runtime drops to the 5-minute limit you set for the NAS. PowerAcorn signs in over SSH and runs its shutdown command. The router and server stay on.</p>
+              </li>
+              <li>
+                <h3>The router and server shut down</h3>
+                <p>The UPS reports low battery, the trigger you chose for the router. PowerAcorn sends the router its shutdown command. NUT shuts down the server running PowerAcorn on its own, so this step doesn't depend on PowerAcorn.</p>
+              </li>
+              <li>
+                <h3>Power comes back</h3>
+                <p>The UPS starts recharging. Devices set to turn on when power returns start up again. Others wait for you to press the power button. <strong>History → Shutdowns</strong> lists the result for each device.</p>
+              </li>
+            </ol>
+          </div>
         </section>
       </div>
     </div>

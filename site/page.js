@@ -70,15 +70,26 @@ copy.onclick = async () => {
   }
 };
 
-// The outage example follows the step nearest the middle of the screen.
-// Without JavaScript the first image and all steps stay visible.
+// The outage example: while the story section is pinned, scroll progress
+// through it picks the step. Without JavaScript all steps stay in a list.
+document.documentElement.classList.add('js');
+const story = document.querySelector('.story');
+const panel = document.querySelector('.panel');
+const pin = document.querySelector('.pin');
+const bars = [...document.querySelectorAll('.progress span')];
 const steps = [...document.querySelectorAll('.steps li')];
 const frames = [...document.querySelectorAll('.frames img')];
 const statuses = [...document.querySelectorAll('.devices span')];
 const labels = { on: 'Running', off: 'Shut down', starting: 'Starting up' };
+let shown = -1;
 
 function showStep(index) {
-  steps.forEach((step, i) => step.classList.toggle('current', i === index));
+  if (index === shown) return;
+  shown = index;
+  steps.forEach((step, i) => {
+    step.classList.toggle('current', i === index);
+    step.classList.toggle('past', i < index);
+  });
   frames.forEach((frame, i) => {
     frame.classList.toggle('current', i === index);
     frame.setAttribute('aria-hidden', i !== index);
@@ -90,8 +101,23 @@ function showStep(index) {
   }
 }
 
-const watcher = new IntersectionObserver(entries => {
-  for (const entry of entries) if (entry.isIntersecting) showStep(Math.max(0, steps.indexOf(entry.target)));
-}, { rootMargin: '-45% 0px -45% 0px' });
-[document.querySelector('.intro'), ...steps].forEach(target => watcher.observe(target));
-showStep(0);
+let queued = false;
+function update() {
+  queued = false;
+  const box = story.getBoundingClientRect();
+  const top = parseFloat(getComputedStyle(panel).top) || 0;
+  const range = Math.max(1, box.height - panel.offsetHeight);
+  const position = Math.min(1, Math.max(0, (top - box.top) / range)) * steps.length;
+  bars.forEach((bar, i) => bar.style.setProperty('--fill', Math.min(1, Math.max(0, position - i))));
+  showStep(Math.min(steps.length - 1, Math.floor(position)));
+}
+function queue() {
+  if (!queued) { queued = true; requestAnimationFrame(update); }
+}
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--pin-height', pin.offsetHeight + 'px');
+  queue();
+}).observe(pin);
+addEventListener('scroll', queue, { passive: true });
+addEventListener('resize', queue);
+update();

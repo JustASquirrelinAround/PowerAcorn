@@ -79,14 +79,24 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .devices span[data-now=starting]::before { background: #ffd599 }
 .pin small { color: #a9c3bd; font-size: .85rem }
 .steps { list-style: none; padding: 0; margin: 0 }
-.steps li { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; opacity: .4; transition: opacity .3s }
-.steps li.current { opacity: 1 }
-.steps li:first-child { min-height: 55vh; justify-content: flex-start; padding-top: 1.5rem }
+.steps li { padding-top: 1.75rem }
 .steps h3 { color: #f0faf6; font-size: 1.45rem }
 .steps p { color: #d0e5df; font-size: 1.05rem; line-height: 1.65; max-width: 34em }
 .steps strong { color: #f0faf6 }
+.progress { display: none }
+
+/* With JavaScript the story stays in place and scrolling swaps the steps.
+   The section's height sets how far the page scrolls for each step. */
+.js .story { height: 210vh }
+.js .panel { position: sticky; top: max(1.5rem, calc(50vh - 13rem)) }
+.js .progress { display: flex; gap: .4rem; margin-top: 1.1rem }
+.js .progress span { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--mint) calc(var(--fill, 0) * 100%), #2f5a51 0) }
+.js .steps { display: grid }
+.js .steps li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(1.2rem); transition: opacity .35s, transform .35s, visibility .35s }
+.js .steps li.past { transform: translateY(-1.2rem) }
+.js .steps li.current { opacity: 1; visibility: visible; transform: none }
 @media (prefers-reduced-motion: reduce) {
-  .frames img, .steps li { transition: none }
+  .frames img, .js .steps li { transition: none; transform: none }
 }
 
 .tour, .faq { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 6%; padding-block: var(--space); align-items: start }
@@ -195,8 +205,11 @@ footer a { color: #b2f1db }
   .devices { gap: .35rem; margin-block: .6rem .3rem }
   .devices li { padding: .45rem .55rem }
   .devices strong, .devices span { font-size: .8rem }
-  .steps li:first-child { min-height: 45vh }
-  .steps li { min-height: 55vh }
+  .js .story { height: 190vh }
+  .js .panel { top: calc(var(--pin-height, 15rem) + .5rem) }
+  .story h2 { font-size: 1.5rem; margin-top: .5rem }
+  .steps li { padding-top: 1rem }
+  .steps p { font-size: 1rem; line-height: 1.55 }
   .steps h3 { font-size: 1.25rem }
 
   .actions { gap: .65rem }
