@@ -42,17 +42,40 @@
   <main id="main">
     <div class="hero">
       <div class="wrap intro">
+        <h1>When the lights<br>go out.</h1>
+        <p>PowerAcorn monitors your UPS from a Linux server. It can email you when the power fails and shut down your NAS before the battery runs out.</p>
+        <div class="actions">
+          <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
+          <a class="button" href="#screenshots">Screenshots</a>
+        </div>
+      </div>
+      <img src="site/blackout.webp" width="1983" height="793" fetchpriority="high" alt="A squirrel on the power line above a dark neighborhood. One home office still has light.">
+    </div>
+
+    <section class="outage" aria-labelledby="outage-title">
+      <div class="wrap example">
         <div>
-          <h1>UPS monitoring<br>for your network.</h1>
-          <p>PowerAcorn runs on your Linux server. Check battery life in your browser, get outage alerts by email and shut down your NAS or router before the battery runs out.</p>
-          <div class="actions">
-            <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
-            <a class="button" href="#screenshots">Screenshots</a>
+          <h2 id="outage-title">Example outage</h2>
+          <div class="readout">
+            <span class="gauge" aria-hidden="true"></span>
+            <span class="reading">18 min</span>
+          </div>
+          <span class="unit">Estimated runtime</span>
+        </div>
+        <div>
+          <div class="sequence" hidden role="group" aria-label="Choose a point in the example outage">
+            <button aria-pressed="true">On battery</button>
+            <button aria-pressed="false">NAS shutdown</button>
+            <button aria-pressed="false">Power restored</button>
+          </div>
+          <div class="events" aria-live="polite">
+            <p data-reading="18 min">The power goes out. Your UPS reports 18 minutes left. PowerAcorn emails you, and the NAS and router keep running.</p>
+            <p data-reading="5 min">At the five-minute limit you set, PowerAcorn sends a shutdown command to the NAS. The router stays on.</p>
+            <p data-reading="Online" data-unit="Utility power">Power returns and the UPS starts recharging. Depending on your NAS settings, you may need to turn it back on.</p>
           </div>
         </div>
-        <img class="diagram" src="site/network.svg" width="660" height="474" alt="A battery backup connected to a NAS and a router">
       </div>
-    </div>
+    </section>
 
     <section class="wrap tour" id="screenshots" aria-labelledby="tour-title">
       <h2 id="tour-title">Inside PowerAcorn</h2>

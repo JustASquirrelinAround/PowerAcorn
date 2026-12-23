@@ -17,7 +17,8 @@
 * { box-sizing: border-box }
 body, h1, h2, h3, p, figure, ol { margin: 0 }
 svg { display: block; width: 1.3rem; height: 1.3rem; flex: none; stroke: currentColor; fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8 }
-.symbols, [hidden] { display: none }
+.symbols { display: none }
+[hidden] { display: none !important }
 a { color: var(--accent); font-weight: 600; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 button, summary { font: inherit; color: inherit; font-weight: 600; cursor: pointer }
@@ -28,8 +29,9 @@ header :focus-visible, .hero :focus-visible, footer :focus-visible { outline-col
 .skip:focus { top: .5rem; left: .5rem }
 .wrap { width: min(74rem, 88%); margin-inline: auto }
 h1, h2, h3 { line-height: 1.13; text-wrap: balance }
-h1 { font-size: clamp(2.6rem, 4.85vw, 4.1rem); letter-spacing: -.052em; font-weight: 740 }
-h2 { font-size: clamp(1.9rem, 3vw, 2.45rem); letter-spacing: -.04em; margin-bottom: 1.25rem }
+h1, h2 { font-family: "Bitstream Charter", "Charter", Georgia, "Times New Roman", serif; font-weight: 500 }
+h1 { font-size: clamp(3.2rem, 6.15vw, 5.8rem); line-height: .99; letter-spacing: -.043em; color: #fff8e9 }
+h2 { font-size: clamp(2.1rem, 3.45vw, 3rem); letter-spacing: -.04em; margin-bottom: 1.25rem }
 h3 { font-size: 1.15rem; letter-spacing: -.02em; margin-bottom: .7rem; color: var(--ink) }
 p, li { text-wrap: pretty; color: var(--muted) }
 strong { color: var(--ink) }
@@ -48,15 +50,66 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .bar .github { margin-left: 1.2rem; gap: .58rem }
 .github::before { content: ""; height: 1.4rem; width: 1px; background: #41645d; margin-right: 1.5rem }
 .github svg:last-child { width: 1rem }
-.hero { background: radial-gradient(ellipse 45% 92% at 73% 50%, #104138, transparent), var(--pine); border-bottom: 3px solid #5dbb97 }
-.intro { display: grid; grid-template-columns: 49% 51%; align-items: center; padding-block: clamp(2.2rem, 3.9vw, 4rem) }
-.intro p { margin-block: 1.5rem 2rem; max-width: min(28em, 95%); font-size: clamp(1rem, 1.38vw, 1.18rem); line-height: 1.65; color: #c6e0d9 }
-.diagram { display: block; width: 105%; height: auto; margin-left: -1% }
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #041b18;
+  overflow: hidden;
+}
+.hero img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 28%;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #041b18aa, #041b1899 38%, transparent 65%);
+}
+.intro { display: grid; align-content: center; min-height: clamp(31rem, 40vw, 44rem); padding-block: 3.25rem }
+.intro p { margin-block: 1.5rem 2rem; max-width: min(26em, 44%); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.6; color: #e1f0eb }
 .actions { gap: .9rem; flex-wrap: wrap }
-.button { justify-content: center; gap: .65rem; border: 1px solid #669388; border-radius: .52rem; min-height: 3.2rem; padding: .7rem 1.3rem; font-weight: 650 }
+.button { justify-content: center; gap: .65rem; border: 1px solid #8ab5a7; background: #09272299; border-radius: .5rem; min-height: 3.2rem; padding: .7rem 1.3rem; font-weight: 650 }
 .primary { background: var(--mint); border-color: var(--mint); color: var(--pine) }
 .button:hover { background: #205448 }
 .primary:hover { background: #b2f1db }
+
+/* The example is local to this page. The line links events, not units of time. */
+.outage { background: var(--pine); color: #edf8f5; border-top: 1px solid #285048; border-bottom: 3px solid #5dbb97; --signal: #ffd599 }
+.example { display: grid; grid-template-columns: 25% 1fr; gap: 6%; align-items: center; padding-block: 2.1rem }
+.example > div:first-child { border-right: 1px solid #386159 }
+.example h2 { font: 600 1rem/1.3 system-ui, sans-serif; letter-spacing: 0; margin-bottom: .6rem }
+.readout { display: flex; align-items: center; gap: .8rem; color: var(--signal); font-size: 2.15rem; font-weight: 640; letter-spacing: -.035em; line-height: 1.25 }
+.unit { color: #c1d8d3; font-size: .92rem }
+.gauge { width: 2.65rem; height: 1.4rem; border: 2px solid; border-radius: .25rem; position: relative }
+.gauge::before, .gauge::after { content: ""; background: currentColor; position: absolute; border-radius: .06rem }
+.gauge::before { inset: 3px; width: 68% }
+.gauge::after { width: 3px; height: 50%; left: calc(100% + 3px); top: 25% }
+.outage:has(button:nth-child(2)[aria-pressed=true]) .gauge::before { width: 18% }
+.outage:has(button:last-child[aria-pressed=true]) { --signal: var(--mint) }
+.outage:has(button:last-child[aria-pressed=true]) .gauge::before { width: 23% }
+.sequence { display: flex; align-items: center; margin-bottom: .65rem }
+.sequence button { display: flex; align-items: center; padding: 0; font-size: 1.06rem; gap: .75rem; color: #c1d8d3; white-space: nowrap }
+.sequence button:not(:last-child) { flex: 1 }
+.sequence button:not(:last-child)::after { content: ""; height: 1px; background: #528275; flex: 1; margin-right: .75rem }
+.sequence button::before { content: ""; width: .65rem; height: .65rem; border: 2px solid; border-radius: 50% }
+.sequence button[aria-pressed=true] { color: var(--signal) }
+.sequence button[aria-pressed=true]::before { background: currentColor; box-shadow: 0 0 0 5px #ffffff12 }
+.sequence button:hover { text-decoration: underline; text-underline-offset: .3em }
+.outage :focus-visible { outline-color: var(--mint) }
+.events { display: grid }
+.events p { grid-area: 1 / 1 }
+.events p[aria-hidden=true] { visibility: hidden }
+.sequence[hidden] + .events { display: block }
+.sequence[hidden] + .events p + p { margin-top: .8rem }
+.events p { color: #d0e5df; max-width: 74ch; line-height: 1.6 }
 
 .tour, .faq { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 6%; padding-block: var(--space); align-items: start }
 .tour { grid-template-rows: auto 1fr; row-gap: 0 }
@@ -129,13 +182,21 @@ footer a { color: #b2f1db }
   }
   .command { border: 1px solid #48756b }
 }
+@media (min-width: 110rem) {
+  .hero img { max-width: 125rem; margin: auto; mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent) }
+  .hero::before { background: linear-gradient(90deg, #041b18cc, #041b18aa 44%, transparent 63%) }
+}
 @media (max-width: 68rem) {
   .wrap { width: 91% }
   .button { font-size: .93rem; padding-inline: .9rem }
   .tour, .faq { grid-template-columns: 37% minmax(0, 1fr); gap: 4% }
 }
 @media (max-width: 54rem) {
-  .intro { grid-template-columns: 54% 46% }
+  .intro p { max-width: 48% }
+  .hero::before { background: linear-gradient(90deg, #041b18c9, #041b18aa 39%, transparent 73%) }
+  .example { grid-template-columns: 27% 1fr; gap: 4% }
+  .sequence button { font-size: .95rem; gap: .45rem }
+  .sequence button:not(:last-child)::after { margin-right: .45rem }
   .bar { gap: .6rem }
   .bar .github { margin-left: .75rem }
   .github::before { display: none }
@@ -155,11 +216,20 @@ footer a { color: #b2f1db }
   .bar .github { margin-left: auto }
   nav { order: 1; width: 100%; justify-content: space-between; gap: .3rem }
   nav a, .github { font-size: .9rem }
-  .hero { background: radial-gradient(ellipse 90% 45% at 50% 74%, #104138, transparent), var(--pine) }
-  .intro { display: block; padding-block: 2.8rem 1rem }
-  h1 { font-size: clamp(2rem, 10.3vw, 3.45rem) }
-  .intro p { margin-block: 1.1rem 1.45rem }
-  .diagram { width: 100%; margin: 1.6rem auto 0; max-width: 27rem }
+  .hero img { position: relative; height: auto; aspect-ratio: 1.5; object-position: 100% 50%; margin-top: -2rem; mask-image: linear-gradient(transparent, black 18%) }
+  .hero::before { content: none }
+  .intro { min-height: 0; padding-block: 2.4rem 3rem }
+  h1 { font-size: clamp(2.65rem, 12.3vw, 4.4rem) }
+  .intro p { max-width: 28em; margin-block: 1.1rem 1.45rem }
+  .example { grid-template-columns: 1fr; padding-block: 1.5rem; gap: 1.3rem }
+  .example > div:first-child { border-right: 0; display: grid; grid-template-columns: 1fr auto; align-items: center }
+  .example h2 { margin-bottom: .15rem }
+  .readout { grid-area: 1 / 2 / 3; font-size: 1.55rem }
+  .gauge { width: 2rem; height: 1.2rem }
+  .sequence { align-items: start }
+  .sequence button { position: relative; flex: 1; display: grid; justify-items: center; justify-content: center; gap: .65rem; white-space: normal; font-size: .92rem; line-height: 1.25; text-wrap: balance }
+  .sequence button:not(:last-child)::after { position: absolute; top: .42rem; left: calc(50% + 1rem); width: calc(100% - 2rem) }
+
   .actions { gap: .65rem }
   .button { min-height: 3rem; padding-inline: .75rem; gap: .45rem; font-size: .9rem }
   .command { padding: 1rem }

@@ -69,3 +69,22 @@ copy.onclick = async () => {
     message.textContent = 'The command is selected. Use your browser’s Copy option.';
   }
 };
+
+// This example only switches between readings and descriptions in the page.
+const sequence = document.querySelector('.sequence');
+const stages = sequence.querySelectorAll('button');
+const descriptions = document.querySelectorAll('.events p');
+
+function selectStage(selected) {
+  const description = descriptions[selected];
+  stages.forEach((stage, i) => {
+    stage.setAttribute('aria-pressed', i === selected);
+    descriptions[i].setAttribute('aria-hidden', i !== selected);
+  });
+  document.querySelector('.reading').textContent = description.dataset.reading;
+  document.querySelector('.unit').textContent = description.dataset.unit || 'Estimated runtime';
+}
+
+stages.forEach((stage, i) => stage.addEventListener('click', () => selectStage(i)));
+selectStage(0);
+sequence.hidden = false;
