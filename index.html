@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerAcorn · UPS monitoring for your network</title>
+  <meta name="description" content="Monitor your UPS in a browser, get email alerts and choose when to shut down a NAS, router or computer. PowerAcorn runs on your Linux server with Network UPS Tools.">
+  <meta name="theme-color" content="#092722">
+  <link rel="icon" href="site/favicon.png">
+  <link rel="stylesheet" href="site/style.css">
+  <script src="site/page.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v9m-6-6a9 9 0 1 0 12 0" stroke-width="2.6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8M5 10h3l2-4 4 8 2-4h3"/></symbol>
+    <symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 10v4m4-4v4m4-4v4"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2-6L3 9m0-5v5h5m4-2v5l3 2"/></symbol>
+    <symbol id="checklist" viewBox="0 0 24 24"><path d="m2 6 2 2 4-4m-6 9 2 2 4-4m-6 9 2 2 4-4M12 6h10m-10 7h10m-10 7h10"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8" stroke-width="2.2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+    <symbol id="github" viewBox="0 0 16 16"><path stroke="none" fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.69-1.08-2.69-1.08-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.72c.68 0 1.36.09 2 .28 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48l-.01 2.33c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><svg aria-hidden="true"><use href="#power"/></svg>PowerAcorn</a>
+      <a class="beta" href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">Beta</a>
+      <nav aria-label="Main">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Installation</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github" href="https://github.com/JustASquirrelinAround/PowerAcorn">
+        <svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap intro">
+        <div>
+          <h1>UPS monitoring<br>for your network.</h1>
+          <p>PowerAcorn runs on your Linux server. Check battery life in your browser, get outage alerts by email and shut down your NAS or router before the battery runs out.</p>
+          <div class="actions">
+            <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
+            <a class="button" href="#screenshots">Screenshots</a>
+          </div>
+        </div>
+        <img class="diagram" src="site/network.svg" width="660" height="474" alt="A battery backup connected to a NAS and a router">
+      </div>
+    </div>
+
+    <section class="wrap tour" id="screenshots" aria-labelledby="tour-title">
+      <h2 id="tour-title">Inside PowerAcorn</h2>
+      <div class="choices">
+        <details name="tour" open>
+          <summary><svg aria-hidden="true"><use href="#monitor"/></svg>UPS monitor</summary>
+          <p>See which UPS is on battery, how much power your equipment draws and how long it can keep running.</p>
+          <div class="views">
+            <a href="screenshots/monitor.png" data-alt="Server rack UPS on utility power with 99% charge and 34 minutes of estimated runtime">Desktop</a>
+            <a href="screenshots/monitor-dark.png" data-alt="UPS monitor on a tablet in dark mode">Tablet</a>
+            <a href="screenshots/monitor-phone.png" data-alt="UPS readings in a single column on a phone">Phone</a>
+          </div>
+        </details>
+        <details name="tour">
+          <summary><svg aria-hidden="true"><use href="#power"/></svg>Shutdown</summary>
+          <p>Check protection for the computer running PowerAcorn. Choose when to shut down each of your other devices.</p>
+          <div class="views">
+            <a href="screenshots/device-shutdown.png" data-alt="Automatic shutdown switches for a storage server, gateway and workstation">Other devices</a>
+            <a href="screenshots/system-shutdown.png" data-alt="Server protection status and the option to turn it on">This server</a>
+          </div>
+        </details>
+        <details name="tour">
+          <summary><svg aria-hidden="true"><use href="#history"/></svg>History</summary>
+          <p>Find out how long an outage lasted, see which devices got a shutdown command or export readings as a CSV file.</p>
+          <div class="views">
+            <a href="screenshots/history-trends.png" data-alt="Battery charge over time with a point selected on the chart">Readings</a>
+            <a href="screenshots/history-events.png" data-alt="Log of power and connection changes">Events</a>
+            <a href="screenshots/history-outages.png" data-alt="Outage durations and the lowest recorded charge">Outages</a>
+            <a href="screenshots/history-shutdowns.png" data-alt="Shutdown attempts with their commands and results">Shutdowns</a>
+          </div>
+        </details>
+        <details name="tour">
+          <summary><svg aria-hidden="true"><use href="#battery"/></svg>Battery health</summary>
+          <p>Record when you fitted each battery and when to check it again. Turn on the battery review email to get a reminder.</p>
+          <div class="views"><a href="screenshots/battery-health.png" data-alt="UPS devices with battery installation and review dates">Battery dates</a></div>
+        </details>
+        <details name="tour">
+          <summary><svg aria-hidden="true"><use href="#checklist"/></svg>Setup checklist</summary>
+          <p>Check your UPS connection, set up server protection and send a test email. Hide the checklist when you’re done.</p>
+          <div class="views"><a href="screenshots/setup-checklist.png" data-alt="Setup checklist showing which tasks are complete">Checklist</a></div>
+        </details>
+      </div>
+      <figure>
+        <a class="screen" href="screenshots/monitor.png" aria-label="Enlarge screenshot">
+          <img src="screenshots/monitor.png" alt="Server rack UPS on utility power with 99% charge and 34 minutes of estimated runtime" width="1280" height="950">
+        </a>
+        <figcaption>
+          <span>Simulated UPS readings</span>
+          <div class="controls" hidden>
+            <button aria-label="Previous screenshot" class="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span role="status"></span>
+            <button aria-label="Next screenshot" class="next"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button aria-label="Enlarge screenshot" class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+      <dialog aria-labelledby="image-title">
+        <div>
+          <strong id="image-title"></strong>
+          <a href="screenshots/monitor.png">Full size</a>
+          <button>Close</button>
+        </div>
+        <div class="full"><img alt=""></div>
+      </dialog>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Install or update PowerAcorn</h2>
+        <p>Use a 64-bit Debian, Ubuntu or Raspberry Pi OS computer with systemd. You’ll need Bash, curl, OpenSSL and a free HTTPS port (443). The installer checks for Network UPS Tools (NUT) 2.8 or newer and installs missing packages.</p>
+        <p><strong>Updating?</strong> Wait until power is stable and <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">back up your settings and NUT configuration</a>. Your password, settings and active shutdown switches stay in place.</p>
+        <div class="command">
+          <code>curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash</code>
+          <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+        </div>
+        <div role="status" class="message"></div>
+        <ol>
+          <li><h3>Run the command</h3>Open a terminal on the Linux computer or connect over SSH. The installer finds the right release for x64 or ARM64 and checks its signature.</li>
+          <li><h3>Open the dashboard</h3>On first install, choose an administrator password. Open the printed HTTPS address on your network and compare the certificate fingerprint with the one in the terminal.</li>
+          <li><h3>Connect your UPS</h3>Sign in and open <strong>UPS devices → Add a UPS</strong>. Choose your USB device or select <strong>Remember these UPS devices</strong> if NUT already monitors it.</li>
+        </ol>
+        <div class="links">
+          <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md">Installation guide</a>
+          <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#verify-and-install">Manual verification</a>
+          <a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">Downloads and release notes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Common questions</h2>
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#troubleshooting">Troubleshooting guide</a>
+      </div>
+      <div>
+        <details>
+          <summary>Will PowerAcorn work with my UPS?</summary>
+          <p>Check the <a href="https://networkupstools.org/stable-hcl.html">NUT compatibility list</a> for your model. PowerAcorn can set up supported USB units or use UPS devices that NUT already monitors on this computer. The readings you see depend on the model and driver.</p>
+        </details>
+        <details>
+          <summary>What happens if I close the browser?</summary>
+          <p>Monitoring, email alerts and shutdown rules keep running on the server. To choose which events you get by email, open <strong>Alerts → Set up email alerts</strong>, connect your mail provider and send a test message.</p>
+        </details>
+        <details>
+          <summary>How do I protect the server itself?</summary>
+          <p>Open <strong>Shutdown → This server</strong>. Confirm which UPS powers the server before turning on protection. Once configured, NUT handles shutdown even if PowerAcorn stops. Check <strong>Troubleshooting → Details → Server protection</strong> to confirm the monitor runs at startup.</p>
+          <p>Some UPS models cut power to all battery-backed outlets after the server shuts down. Check what else is plugged in first.</p>
+        </details>
+        <details>
+          <summary>When will my NAS or router shut down?</summary>
+          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, enter the SSH login and check the command for your model. Presets are available for Synology, UniFi and Linux.</p>
+          <p>Choose a battery percentage, remaining runtime, time on battery or the UPS low battery signal. <strong>Test connection</strong> checks the login and permissions without shutting anything down. <strong>Preview</strong> shows the plan. Turn on the switch and confirm your administrator password to enable it.</p>
+          <p>PowerAcorn sends the command only when fresh readings show the UPS is on battery and your threshold is met. If your NAS depends on the router, schedule the router last and mark it as providing the network.</p>
+        </details>
+        <details>
+          <summary>What happens when power returns?</summary>
+          <p>Check each device for a “turn on when power returns” setting. Some equipment needs a manual restart. In <strong>History → Shutdowns</strong>, check the result of each attempt. If a result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.</p>
+        </details>
+        <details>
+          <summary>Who can see my readings?</summary>
+          <p>By default, anyone on your local network can view the monitor. To limit access, turn on <strong>Require sign-in for UPS readings</strong> under <strong>Settings → Sharing and access</strong>. Changing settings always requires an administrator login. Keep the dashboard off the public internet.</p>
+        </details>
+        <details>
+          <summary>Is PowerAcorn free to use?</summary>
+          <p>Yes, at home or at work. JustASquirrelinAround owns PowerAcorn. You need written permission to redistribute copies. To share it, link to the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">official downloads</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <a href="https://github.com/JustASquirrelinAround">JustASquirrelinAround</a></span>
+      <div class="links">
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn-Dev">Source code</a>
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/LICENSE">License</a>
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
