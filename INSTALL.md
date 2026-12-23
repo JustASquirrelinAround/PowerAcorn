@@ -82,13 +82,23 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 ## Upgrade PowerAcorn
 
-Check **Settings → About → Check for updates**. You can also check the [release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases) in your browser.
+PowerAcorn checks GitHub once a day. When a newer version is available, sign in and select **Update available** below the version number to read the release notes and copy the command. On a phone, scroll to the bottom of the page. Under **Settings → About** you can turn daily checks off or select **Check for updates** at any time. Preview builds include prereleases. Stable builds skip them. Nothing installs automatically.
 
 Wait for stable utility power. Download a backup in **Settings → Backup and restore** and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.
 
 **Enabled shutdown switches stay on during upgrades from Build 11 onward.** If you want to test without sending remote shutdown commands, turn those switches off under **Shutdown → Other devices** first.
 
-Run the same command you used to install PowerAcorn.
+If you already have Build 28 or later, run this on the PowerAcorn server while utility power is stable.
+
+```sh
+sudo poweracorn -up
+```
+
+If you're signed in as root, run `poweracorn -up`. The updater pauses if any UPS is on battery or it can't confirm fresh online readings for every UPS. Check the monitor and try again when power and readings are back.
+
+Before replacing the program, the updater saves a root-only copy of PowerAcorn configuration and credentials to `/var/backups/poweracorn-config.tar`. Each update replaces that copy. Keep it private. It excludes NUT configuration and the live databases, so keep separate backups. PowerAcorn services restart briefly. Native NUT protection stays running.
+
+For Build 27 and earlier, run the original installer once to get the new command.
 
 ```sh
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash

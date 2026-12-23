@@ -18,7 +18,9 @@ Run this on the 64-bit Debian, Ubuntu or Raspberry Pi OS computer that monitors 
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
 ```
 
-You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On a new installation, choose an administrator password, open the HTTPS address it prints and compare the certificate fingerprint with the one in the terminal. To update, run the same command while the power is stable. Your password, settings and shutdown switches stay in place.
+You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On a new installation, choose an administrator password, open the HTTPS address it prints and compare the certificate fingerprint with the one in the terminal. For Build 27 and earlier, use the same command to update.
+
+Starting with Build 28, sign in to see **Update available** below the version number when there's a new release. Run `sudo poweracorn -up` on the server while power is stable, or `poweracorn -up` as root. Your password, settings and shutdown switches stay in place.
 
 [Installation guide](INSTALL.md) · [Manual downloads](INSTALL.md#get-the-installer) · [Release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases)
 
