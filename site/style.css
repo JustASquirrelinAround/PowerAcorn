@@ -65,14 +65,10 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 /* Outage example. With JavaScript the whole hero stays on screen while the
    page scrolls past the .track spacer, and scroll progress picks the step. */
 .hero { position: relative; isolation: isolate; border-bottom: 3px solid #5dbb97 }
-/* Texture: faint rows of the mains waveform. It moves with the page while
-   the scene stays pinned, so scrolling stays visible. */
+/* Texture: a faint dot grid. It moves with the page while the outage
+   scene stays pinned, so scrolling stays visible. */
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 72% 30%, #12463b 0, transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='36'%3E%3Cpath d='M0 18c20 0 20-11 40-11s20 22 40 22 20-11 40-11 20-11 40-11' fill='none' stroke='%238cedc8' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(to bottom, #000, #0009 60%, #0004);
-  mask-image: linear-gradient(to bottom, #000, #0009 60%, #0004) }
+  background: radial-gradient(circle, #8cedc81c 1.1px, transparent 1.6px) 0 0 / 22px 22px }
 .scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5%; align-items: center; padding-block: 2.5rem }
 .scene h1 { font-size: clamp(2.3rem, 3.5vw, 3.2rem) }
 .intro { padding-block: 1rem }
