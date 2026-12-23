@@ -70,12 +70,12 @@ copy.onclick = async () => {
   }
 };
 
-// The outage example: while the story section is pinned, scroll progress
-// through it picks the step. Without JavaScript all steps stay in a list.
+// The outage example. A sticky block (the whole hero on wide screens, the
+// dashboard on phones) stays put while the page scrolls past the .track
+// spacer after it. How far the spacer has moved picks the step.
+// Without JavaScript the steps stay a plain list.
 document.documentElement.classList.add('js');
-const story = document.querySelector('.story');
-const panel = document.querySelector('.panel');
-const pin = document.querySelector('.pin');
+const tracks = [...document.querySelectorAll('.track')];
 const bars = [...document.querySelectorAll('.progress span')];
 const steps = [...document.querySelectorAll('.steps li')];
 const frames = [...document.querySelectorAll('.frames img')];
@@ -104,20 +104,18 @@ function showStep(index) {
 let queued = false;
 function update() {
   queued = false;
-  const box = story.getBoundingClientRect();
-  const top = parseFloat(getComputedStyle(panel).top) || 0;
-  const range = Math.max(1, box.height - panel.offsetHeight);
-  const position = Math.min(1, Math.max(0, (top - box.top) / range)) * steps.length;
+  const track = tracks.find(t => t.offsetHeight > 0);
+  if (!track) return;
+  const pinned = track.previousElementSibling;
+  const top = parseFloat(getComputedStyle(pinned).top) || 0;
+  const moved = top + pinned.offsetHeight - track.getBoundingClientRect().top;
+  const position = Math.min(1, Math.max(0, moved / track.offsetHeight)) * steps.length;
   bars.forEach((bar, i) => bar.style.setProperty('--fill', Math.min(1, Math.max(0, position - i))));
   showStep(Math.min(steps.length - 1, Math.floor(position)));
 }
 function queue() {
   if (!queued) { queued = true; requestAnimationFrame(update); }
 }
-new ResizeObserver(() => {
-  document.documentElement.style.setProperty('--pin-height', pin.offsetHeight + 'px');
-  queue();
-}).observe(pin);
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue);
 update();

@@ -7,8 +7,8 @@
   <meta name="description" content="Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser.">
   <meta name="theme-color" content="#092722">
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=5">
-  <script src="site/page.js?v=5" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=6">
+  <script src="site/page.js?v=6" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -63,11 +63,9 @@
             <li><strong>This server</strong><span data-states="on on off starting">Running</span></li>
           </ul>
           <small>Simulated readings</small>
-        </div>
-        <section class="story" aria-labelledby="outage-title">
-          <div class="panel">
+          <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <section class="story" aria-labelledby="outage-title">
             <h2 id="outage-title">What happens in an outage</h2>
-            <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <ol class="steps">
               <li class="current">
                 <h3>Power goes out</h3>
@@ -86,9 +84,11 @@
                 <p>The UPS starts recharging. Devices set to turn on when power returns start up again. Others wait for you to press the power button. <strong>History → Shutdowns</strong> lists the result for each device.</p>
               </li>
             </ol>
-          </div>
-        </section>
+          </section>
+        </div>
+        <div class="track" aria-hidden="true"></div>
       </div>
+      <div class="track" aria-hidden="true"></div>
     </div>
 
     <section class="wrap tour" id="screenshots" aria-labelledby="tour-title">
