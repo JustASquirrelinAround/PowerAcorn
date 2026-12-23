@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=13">
-  <script src="site/page.js?v=13" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=14">
+  <script src="site/page.js?v=14" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -65,10 +65,10 @@
               <div><span>Estimated runtime</span><b data-field="runtime">18 min</b>
                 <em data-field="reference">27 min before outage</em>
                 <i data-bar="runtime" style="--value: .67"><u style="--at: .185"></u></i>
-                <small data-field="ticks" style="--at: .185">NAS 5 min</small></div>
+                <small data-field="ticks" style="--at: .185">NAS <strong>5 min</strong></small></div>
               <div><span>Output load</span><b data-field="load">34%</b><i data-bar="load" style="--value: .34"></i></div>
             </div>
-            <div class="ups-key"><p><b>Automatic shutdown</b> · 2 devices</p><p><strong>Router</strong> · when the UPS reports low battery</p></div>
+            <div class="ups-key"><p><b>Automatic shutdown</b> · 2 devices total</p><p><strong>Router</strong> · when the UPS reports low battery</p></div>
           </div>
           <ol class="ruler" aria-label="Shutdown triggers in this example">
             <li style="--at: 0"><b>Power out</b><span>18 min left</span></li>
@@ -111,7 +111,7 @@
           <summary><svg aria-hidden="true"><use href="#monitor"/></svg>UPS monitor</summary>
           <p>See which UPS is on battery, how long it can keep running and when each device is set to shut down.</p>
           <div class="views">
-            <a href="screenshots/monitor.png" data-alt="Server rack UPS on battery with 82% charge and 18 minutes of runtime. Shutdown limits for a workstation and NAS are marked on the bars">Desktop</a>
+            <a href="screenshots/monitor.png" data-alt="Server rack UPS on battery with 82% charge and 18 minutes of runtime. Shutdown limits for a desktop and NAS are marked on the runtime bar">Desktop</a>
             <a href="screenshots/monitor-tablet.png" data-parts="2" data-alt="UPS monitor on a tablet">Tablet</a>
             <a href="screenshots/monitor-phone.png" data-parts="3" data-alt="UPS readings in a single column on a phone">Phone</a>
           </div>
@@ -120,7 +120,7 @@
           <summary><svg aria-hidden="true"><use href="#power"/></svg>Shutdown</summary>
           <p>Check protection for the computer running PowerAcorn. Choose when to shut down each of your other devices.</p>
           <div class="views">
-            <a href="screenshots/device-shutdown.png" data-alt="Automatic shutdown switches for a NAS, router and workstation">Other devices</a>
+            <a href="screenshots/device-shutdown.png" data-alt="Automatic shutdown switches for a NAS, router and desktop">Other devices</a>
             <a href="screenshots/system-shutdown.png" data-alt="Server protection status and the option to turn it on">This server</a>
           </div>
         </details>
@@ -148,7 +148,7 @@
       <figure>
         <div class="stage">
           <a class="screen" href="screenshots/monitor.png" aria-label="Enlarge screenshot">
-            <img src="screenshots/monitor.png" alt="Server rack UPS on battery with 82% charge and 18 minutes of runtime. Shutdown limits for a workstation and NAS are marked on the bars" width="1280" height="950">
+            <img src="screenshots/monitor.png" alt="Server rack UPS on battery with 82% charge and 18 minutes of runtime. Shutdown limits for a desktop and NAS are marked on the runtime bar" width="1280" height="950">
           </a>
           <div class="parts" hidden>
             <button class="part-prev" aria-label="Higher on the page"><svg aria-hidden="true"><use href="#arrow"/></svg></button>

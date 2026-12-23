@@ -108,7 +108,8 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .ups-stats u { position: absolute; left: calc(var(--at) * 100%); top: 50%; width: 3px; height: 13px; border-radius: 2px; background: var(--trigger); box-shadow: 0 0 0 1px var(--card); transform: translate(-50%, -50%) }
 .ups-stats em { grid-row: 3; justify-self: end; align-self: end; position: relative; margin-bottom: .2rem; font-style: normal; font-size: .7rem; line-height: 1.2; white-space: nowrap; color: var(--card-ink) }
 .ups-stats em::after { content: ""; position: absolute; right: 0; top: 100%; width: 1px; height: calc(.4rem + 5px); background: var(--card-ink) }
-.ups-stats small { grid-row: 5; justify-self: start; margin-left: max(0px, calc(var(--at) * 100% - 2.2em)); color: var(--trigger); font-size: .72rem; font-weight: 650; white-space: nowrap }
+.ups-stats small { grid-row: 5; justify-self: start; margin-left: max(0px, calc(var(--at) * 100% - 2.2em)); color: var(--card-ink); font-size: .72rem; font-weight: 550; white-space: nowrap }
+.ups-stats small strong { color: var(--trigger); font-weight: 650 }
 .ups-key { padding: .6rem 1.1rem .7rem; border-top: 1px solid var(--card-line); color: var(--card-muted) }
 .ups-key p { margin: 0 }
 .ups-key p + p { margin-top: .15rem }

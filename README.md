@@ -22,7 +22,7 @@ You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer download
 
 [Installation guide](INSTALL.md) · [Manual downloads](INSTALL.md#get-the-installer) · [Release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases)
 
-![UPS monitor during an outage, with shutdown limits for a workstation and NAS marked on the charge and runtime bars](screenshots/monitor.png)
+![UPS monitor during an outage, with shutdown limits for a desktop and NAS marked on the runtime bar](screenshots/monitor.png)
 
 ## Getting started
 
@@ -49,7 +49,7 @@ Once you're signed in, **UPS monitor** marks each device's limit on the battery 
 
 If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.
 
-![Shutdown settings for a NAS, router and workstation](screenshots/device-shutdown.png)
+![Shutdown settings for a NAS, router and desktop](screenshots/device-shutdown.png)
 
 ## After the power comes back
 
