@@ -18,9 +18,11 @@ Keep source code and development history in PowerAcorn-Dev. This repository hold
 - [ ] Download the draft assets with a maintainer account and compare every file with the tested candidate. Verify installation from the downloaded files in isolation. Testers without draft access can test the identical candidate through the private testing channel.
 - [ ] Write release notes covering what changed, installation and upgrade steps, supported systems, known limitations, native shutdown checks and recovery instructions. Label GitHub’s automatic source archives as documentation only.
 - [ ] If a file changes, repeat verification and testing before requesting approval.
+- [ ] Compare `install.sh` on the release repository’s main branch with the output of `packaging/public-installer.sh` in Dev. Verify the pinned key against the release signer. Only publish once all signed files are available together.
 
 ## Publish the release
 
 - [ ] Review repository history, metadata and screenshots for private information. Confirm a working private vulnerability reporting channel, supported versions, release terms and a trusted way to verify the signing key.
 - [ ] Obtain explicit owner approval for the version and artifacts. Changing repository visibility requires a separate decision.
+- [ ] Once the repository and release are public, run the one-line command in `INSTALL.md` with `bash -s -- --verify-only` on amd64 and arm64 without credentials. Check that it selects the expected release.
 - [ ] After publication, verify the download links and signatures with ordinary reader access. Check the download links, signing key fingerprint and installation steps in the user guide. Keep version-specific changes in the release notes.

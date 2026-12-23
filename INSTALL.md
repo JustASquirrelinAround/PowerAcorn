@@ -10,6 +10,26 @@ Already running PowerAcorn? See [Upgrade PowerAcorn](#upgrade-poweracorn).
 - PowerAcorn uses the distribution’s NUT packages. The installer checks for `nut-server` and `nut-client` version 2.8.0 or later and uses APT to install missing packages. If your distribution ships an older version, upgrade it first.
 - If NUT already protects this computer, back up its configuration and leave the monitor running. You can use your existing UPS settings.
 
+## Install or update with one command
+
+Run this command in a terminal on the server or over SSH. You’ll need Bash, curl and OpenSSL. Use your usual account with sudo or run it as root on systems such as DietPi.
+
+```sh
+curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
+```
+
+The installer selects the right Linux download, checks the release signature and verifies the installer and archive before asking for administrator access. It uses the newest published beta until a stable release is available. After that it prefers stable releases. You don’t need a GitHub account, token, Python or jq.
+
+On first install, choose a password for the dashboard and [connect your UPS](#connect-your-ups). The installer prints the HTTPS address. For an existing installation, see [Upgrade PowerAcorn](#upgrade-poweracorn).
+
+The command runs [install.sh](install.sh) directly from this repository. To review it first, save the script and open it in a text editor before running `bash install.sh`. You can also check the downloads without installing anything.
+
+```sh
+curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash -s -- --verify-only
+```
+
+If you prefer to check the signing key independently, follow the manual steps below.
+
 ## Get the installer
 
 Open [PowerAcorn releases](https://github.com/JustASquirrelinAround/PowerAcorn/releases) and expand **Assets** for the version you want. On the Linux computer, run `dpkg --print-architecture` to choose the right download.
@@ -68,12 +88,19 @@ Wait for stable utility power. Download a backup in **Settings → Backup and re
 
 **Enabled shutdown switches stay on during upgrades from Build 11 onward.** If you want to test without sending remote shutdown commands, turn those switches off under **Shutdown → Other devices** first.
 
-Repeat the [download and verification steps](#get-the-installer) with the new release. The installer preserves the administrator password. Check the version under **Settings → About**, then confirm readings, server protection and device switches.
+Run the same command you used to install PowerAcorn.
+
+```sh
+curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
+```
+
+The installer preserves the administrator password and settings. Check the version under **Settings → About**, then confirm readings, server protection and device switches.
 
 ## Troubleshooting
 
 | Problem | What to check |
 | --- | --- |
+| The installer can’t reach GitHub | Check the server’s internet connection. If GitHub is limiting downloads, wait and try again or use the [manual download](#get-the-installer). |
 | The page won’t open | Use the printed HTTPS address. Check that the server is reachable and its firewall allows TCP port 443 from your network. |
 | USB setup reports a permissions error | Open **Fix USB permissions**. Reconnect only the USB data cable. Leave the power cables in place. |
 | The UPS is online but server protection is off | Open **Shutdown → This server**. Reading the UPS and configuring native shutdown are separate steps. |

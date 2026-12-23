@@ -8,7 +8,17 @@ Setting up NUT by hand usually means choosing a driver, editing several files an
 
 If NUT already monitors your UPS, you can keep your existing configuration. From the dashboard you can set up email alerts, check server protection and choose when to shut down other devices over SSH. Monitoring continues after you close the browser.
 
-[Download the latest beta](https://github.com/JustASquirrelinAround/PowerAcorn/releases) · [Installation guide](INSTALL.md) · [Upgrading](INSTALL.md#upgrade-poweracorn)
+## Install or update
+
+Run this on the 64-bit Debian, Ubuntu or Raspberry Pi OS computer that monitors your UPS. If you're updating, [back up your settings first](INSTALL.md#upgrade-poweracorn).
+
+```sh
+curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
+```
+
+The installer downloads and verifies the release for your computer. On a new installation, choose an administrator password and open the HTTPS address it prints. Run the same command to update. Your settings and password stay in place.
+
+[Installation guide](INSTALL.md) · [Manual downloads](INSTALL.md#get-the-installer) · [Release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases)
 
 ![UPS monitor showing battery charge, estimated runtime and load for a server rack UPS](screenshots/monitor.png)
 
@@ -18,9 +28,8 @@ If NUT already monitors your UPS, you can keep your existing configuration. From
 - A UPS that the setup wizard can detect over USB or that NUT already monitors on that computer.
 - A phone or computer with a browser on the same network.
 
-1. [Install PowerAcorn](INSTALL.md) on the Linux computer. Choose an administrator password when prompted.
-2. Open the HTTPS address the installer prints and sign in. Go to **UPS devices → Add a UPS** and select your UPS. If NUT already monitors it, choose **Remember these UPS devices** instead.
-3. Open **UPS monitor** to check the readings. The setup checklist there walks you through server protection, battery dates and email alerts. You can hide it and bring it back under **Settings → Preferences**.
+1. Sign in, open **UPS devices → Add a UPS** and select your UPS. If NUT already monitors it, choose **Remember these UPS devices** instead.
+2. Open **UPS monitor** to check the readings. The setup checklist there walks you through server protection, battery dates and email alerts. You can hide it and bring it back under **Settings → Preferences**.
 
 By default, anyone on your network can open the dashboard and see live readings. Changing settings always needs a sign-in. To hide the readings too, turn on **Require sign-in for UPS readings** under **Settings → Sharing and access**. Don't expose PowerAcorn to the internet.
 
