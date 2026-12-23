@@ -18,11 +18,11 @@ Run this on the 64-bit Debian, Ubuntu or Raspberry Pi OS computer that monitors 
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
 ```
 
-The installer downloads and verifies the release for your computer. On a new installation, choose an administrator password and open the HTTPS address it prints. Run the same command to update. Your settings and password stay in place.
+You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On a new installation, choose an administrator password, open the HTTPS address it prints and compare the certificate fingerprint with the one in the terminal. To update, run the same command while the power is stable. Your password, settings and shutdown switches stay in place.
 
 [Installation guide](INSTALL.md) · [Manual downloads](INSTALL.md#get-the-installer) · [Release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases)
 
-![UPS monitor showing battery charge, estimated runtime and load for a server rack UPS](screenshots/monitor.png)
+![UPS monitor during an outage, with shutdown limits for a workstation and NAS marked on the charge and runtime bars](screenshots/monitor.png)
 
 ## Getting started
 
@@ -37,7 +37,7 @@ By default, anyone on your network can open the dashboard and see live readings.
 
 ## What happens during an outage?
 
-**The computer running PowerAcorn** has its own setting. Open **Shutdown → This server** to check native protection. If it's off, choose **Turn on server protection** and follow the prompts for the UPS that powers the computer. Once configured, NUT handles shutdown even if PowerAcorn stops. To confirm it's running and starts at boot, check **Troubleshooting → Details → Server protection**.
+**The computer running PowerAcorn** has its own setting. Open **Shutdown → This server** to check native protection. If it's off, choose **Turn on server protection** and follow the prompts for the UPS that powers the computer. Once configured, NUT handles shutdown even if PowerAcorn stops. To confirm it's running and starts at boot, check **Troubleshooting → Details → Server protection**. Some UPS models cut power to all battery-backed outlets after the server shuts down, so check what else is plugged in first.
 
 **Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. Choose a preset, such as Synology, UniFi or Linux, check the command for your model and enter the SSH login. Set a threshold for battery charge, remaining runtime or time on battery. You can also use the UPS’s low battery signal.
 
@@ -45,13 +45,15 @@ By default, anyone on your network can open the dashboard and see live readings.
 - **Preview** shows what would run and when. It doesn't connect to the device.
 - **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command only when fresh readings show the UPS is on battery and your threshold is met.
 
+Once you're signed in, **UPS monitor** marks each device's limit on the battery charge and runtime bars. During an outage, a label above the runtime bar shows the estimate from just before the power went out.
+
 If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.
 
-![Shutdown settings for a storage server, gateway and workstation](screenshots/device-shutdown.png)
+![Shutdown settings for a NAS, router and workstation](screenshots/device-shutdown.png)
 
 ## After the power comes back
 
-Open **History** to see what happened during the outage.
+Devices set to “turn on when power returns” start up on their own. Check that setting on each device. Others need a manual restart. Open **History** to see what happened during the outage.
 
 - **Outages** shows how long the UPS ran on battery and how low the charge fell.
 - **Events** lists power and connection changes.
