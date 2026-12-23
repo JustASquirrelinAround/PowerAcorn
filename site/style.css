@@ -10,6 +10,15 @@
   --panel: #fff;
   --shade: #eaf1f0;
   --space: clamp(3rem, 5.8vw, 5.25rem);
+  --hero: #134139;
+  --card: #fff;
+  --card-ink: #10302a;
+  --card-muted: #4b6560;
+  --card-line: #dbe6e3;
+  --card-fill: #00745b;
+  --card-track: #c8d6d2;
+  --warn: #f8e9e8;
+  --warn-ink: #b23a32;
   background: var(--paper);
   color: var(--ink);
   font: 100%/1.55 system-ui, sans-serif;
@@ -35,8 +44,9 @@ h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: 1.25rem }
 h3 { font-size: 1.15rem; letter-spacing: -.02em; margin-bottom: .7rem; color: var(--ink) }
 p, li { text-wrap: pretty; color: var(--muted) }
 strong { color: var(--ink) }
-header, .hero, footer { color: #f0faf6; background: var(--pine) }
-header { border-bottom: 1px solid #285048 }
+header, .hero, footer { color: #f0faf6; background: var(--hero) }
+header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #285048 }
+html { scroll-padding-top: var(--header, 5rem) }
 .bar, .bar a, nav, .actions, .button, .links, footer .wrap { display: flex; align-items: center }
 .bar { min-height: 4.9rem; gap: .9rem }
 .bar a, .button, footer a { text-decoration: none; color: inherit }
@@ -64,10 +74,9 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 
 /* Outage example. With JavaScript the whole hero stays on screen while the
    page scrolls past the .track spacer, and scroll progress picks the step. */
-.hero { position: relative; isolation: isolate; border-bottom: 3px solid #5dbb97 }
-/* Texture: a faint dot grid. It moves with the page while the outage
-   scene stays pinned, so scrolling stays visible. */
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+.hero { position: relative; isolation: isolate; clip-path: inset(0); border-bottom: 3px solid #5dbb97 }
+/* Texture: a faint dot grid fixed to the window. The hero clips it. */
+.hero::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(circle, #8cedc81c 1.1px, transparent 1.6px) 0 0 / 22px 22px }
 .scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5%; align-items: center; padding-block: 2.5rem }
 .scene h1 { font-size: clamp(2.3rem, 3.5vw, 3.2rem) }
@@ -76,23 +85,23 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 
 /* A simplified copy of the UPS card in the app, drawn in HTML so it stays
    readable on phones and its numbers can follow the scroll. */
-.ups { grid-area: ups; border-radius: .8rem; overflow: hidden; background: #fff; color: #10302a; border: 1px solid #2f5a51; box-shadow: 0 18px 40px #00000040; font-size: .85rem }
+.ups { grid-area: ups; border-radius: .8rem; overflow: hidden; background: var(--card); color: var(--card-ink); border: 1px solid #2f5a51; box-shadow: 0 18px 40px #00000040; font-size: .85rem }
 .ups-head { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.1rem; background: #154539; color: #f0faf6 }
 .ups-head div { display: grid; gap: .15rem }
 .ups-head strong { color: #f0faf6; font-size: 1.15rem; letter-spacing: -.02em }
 .ups-head span { color: #c1d8d3; font-size: .75rem }
 .ups-state { border-left: 2px solid var(--tone, #f0b95e); padding-left: .75rem; justify-items: start }
 .ups-state b { background: #1f5446; color: var(--tone, #f0b95e); border-radius: .3rem; padding: .1rem .45rem; font-size: .8rem }
-.ups-row { display: flex; justify-content: space-between; padding: .55rem 1.1rem; border-bottom: 1px solid #dbe6e3; color: #4b6560 }
-.ups-row b { color: #10302a }
-.ups[data-warning] .ups-row { background: #f8e9e8; color: #10302a; box-shadow: inset 3px 0 #c0473f }
-.ups[data-warning] .ups-row span { color: #b23a32; font-weight: 650 }
+.ups-row { display: flex; justify-content: space-between; padding: .55rem 1.1rem; border-bottom: 1px solid var(--card-line); color: var(--card-muted) }
+.ups-row b { color: var(--card-ink) }
+.ups[data-warning] .ups-row { background: var(--warn); color: var(--card-ink); box-shadow: inset 3px 0 #c0473f }
+.ups[data-warning] .ups-row span { color: var(--warn-ink); font-weight: 650 }
 .ups-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: .9rem 1.1rem 1rem }
-.ups-stats div { display: grid; align-content: start; gap: .2rem; padding-inline: .9rem; border-left: 1px solid #dbe6e3 }
+.ups-stats div { display: grid; align-content: start; gap: .2rem; padding-inline: .9rem; border-left: 1px solid var(--card-line) }
 .ups-stats div:first-child { padding-left: 0; border: 0 }
-.ups-stats span { color: #4b6560; font-size: .78rem }
+.ups-stats span { color: var(--card-muted); font-size: .78rem }
 .ups-stats b { font-size: 1.6rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
-.ups-stats i { height: 5px; margin-top: .35rem; border-radius: 3px; background: linear-gradient(to right, #00745b calc(var(--value) * 100%), #c8d6d2 0) }
+.ups-stats i { height: 5px; margin-top: .35rem; border-radius: 3px; background: linear-gradient(to right, var(--card-fill) calc(var(--value) * 100%), var(--card-track) 0) }
 
 /* The ruler is the outage in order. Each device sits at its trigger. */
 .ruler { grid-area: ruler; position: relative; list-style: none; margin: 0; padding: 0; --line: 4px }
@@ -117,14 +126,14 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 
 .js .hero .track { display: block; height: 160vh }
 .js .scene .track { display: none }
-.js .scene { position: sticky; top: 0; min-height: 100svh }
+.js .scene { position: sticky; top: var(--header, 0px); min-height: calc(100svh - var(--header, 0px)) }
 .js .log li:not(.latest) { opacity: .7 }
 .js .log li.upcoming { opacity: .35 }
 .js .log li:not(.latest) p { display: none }
-.js .log li.latest { animation: arrive .35s ease-out }
+.js .log li.arrived { animation: arrive .35s ease-out }
 @keyframes arrive { from { opacity: 0; transform: translateY(.5rem) } }
 @media (prefers-reduced-motion: reduce) {
-  .js .log li.latest { animation: none }
+  .js .log li.arrived { animation: none }
 }
 
 .tour, .faq { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 6%; padding-block: var(--space); align-items: start }
@@ -146,12 +155,19 @@ summary:hover, details[open] summary, summary svg { color: var(--accent) }
 .views a:hover, .views a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--pale) }
 .screen { display: block; background: var(--shade); border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; box-shadow: 0 12px 32px #09272212; cursor: zoom-in }
 .screen img { display: block; width: 100%; height: auto; aspect-ratio: 1280/950; object-fit: contain; background: #eaf1f0; object-position: top }
-/* Phone and tablet screenshots are tall. Show them at a readable width and
-   let them scroll inside the same frame as the desktop views. */
-.screen.portrait { aspect-ratio: 1280 / 950; overflow-y: auto; overscroll-behavior: contain; background: var(--shade); padding: 1.2rem 0 }
-.screen.portrait img { aspect-ratio: auto; height: auto; margin-inline: auto; border-radius: .9rem; border: 1px solid var(--line); background: none }
-.screen.phone img { width: min(19rem, 62%) }
-.screen.tablet img { width: min(30rem, 80%) }
+/* Phone and tablet screenshots are split into parts of the page, shown
+   one at a time in the same frame as the desktop views. */
+.stage { position: relative }
+.screen { touch-action: pan-y }
+.screen img { -webkit-user-drag: none; user-select: none }
+.screen.portrait img { object-position: center; padding: 1rem 0 4.2rem }
+.parts { position: absolute; inset: auto 0 .7rem; display: flex; justify-content: center; align-items: center; gap: .5rem; pointer-events: none }
+.parts button, .parts span { pointer-events: auto; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 12px #0000001f }
+.parts button { display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50% }
+.parts .part-prev svg { transform: rotate(180deg) }
+.parts button:disabled { opacity: .4; cursor: default }
+.parts button:not(:disabled):hover { background: var(--pale) }
+.parts span { border-radius: 2rem; padding: .3rem .8rem; font-size: .85rem; font-weight: 600 }
 figcaption, .controls, dialog > div:first-child, .command, .command button { display: flex; align-items: center; gap: .6rem }
 figcaption { justify-content: space-between; font-size: .89rem; color: var(--muted); min-height: 3.5rem; padding-top: .6rem }
 .controls { gap: .15rem; font-variant-numeric: tabular-nums }
@@ -201,6 +217,15 @@ footer a { color: #b2f1db }
   --shade: #1a2c2f;
   --pale: #234940;
   --panel: #101d20;
+  --hero: #092722;
+  --card: #1a2c2f;
+  --card-ink: #edf8f5;
+  --card-muted: #afc7c2;
+  --card-line: #38504f;
+  --card-fill: #81e0c1;
+  --card-track: #38504f;
+  --warn: #3a2524;
+  --warn-ink: #f28b82;
 }
 :root[data-theme=dark] .command { border: 1px solid #48756b }
 @media (prefers-color-scheme: dark) {
@@ -214,6 +239,15 @@ footer a { color: #b2f1db }
     --shade: #1a2c2f;
     --pale: #234940;
     --panel: #101d20;
+    --hero: #092722;
+    --card: #1a2c2f;
+    --card-ink: #edf8f5;
+    --card-muted: #afc7c2;
+    --card-line: #38504f;
+    --card-fill: #81e0c1;
+    --card-track: #38504f;
+    --warn: #3a2524;
+    --warn-ink: #f28b82;
   }
   :root:not([data-theme=light]) .command { border: 1px solid #48756b }
 }
@@ -280,8 +314,7 @@ footer a { color: #b2f1db }
   .js .scene { position: static; min-height: 0 }
   .js .scene .track { display: block; height: 70vh }
   .story small { margin-top: .5rem }
-  .js .pin { position: sticky; top: 0; z-index: 1; padding-bottom: .5rem }
-  .js .pin.stuck { background: var(--pine); box-shadow: 0 0 0 100vmax var(--pine), 0 14px 18px -10px #00000080; clip-path: inset(0 -100vmax -2rem) }
+  .js .pin { position: sticky; top: var(--header, 0px); z-index: 1; padding-bottom: .5rem }
   .js .log li:not(.latest) span { display: none }
 
   .actions { gap: .65rem }
@@ -301,4 +334,20 @@ footer a { color: #b2f1db }
 @media (max-width: 23rem) {
   .actions { display: grid }
   .button { width: 100% }
+}
+
+/* Narrow phones: the GitHub link shows its icon only. */
+@media (max-width: 25rem) {
+  .github span, .github svg:last-child, .github::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .bar .github { margin-left: .2rem; min-width: 40px; justify-content: center }
+  .bar { column-gap: .45rem }
+  .brand { font-size: 1.1rem; gap: .4rem }
+  .brand svg { width: 1.35rem }
+  .bar .beta { font-size: .72rem; padding: 0 .4rem }
+}
+/* Short phones: keep the pinned card, ruler and log on screen. */
+@media (max-width: 46rem) and (max-height: 720px) {
+  .js .story h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .js .story small { display: none }
+  .js .ruler { margin-top: .6rem }
 }

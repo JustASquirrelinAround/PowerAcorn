@@ -6,7 +6,7 @@ const isDark = () => (root.dataset.theme || (systemDark.matches ? 'dark' : 'ligh
 function applyTheme() {
   const dark = isDark();
   themeButton.setAttribute('aria-pressed', dark);
-  if (links.length) show(links[current]);
+  if (links.length) show(links[current], true);
 }
 themeButton.hidden = false;
 themeButton.onclick = () => {
@@ -24,25 +24,62 @@ const screenLink = document.querySelector('.screen');
 const screenImage = screenLink.querySelector('img');
 const controls = document.querySelector('.controls');
 const viewer = document.querySelector('dialog');
-const caption = document.querySelector('figcaption > span');
 let current = 0;
 
-function show(link) {
+// Phone and tablet screenshots are split into parts of the page.
+// Arrows or a sideways swipe move between them.
+const parts = document.querySelector('.parts');
+let part = 0;
+
+function partSource(link) {
+  const count = +link.dataset.parts || 0;
+  return themed(count ? link.href.replace(/\.png$/, `-${part + 1}.png`) : link.href);
+}
+
+function show(link, keepPart = false) {
   const group = link.closest('details');
   group.open = true;
   links[current].removeAttribute('aria-current');
+  if (!keepPart || links[current] !== link) part = 0;
   current = links.indexOf(link);
   link.setAttribute('aria-current', 'true');
-  const portrait = link.pathname.match(/monitor-(phone|tablet)\.png$/)?.[1];
-  screenLink.href = screenImage.src = themed(link.href);
-  screenImage.alt = link.dataset.alt;
-  screenLink.className = 'screen' + (portrait ? ' portrait ' + portrait : '');
-  screenLink.scrollTop = 0;
-  caption.textContent = portrait ? 'Simulated readings. Scroll to see more.' : 'Simulated UPS readings';
+  const count = +link.dataset.parts || 0;
+  screenImage.src = partSource(link);
+  screenLink.href = screenImage.src;
+  screenImage.alt = link.dataset.alt + (count ? `, part ${part + 1} of ${count}` : '');
+  screenLink.classList.toggle('portrait', count > 0);
+  parts.hidden = !count;
+  if (count) {
+    parts.querySelector('span').textContent = `Part ${part + 1} of ${count}`;
+    parts.querySelector('.part-prev').disabled = part === 0;
+    parts.querySelector('.part-next').disabled = part === count - 1;
+  }
   controls.querySelector('span').textContent = `${current + 1} of ${links.length}`;
   viewer.querySelector('strong').textContent = link.textContent;
   viewer.querySelector('a').href = themed(link.href);
 }
+
+function movePart(step) {
+  const link = links[current];
+  const count = +link.dataset.parts || 0;
+  const next = part + step;
+  if (!count || next < 0 || next >= count) return false;
+  part = next;
+  show(link, true);
+  return true;
+}
+parts.querySelector('.part-prev').onclick = () => movePart(-1);
+parts.querySelector('.part-next').onclick = () => movePart(1);
+
+let swipeStart = null, swiped = false;
+screenLink.addEventListener('pointerdown', event => { swipeStart = event.clientX; swiped = false });
+screenLink.addEventListener('pointerup', event => {
+  if (swipeStart === null) return;
+  const distance = event.clientX - swipeStart;
+  swipeStart = null;
+  if (Math.abs(distance) > 40) swiped = movePart(distance < 0 ? 1 : -1) || swiped;
+});
+screenLink.addEventListener('pointercancel', () => { swipeStart = null });
 
 for (const link of links) {
   link.addEventListener('click', event => {
@@ -72,6 +109,7 @@ function enlarge() {
 screenLink.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  if (swiped) { swiped = false; return; }
   enlarge();
 });
 controls.querySelector('.zoom').onclick = enlarge;
@@ -108,6 +146,7 @@ const bar = name => ups.querySelector(`[data-bar="${name}"]`);
 const ruler = document.querySelector('.ruler');
 const marks = [...ruler.querySelectorAll('li')];
 const entries = [...document.querySelectorAll('.log li')];
+const log = document.querySelector('.log');
 
 // Readings at points in the outage, from 0 (power fails) to 1.
 // Charge and runtime fall in between. Load drops as devices shut down.
@@ -148,10 +187,18 @@ function render(at) {
   field('row-value').textContent = low ? 'Battery charge is low' : restored ? '120.6 V' : '0 V';
   marks.forEach(mark => mark.classList.toggle('reached', at >= parseFloat(mark.style.getPropertyValue('--at'))));
   const shown = entries.filter(entry => at >= +entry.dataset.at);
+  const before = entries.find(entry => entry.classList.contains('latest'));
   entries.forEach(entry => {
     entry.classList.toggle('upcoming', !shown.includes(entry));
     entry.classList.toggle('latest', entry === shown.at(-1));
   });
+  // Animate only an entry that becomes current while scrolling.
+  const now = shown.at(-1);
+  if (log.classList.contains('ready') && now !== before) {
+    entries.forEach(entry => entry.classList.remove('arrived'));
+    void now.offsetWidth;
+    now.classList.add('arrived');
+  }
 }
 
 let queued = false;
@@ -162,14 +209,12 @@ function update() {
   const pinned = track.previousElementSibling;
   const top = parseFloat(getComputedStyle(pinned).top) || 0;
   const moved = top + pinned.offsetHeight - track.getBoundingClientRect().top;
-  pinned.classList.toggle('stuck', moved > 0 && moved < track.offsetHeight + pinned.offsetHeight);
   render(Math.min(1, Math.max(0, moved / track.offsetHeight)));
 }
 function queue() {
   if (!queued) { queued = true; requestAnimationFrame(update); }
 }
 // Reserve the height of the tallest step so the layout never shifts.
-const log = document.querySelector('.log');
 function reserve() {
   log.style.minHeight = '0';
   const latest = entries.find(entry => entry.classList.contains('latest'));
@@ -183,6 +228,15 @@ function reserve() {
 }
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', () => { reserve(); queue(); });
+// The header stays at the top, so pinned parts sit below it.
+const header = document.querySelector('header');
+new ResizeObserver(() => {
+  root.style.setProperty('--header', header.offsetHeight + 'px');
+  queue();
+}).observe(header);
+
 update();
 reserve();
 document.fonts?.ready.then(reserve);
+// Only log entries that appear while scrolling animate in.
+requestAnimationFrame(() => requestAnimationFrame(() => log.classList.add('ready')));

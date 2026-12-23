@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=10">
-  <script src="site/page.js?v=9" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=12">
+  <script src="site/page.js?v=12" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,7 +38,7 @@
       </nav>
       <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><span>Dark theme</span></button>
       <a class="github" href="https://github.com/JustASquirrelinAround/PowerAcorn">
-        <svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg>
+        <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg aria-hidden="true"><use href="#external"/></svg>
       </a>
     </div>
   </header>
@@ -108,8 +108,8 @@
           <p>See which UPS is on battery, how much power your equipment draws and how long it can keep running.</p>
           <div class="views">
             <a href="screenshots/monitor.png" data-alt="Server rack UPS on utility power with 99% charge and 34 minutes of estimated runtime">Desktop</a>
-            <a href="screenshots/monitor-tablet.png" data-alt="UPS monitor on a tablet">Tablet</a>
-            <a href="screenshots/monitor-phone.png" data-alt="UPS readings in a single column on a phone">Phone</a>
+            <a href="screenshots/monitor-tablet.png" data-parts="2" data-alt="UPS monitor on a tablet">Tablet</a>
+            <a href="screenshots/monitor-phone.png" data-parts="3" data-alt="UPS readings in a single column on a phone">Phone</a>
           </div>
         </details>
         <details name="tour">
@@ -142,9 +142,16 @@
         </details>
       </div>
       <figure>
-        <a class="screen" href="screenshots/monitor.png" aria-label="Enlarge screenshot">
-          <img src="screenshots/monitor.png" alt="Server rack UPS on utility power with 99% charge and 34 minutes of estimated runtime" width="1280" height="950">
-        </a>
+        <div class="stage">
+          <a class="screen" href="screenshots/monitor.png" aria-label="Enlarge screenshot">
+            <img src="screenshots/monitor.png" alt="Server rack UPS on utility power with 99% charge and 34 minutes of estimated runtime" width="1280" height="950">
+          </a>
+          <div class="parts" hidden>
+            <button class="part-prev" aria-label="Higher on the page"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span aria-live="polite"></span>
+            <button class="part-next" aria-label="Lower on the page"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
         <figcaption>
           <span>Simulated UPS readings</span>
           <div class="controls" hidden>
