@@ -7,8 +7,8 @@
   <meta name="description" content="Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser.">
   <meta name="theme-color" content="#092722">
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=6">
-  <script src="site/page.js?v=6" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=7">
+  <script src="site/page.js?v=7" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -51,39 +51,49 @@
           </div>
         </div>
         <div class="pin">
-          <div class="frames">
-            <img class="current" src="site/outage-battery.webp" width="1400" height="321" alt="UPS monitor: Server rack UPS on battery with 82% charge and 18 minutes of runtime.">
-            <img src="site/outage-nas.webp" width="1400" height="321" loading="lazy" aria-hidden="true" alt="UPS monitor: on battery with 31% charge and 5 minutes of runtime.">
-            <img src="site/outage-router.webp" width="1400" height="390" loading="lazy" aria-hidden="true" alt="UPS monitor: on battery with a low battery warning, 12% charge and 2 minutes of runtime.">
-            <img src="site/outage-restored.webp" width="1400" height="321" loading="lazy" aria-hidden="true" alt="UPS monitor: online and charging at 14%.">
+          <div class="ups" role="img" aria-label="Example UPS reading during an outage">
+            <div class="ups-head">
+              <div><strong>Server rack UPS</strong><span>Smart-UPS 1500</span></div>
+              <div class="ups-state"><b data-field="state">On battery</b><span data-field="note">Battery is supplying power.</span></div>
+            </div>
+            <div class="ups-row"><span data-field="row-label">Input voltage</span><b data-field="row-value">0 V</b></div>
+            <div class="ups-stats">
+              <div><span>Battery charge</span><b data-field="charge">82%</b><i data-bar="charge" style="--value: .82"></i></div>
+              <div><span>Estimated runtime</span><b data-field="runtime">18 min</b></div>
+              <div><span>Output load</span><b data-field="load">34%</b><i data-bar="load" style="--value: .34"></i></div>
+            </div>
           </div>
-          <ul class="devices" aria-label="Device status in this example">
-            <li><strong>NAS</strong><span data-states="on off off starting">Running</span></li>
-            <li><strong>Router</strong><span data-states="on on off starting">Running</span></li>
-            <li><strong>This server</strong><span data-states="on on off starting">Running</span></li>
-          </ul>
-          <small>Simulated readings</small>
-          <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <ol class="ruler" aria-label="Shutdown triggers in this example">
+            <li style="--at: 0"><b>Power out</b><span>18 min left</span></li>
+            <li style="--at: .3"><b>NAS</b><span>5 min left</span></li>
+            <li style="--at: .58"><b>Router</b><span>Low battery</span></li>
+            <li style="--at: .82"><b>Power back</b><span>Recharging</span></li>
+          </ol>
           <section class="story" aria-labelledby="outage-title">
             <h2 id="outage-title">What happens in an outage</h2>
-            <ol class="steps">
-              <li class="current">
-                <h3>Power goes out</h3>
-                <p>The UPS switches to battery and reports 18 minutes of runtime. PowerAcorn emails you. Everything keeps running.</p>
+            <ol class="log">
+              <li data-at="0">
+                <span>18 min left</span><b>Switched to battery</b>
+                <p>PowerAcorn emails you. The NAS, router and server keep running.</p>
               </li>
-              <li>
-                <h3>The NAS shuts down</h3>
-                <p>Runtime drops to the 5-minute limit you set for the NAS. PowerAcorn signs in over SSH and runs its shutdown command. The router and server stay on.</p>
+              <li data-at=".3">
+                <span>5 min left</span><b>NAS: Shutdown command completed</b>
+                <p>Runtime reached the NAS trigger you set. PowerAcorn signed in over SSH and ran its shutdown command. The load drops.</p>
               </li>
-              <li>
-                <h3>The router and server shut down</h3>
-                <p>The UPS reports low battery, the trigger you chose for the router. PowerAcorn sends the router its shutdown command. NUT shuts down the server running PowerAcorn on its own, so this step doesn't depend on PowerAcorn.</p>
+              <li data-at=".58">
+                <span>2 min left</span><b>Low battery</b>
+                <p>PowerAcorn emails you again.</p>
               </li>
-              <li>
-                <h3>Power comes back</h3>
-                <p>The UPS starts recharging. Devices set to turn on when power returns start up again. Others wait for you to press the power button. <strong>History → Shutdowns</strong> lists the result for each device.</p>
+              <li data-at=".64">
+                <span>2 min left</span><b>Router: Shutdown command completed</b>
+                <p>The router's trigger is low battery. NUT shuts down this server on its own, so that step doesn't depend on PowerAcorn.</p>
+              </li>
+              <li data-at=".82">
+                <span>Charging</span><b>Utility power restored</b>
+                <p>Devices set to turn on when power returns start up. Others wait for you. <strong>History → Shutdowns</strong> lists each result.</p>
               </li>
             </ol>
+            <small>Simulated readings</small>
           </section>
         </div>
         <div class="track" aria-hidden="true"></div>

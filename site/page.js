@@ -71,34 +71,61 @@ copy.onclick = async () => {
 };
 
 // The outage example. A sticky block (the whole hero on wide screens, the
-// dashboard on phones) stays put while the page scrolls past the .track
-// spacer after it. How far the spacer has moved picks the step.
-// Without JavaScript the steps stay a plain list.
+// card and log on phones) stays put while the page scrolls past the .track
+// spacer after it. How far the spacer has moved sets the point in the outage.
+// Without JavaScript the card shows the first reading and the log is complete.
 document.documentElement.classList.add('js');
 const tracks = [...document.querySelectorAll('.track')];
-const bars = [...document.querySelectorAll('.progress span')];
-const steps = [...document.querySelectorAll('.steps li')];
-const frames = [...document.querySelectorAll('.frames img')];
-const statuses = [...document.querySelectorAll('.devices span')];
-const labels = { on: 'Running', off: 'Shut down', starting: 'Starting up' };
-let shown = -1;
+const ups = document.querySelector('.ups');
+const field = name => ups.querySelector(`[data-field="${name}"]`);
+const bar = name => ups.querySelector(`[data-bar="${name}"]`);
+const ruler = document.querySelector('.ruler');
+const marks = [...ruler.querySelectorAll('li')];
+const entries = [...document.querySelectorAll('.log li')];
 
-function showStep(index) {
-  if (index === shown) return;
-  shown = index;
-  steps.forEach((step, i) => {
-    step.classList.toggle('current', i === index);
-    step.classList.toggle('past', i < index);
+// Readings at points in the outage, from 0 (power fails) to 1.
+// Charge and runtime fall in between. Load drops as devices shut down.
+const curve = [
+  { at: 0, charge: 82, runtime: 18 },
+  { at: .3, charge: 31, runtime: 5 },
+  { at: .58, charge: 12, runtime: 2 },
+  { at: .82, charge: 12, runtime: 2 },
+  { at: 1, charge: 19, runtime: 4 },
+];
+function reading(at) {
+  let i = 1;
+  while (i < curve.length - 1 && at > curve[i].at) i++;
+  const a = curve[i - 1], b = curve[i];
+  const t = Math.min(1, Math.max(0, (at - a.at) / (b.at - a.at)));
+  return { charge: Math.round(a.charge + (b.charge - a.charge) * t), runtime: Math.round(a.runtime + (b.runtime - a.runtime) * t) };
+}
+
+let last = '';
+function render(at) {
+  const { charge, runtime } = reading(at);
+  const restored = at >= .82, low = at >= .58 && !restored;
+  const load = restored ? 9 : at >= .64 ? 21 : at >= .3 ? 24 : 34;
+  const key = [charge, runtime, load, restored, low, entries.filter(e => at >= +e.dataset.at).length].join();
+  ruler.style.setProperty('--done', at);
+  if (key === last) return;
+  last = key;
+  field('charge').textContent = charge + '%';
+  field('runtime').textContent = runtime + ' min';
+  field('load').textContent = load + '%';
+  bar('charge').style.setProperty('--value', charge / 100);
+  bar('load').style.setProperty('--value', load / 100);
+  field('state').textContent = restored ? 'Online' : 'On battery';
+  field('note').textContent = restored ? 'Battery is charging on utility power.' : 'Battery is supplying power.';
+  ups.style.setProperty('--tone', restored ? 'var(--mint)' : low ? '#f28b82' : '#f0b95e');
+  ups.toggleAttribute('data-warning', low);
+  field('row-label').textContent = low ? 'Warning' : 'Input voltage';
+  field('row-value').textContent = low ? 'Battery charge is low' : restored ? '120.6 V' : '0 V';
+  marks.forEach(mark => mark.classList.toggle('reached', at >= parseFloat(mark.style.getPropertyValue('--at'))));
+  const shown = entries.filter(entry => at >= +entry.dataset.at);
+  entries.forEach(entry => {
+    entry.hidden = !shown.includes(entry);
+    entry.classList.toggle('latest', entry === shown.at(-1));
   });
-  frames.forEach((frame, i) => {
-    frame.classList.toggle('current', i === index);
-    frame.setAttribute('aria-hidden', i !== index);
-  });
-  for (const status of statuses) {
-    const state = status.dataset.states.split(' ')[index];
-    status.dataset.now = state;
-    status.textContent = labels[state];
-  }
 }
 
 let queued = false;
@@ -109,9 +136,7 @@ function update() {
   const pinned = track.previousElementSibling;
   const top = parseFloat(getComputedStyle(pinned).top) || 0;
   const moved = top + pinned.offsetHeight - track.getBoundingClientRect().top;
-  const position = Math.min(1, Math.max(0, moved / track.offsetHeight)) * steps.length;
-  bars.forEach((bar, i) => bar.style.setProperty('--fill', Math.min(1, Math.max(0, position - i))));
-  showStep(Math.min(steps.length - 1, Math.floor(position)));
+  render(Math.min(1, Math.max(0, moved / track.offsetHeight)));
 }
 function queue() {
   if (!queued) { queued = true; requestAnimationFrame(update); }
