@@ -1,0 +1,89 @@
+# Install PowerAcorn
+
+Run the installer on the Linux computer that will monitor your UPS. You can use an SSH session from another computer. Once PowerAcorn is running, you’ll use a browser for setup.
+
+Already running PowerAcorn? See [Upgrade PowerAcorn](#upgrade-poweracorn).
+
+## Before you start
+
+- Use a 64-bit Debian, Ubuntu or Raspberry Pi OS host with systemd. Keep TCP port 443 available for the dashboard.
+- PowerAcorn uses the distribution’s NUT packages. The installer checks for `nut-server` and `nut-client` version 2.8.0 or later and uses APT to install missing packages. If your distribution ships an older version, upgrade it first.
+- If NUT already protects this computer, back up its configuration and leave the monitor running. You can use your existing UPS settings.
+
+## Get the installer
+
+Open [PowerAcorn releases](https://github.com/JustASquirrelinAround/PowerAcorn/releases) and expand **Assets** for the version you want. On the Linux computer, run `dpkg --print-architecture` to choose the right download.
+
+| Result | Download |
+| --- | --- |
+| `amd64` | `poweracorn-linux-amd64.tar.gz` |
+| `arm64` | `poweracorn-linux-arm64.tar.gz` |
+
+Save the archive, `install-bundle.sh`, `poweracorn-preview.pem`, `SHA256SUMS` and `SHA256SUMS.sig` in the same empty folder. If you downloaded them on another computer, copy all five files to the server. Leave the archive compressed. GitHub’s **Source code** links contain this documentation.
+
+## Verify and install
+
+Open a terminal in the download folder. Check the fingerprint of the release signing key.
+
+```sh
+openssl pkey -pubin -in poweracorn-preview.pem -outform DER | sha256sum
+```
+
+The current signing key fingerprint is `868e9811e710b4439ba059f3edc80a8186803afe836869bce68797a65274c8e3`. Confirm it with a trusted copy or the maintainer. Stop if it differs.
+
+Run these checks together. They verify the signed list of downloads, the installer and the archive for this computer.
+
+```sh
+archive="poweracorn-linux-$(dpkg --print-architecture).tar.gz"
+openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
+  test -f install-bundle.sh && test -f "$archive" &&
+  sha256sum --check --strict --ignore-missing SHA256SUMS &&
+  bash install-bundle.sh --verify-only
+```
+
+Check that the installer and your archive both show `OK`, the build matches the release and the last line says `Verified` followed by your archive’s name. If any check fails, stop and download the files again from the same release.
+
+Run the installer as root or with an account that can use sudo. It asks for elevated access when needed.
+
+```sh
+bash install-bundle.sh
+```
+
+On the first installation, choose an administrator password. Keep the terminal open so you can check the HTTPS address and certificate fingerprint.
+
+## Connect your UPS
+
+1. Open the printed HTTPS address from a browser on your network. Include `https://`, for example `https://192.168.1.42/`. PowerAcorn signs its own certificate. Compare the **certificate** fingerprint in the browser with the one printed by the installer before accepting it. This is a different fingerprint from the release signing key.
+2. Sign in and open **UPS devices → Add a UPS**. For a new USB setup, connect the data cable, select the UPS, give it a name and review the driver. You can set up up to four supported USB units together. If NUT already monitors the UPS, choose **Remember these UPS devices**.
+3. Check the charge and power source on **UPS monitor**. Choose your date and time formats during setup or later under **Settings → Preferences**.
+4. Open **Shutdown → This server** to check native protection. If the computer has one power supply and no other computer controls the UPS, trace the power cable to the correct UPS before choosing **Turn on server protection**. Some UPS models cut power to every battery-backed outlet after the server shuts down. Make sure the other equipment can safely lose power. Check the monitor and boot settings in **Troubleshooting**.
+
+To protect a NAS, router or another computer, follow [What happens during an outage?](README.md#what-happens-during-an-outage). For automatic startup, check the device’s **Turn on when power returns** setting.
+
+## Upgrade PowerAcorn
+
+Check **Settings → About → Check for updates**. You can also check the [release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases) in your browser.
+
+Wait for stable utility power. Download a backup in **Settings → Backup and restore** and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.
+
+**Enabled shutdown switches stay on during upgrades from Build 11 onward.** If you want to test without sending remote shutdown commands, turn those switches off under **Shutdown → Other devices** first.
+
+Repeat the [download and verification steps](#get-the-installer) with the new release. The installer preserves the administrator password. Check the version under **Settings → About**, then confirm readings, server protection and device switches.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| The page won’t open | Use the printed HTTPS address. Check that the server is reachable and its firewall allows TCP port 443 from your network. |
+| USB setup reports a permissions error | Open **Fix USB permissions**. Reconnect only the USB data cable. Leave the power cables in place. |
+| The UPS is online but server protection is off | Open **Shutdown → This server**. Reading the UPS and configuring native shutdown are separate steps. |
+| A shutdown result is uncertain | Check the device directly. PowerAcorn won’t repeat a command that may have reached the device during the same outage. |
+| An upgrade stopped | Save any backup path the installer prints. Check the rollback message and service status before retrying. Leave the installed generation record in place. |
+
+For a support request, open **Troubleshooting → Download diagnostics summary**. Review the file for identifying information before sharing it.
+
+## Moving or removing PowerAcorn
+
+On a new server, set up NUT first. Open **Settings → Backup and restore** and match the old UPS records to the new ones. Local names and inventory take priority. The backup excludes passwords, SMTP settings, API tokens and history. Restored devices start with automatic shutdown off. Check each connection before enabling it.
+
+To uninstall, turn off remote shutdown switches and finish any pending setup or recovery. Run `sudo /usr/bin/poweracorn uninstall --confirm` on the server. Omit `sudo` if you’re already root. This removes the PowerAcorn services and program. NUT and native server protection stay in place. The host keeps saved data and credentials, so reinstalling can reactivate any switches you left on.

@@ -1,0 +1,77 @@
+# PowerAcorn
+
+> **PowerAcorn is in beta.**
+
+PowerAcorn is a browser dashboard for [Network UPS Tools (NUT)](https://networkupstools.org/), the software many Linux systems use to monitor an uninterruptible power supply (UPS).
+
+Setting up NUT by hand usually means choosing a driver, editing several files and checking the readings from the command line. PowerAcorn walks you through that in your browser. Connect a supported UPS by USB, give it a name and review the driver PowerAcorn found. When you confirm, PowerAcorn backs up the original settings, configures NUT and checks for live readings. If setup fails, it tries to restore the previous settings and tells you if you need to finish recovery.
+
+If NUT already monitors your UPS, you can keep your existing configuration. From the dashboard you can set up email alerts, check server protection and choose when to shut down other devices over SSH. Monitoring continues after you close the browser.
+
+[Download the latest beta](https://github.com/JustASquirrelinAround/PowerAcorn/releases) · [Installation guide](INSTALL.md) · [Upgrading](INSTALL.md#upgrade-poweracorn)
+
+![UPS monitor showing battery charge, estimated runtime and load for a server rack UPS](screenshots/monitor.png)
+
+## Getting started
+
+- A 64-bit Linux computer running Debian, Ubuntu or Raspberry Pi OS with systemd and NUT 2.8 or newer. The installer can install missing NUT packages.
+- A UPS that the setup wizard can detect over USB or that NUT already monitors on that computer.
+- A phone or computer with a browser on the same network.
+
+1. [Install PowerAcorn](INSTALL.md) on the Linux computer. Choose an administrator password when prompted.
+2. Open the HTTPS address the installer prints and sign in. Go to **UPS devices → Add a UPS** and select your UPS. If NUT already monitors it, choose **Remember these UPS devices** instead.
+3. Open **UPS monitor** to check the readings. The setup checklist there walks you through server protection, battery dates and email alerts. You can hide it and bring it back under **Settings → Preferences**.
+
+By default, anyone on your network can open the dashboard and see live readings. Changing settings always needs a sign-in. To hide the readings too, turn on **Require sign-in for UPS readings** under **Settings → Sharing and access**. Don't expose PowerAcorn to the internet.
+
+## What happens during an outage?
+
+**The computer running PowerAcorn** has its own setting. Open **Shutdown → This server** to check native protection. If it's off, choose **Turn on server protection** and follow the prompts for the UPS that powers the computer. Once configured, NUT handles shutdown even if PowerAcorn stops. To confirm it's running and starts at boot, check **Troubleshooting → Details → Server protection**.
+
+**Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. Choose a preset, such as Synology, UniFi or Linux, check the command for your model and enter the SSH login. Set a threshold for battery charge, remaining runtime or time on battery. You can also use the UPS’s low battery signal.
+
+- **Test connection** checks the SSH login and reports whether it can confirm permission to run the command. It never sends a shutdown command.
+- **Preview** shows what would run and when. It doesn't connect to the device.
+- **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command only when fresh readings show the UPS is on battery and your threshold is met.
+
+If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.
+
+![Shutdown settings for a storage server, gateway and workstation](screenshots/device-shutdown.png)
+
+## After the power comes back
+
+Open **History** to see what happened during the outage.
+
+- **Outages** shows how long the UPS ran on battery and how low the charge fell.
+- **Events** lists power and connection changes.
+- **Shutdowns** shows the configured command and the result of each attempt. If the result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.
+- **Readings** charts a measurement over time, such as charge or input voltage.
+
+Each tab can export its records as a CSV file.
+
+![Battery charge over time with a reading selected on the chart](screenshots/history-trends.png)
+
+## Battery care and alerts
+
+To get a battery reminder, open **UPS devices → Edit → Edit dates** and enter when you installed the battery. PowerAcorn suggests a check date based on the interval you choose. Choose an interval from the battery manual or enter your own date, then save the record. If the UPS itself reports that the battery needs replacing, act on that right away.
+
+To get email, open **Alerts → Set up email alerts**, connect your mail provider and send a test message. In the email rules, choose which events should reach your inbox. Select **Battery review due** for a reminder on the date you saved. The **Choose events** button on the Alerts page only filters the list on that page. It doesn't change your email.
+
+## More screenshots
+
+These examples use simulated UPS readings.
+
+[Setup checklist](screenshots/setup-checklist.png) · [Server protection](screenshots/system-shutdown.png) · [Battery health](screenshots/battery-health.png) · [Events](screenshots/history-events.png) · [Outages](screenshots/history-outages.png) · [Shutdown history](screenshots/history-shutdowns.png)
+
+<p>
+  <img src="screenshots/monitor-dark.png" alt="UPS monitor in the dark theme on a tablet" width="480">
+  <img src="screenshots/monitor-phone.png" alt="UPS monitor in the dark theme on a phone" width="240">
+</p>
+
+## Help and licensing
+
+For setup problems, see the [installation and troubleshooting guide](INSTALL.md). To report a security issue privately, see [SECURITY.md](SECURITY.md).
+
+Anyone can install and use PowerAcorn for free, including at work. JustASquirrelinAround retains ownership. You need prior written permission to redistribute copies, even for free. To share PowerAcorn, send a link to the [official downloads](https://github.com/JustASquirrelinAround/PowerAcorn/releases).
+
+See the [PowerAcorn license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt).

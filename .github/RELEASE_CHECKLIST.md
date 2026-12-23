@@ -1,0 +1,26 @@
+# Release checklist
+
+Keep source code and development history in PowerAcorn-Dev. This repository holds the project page and release documentation. Attach the tested installer and signed archives to a GitHub release. Never mirror the source branches or tag a development commit here.
+
+## Prepare the build
+
+- [ ] Record the version, exact source commit, build generation, test results and supported platforms. Confirm the generation is higher than previous builds accepted by the installer.
+- [ ] Check the safety tests, security scans, reproducible builds and third-party distribution obligations. Resolve any critical security findings before release.
+- [ ] Compare the candidate’s `THIRD-PARTY-NOTICES.txt` with the copy in this repository. Update the repository copy if dependencies changed. Keep the signed release files intact.
+- [ ] Use the owner-approved release signer outside Git and CI. Keep the private key offline. Verify both Linux archives, the signed checksum list and the installer against trusted digests and the approved public key.
+- [ ] Test a clean installation, upgrade, failed upgrade recovery and native NUT independence on isolated systems with simulated UPS data. Check that setup preserves existing NUT settings and that Preview stays local and Test connection cannot issue shutdown commands.
+- [ ] Record exactly which hardware, operating systems and architectures were tested. Keep private logs, credentials and network details out of release assets.
+
+## Stage the same files here
+
+- [ ] Create a **draft** release against a reviewed documentation commit. Keep the source revision in the signed build manifest. A published pre-release is visible to everyone with repository access.
+- [ ] Attach only the verified installer, amd64 and arm64 archives, signed checksums, verification instructions, release terms and required third-party notices. Check that the installer uses version-specific release assets and needs no access to the source repository.
+- [ ] Download the draft assets with a maintainer account and compare every file with the tested candidate. Verify installation from the downloaded files in isolation. Testers without draft access can test the identical candidate through the private testing channel.
+- [ ] Write release notes covering what changed, installation and upgrade steps, supported systems, known limitations, native shutdown checks and recovery instructions. Label GitHub’s automatic source archives as documentation only.
+- [ ] If a file changes, repeat verification and testing before requesting approval.
+
+## Publish the release
+
+- [ ] Review repository history, metadata and screenshots for private information. Confirm a working private vulnerability reporting channel, supported versions, release terms and a trusted way to verify the signing key.
+- [ ] Obtain explicit owner approval for the version and artifacts. Changing repository visibility requires a separate decision.
+- [ ] After publication, verify the download links and signatures with ordinary reader access. Check the download links, signing key fingerprint and installation steps in the user guide. Keep version-specific changes in the release notes.
