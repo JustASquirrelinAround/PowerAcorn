@@ -104,7 +104,7 @@ let last = '';
 function render(at) {
   const { charge, runtime } = reading(at);
   const restored = at >= .82, low = at >= .58 && !restored;
-  const load = restored ? 9 : at >= .64 ? 21 : at >= .3 ? 24 : 34;
+  const load = restored ? 9 : at >= .58 ? 21 : at >= .3 ? 24 : 34;
   const key = [charge, runtime, load, restored, low, entries.filter(e => at >= +e.dataset.at).length].join();
   ruler.style.setProperty('--done', at);
   if (key === last) return;
@@ -123,7 +123,7 @@ function render(at) {
   marks.forEach(mark => mark.classList.toggle('reached', at >= parseFloat(mark.style.getPropertyValue('--at'))));
   const shown = entries.filter(entry => at >= +entry.dataset.at);
   entries.forEach(entry => {
-    entry.hidden = !shown.includes(entry);
+    entry.classList.toggle('upcoming', !shown.includes(entry));
     entry.classList.toggle('latest', entry === shown.at(-1));
   });
 }
@@ -141,6 +141,21 @@ function update() {
 function queue() {
   if (!queued) { queued = true; requestAnimationFrame(update); }
 }
+// Reserve the height of the tallest step so the layout never shifts.
+const log = document.querySelector('.log');
+function reserve() {
+  log.style.minHeight = '0';
+  const latest = entries.find(entry => entry.classList.contains('latest'));
+  let tallest = 0;
+  for (const entry of entries) {
+    entries.forEach(e => e.classList.toggle('latest', e === entry));
+    tallest = Math.max(tallest, log.offsetHeight);
+  }
+  entries.forEach(e => e.classList.toggle('latest', e === latest));
+  log.style.minHeight = tallest + 'px';
+}
 addEventListener('scroll', queue, { passive: true });
-addEventListener('resize', queue);
+addEventListener('resize', () => { reserve(); queue(); });
 update();
+reserve();
+document.fonts?.ready.then(reserve);

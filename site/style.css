@@ -99,7 +99,6 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .story { grid-area: story }
 .story h2 { color: #f0faf6; font-size: 1.4rem; letter-spacing: -.02em; margin: 1.5rem 0 .6rem }
 .log { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; align-content: start }
-.js .log { min-height: var(--log-height, 16.5rem) }
 .log li { display: grid; grid-template-columns: 6.2rem 1fr; column-gap: .8rem; align-items: baseline }
 .log span { color: #a9c3bd; font-size: .82rem; font-variant-numeric: tabular-nums }
 .log b { color: #f0faf6; font-weight: 600 }
@@ -111,8 +110,8 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .js .hero .track { display: block; height: 160vh }
 .js .scene .track { display: none }
 .js .scene { position: sticky; top: 0; min-height: 100svh }
-.js .log li[hidden] { display: none }
 .js .log li:not(.latest) { opacity: .7 }
+.js .log li.upcoming { opacity: .35 }
 .js .log li:not(.latest) p { display: none }
 .js .log li.latest { animation: arrive .35s ease-out }
 @keyframes arrive { from { opacity: 0; transform: translateY(.5rem) } }
@@ -249,7 +248,8 @@ footer a { color: #b2f1db }
   /* Phones: the intro scrolls away, then the card, ruler and log stay put. */
   .js .hero .track { display: none }
   .js .scene { position: static; min-height: 0 }
-  .js .scene .track { display: block; height: 140vh }
+  .js .scene .track { display: block; height: 70vh }
+  .story small { margin-top: .5rem }
   .js .pin { position: sticky; top: 0; z-index: 1; background: var(--pine); padding-bottom: .5rem }
   .js .log li:not(.latest) span { display: none }
 
