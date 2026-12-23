@@ -70,21 +70,28 @@ copy.onclick = async () => {
   }
 };
 
-// This example only switches between readings and descriptions in the page.
-const sequence = document.querySelector('.sequence');
-const stages = sequence.querySelectorAll('button');
-const descriptions = document.querySelectorAll('.events p');
+// The outage example follows the step nearest the middle of the screen.
+// Without JavaScript the first image and all steps stay visible.
+const steps = [...document.querySelectorAll('.steps li')];
+const frames = [...document.querySelectorAll('.frames img')];
+const statuses = [...document.querySelectorAll('.devices span')];
+const labels = { on: 'Running', off: 'Shut down', starting: 'Starting up' };
 
-function selectStage(selected) {
-  const description = descriptions[selected];
-  stages.forEach((stage, i) => {
-    stage.setAttribute('aria-pressed', i === selected);
-    descriptions[i].setAttribute('aria-hidden', i !== selected);
+function showStep(index) {
+  steps.forEach((step, i) => step.classList.toggle('current', i === index));
+  frames.forEach((frame, i) => {
+    frame.classList.toggle('current', i === index);
+    frame.setAttribute('aria-hidden', i !== index);
   });
-  document.querySelector('.reading').textContent = description.dataset.reading;
-  document.querySelector('.unit').textContent = description.dataset.unit || 'Estimated runtime';
+  for (const status of statuses) {
+    const state = status.dataset.states.split(' ')[index];
+    status.dataset.now = state;
+    status.textContent = labels[state];
+  }
 }
 
-stages.forEach((stage, i) => stage.addEventListener('click', () => selectStage(i)));
-selectStage(0);
-sequence.hidden = false;
+const watcher = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) showStep(Math.max(0, steps.indexOf(entry.target)));
+}, { rootMargin: '-45% 0px -45% 0px' });
+[document.querySelector('.intro'), ...steps].forEach(target => watcher.observe(target));
+showStep(0);

@@ -7,8 +7,8 @@
   <meta name="description" content="Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser.">
   <meta name="theme-color" content="#092722">
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=2">
-  <script src="site/page.js?v=2" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=4">
+  <script src="site/page.js?v=4" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -41,46 +41,52 @@
   </header>
   <main id="main">
     <div class="hero">
-      <div class="wrap intro">
-        <h1>A browser dashboard for Network UPS Tools</h1>
-        <p>Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser. When the power fails, it emails you and shuts down your NAS over SSH before the battery runs out.</p>
-        <div class="actions">
-          <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
-          <a class="button" href="#screenshots">Screenshots</a>
+      <div class="wrap scene">
+        <div class="intro">
+          <h1>A browser dashboard for Network UPS Tools</h1>
+          <p>Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser. When the power fails, it emails you and shuts down your NAS over SSH before the battery runs out.</p>
+          <div class="actions">
+            <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
+            <a class="button" href="#screenshots">Screenshots</a>
+          </div>
         </div>
-      </div>
-      <div class="wrap shot">
-        <picture>
-          <source media="(max-width: 46rem)" srcset="site/outage-card.webp" width="900" height="282">
-          <img src="site/outage.webp" width="1600" height="374" fetchpriority="high" alt="PowerAcorn during an outage: the rack UPS is on battery with 75% charge, 25 minutes of runtime and 32% load. The network UPS is still online.">
-        </picture>
+        <div class="pin">
+          <div class="frames">
+            <img class="current" src="site/outage-battery.webp" width="1400" height="321" alt="UPS monitor: Server rack UPS on battery with 82% charge and 18 minutes of runtime.">
+            <img src="site/outage-nas.webp" width="1400" height="321" loading="lazy" aria-hidden="true" alt="UPS monitor: on battery with 31% charge and 5 minutes of runtime.">
+            <img src="site/outage-router.webp" width="1400" height="390" loading="lazy" aria-hidden="true" alt="UPS monitor: on battery with a low battery warning, 12% charge and 2 minutes of runtime.">
+            <img src="site/outage-restored.webp" width="1400" height="321" loading="lazy" aria-hidden="true" alt="UPS monitor: online and charging at 14%.">
+          </div>
+          <ul class="devices" aria-label="Device status in this example">
+            <li><strong>NAS</strong><span data-states="on off off starting">Running</span></li>
+            <li><strong>Router</strong><span data-states="on on off starting">Running</span></li>
+            <li><strong>This server</strong><span data-states="on on off starting">Running</span></li>
+          </ul>
+          <small>Simulated readings</small>
+        </div>
+        <section class="story" aria-labelledby="outage-title">
+          <h2 id="outage-title">What happens in an outage</h2>
+          <ol class="steps">
+            <li class="current">
+              <h3>Power goes out</h3>
+              <p>The UPS switches to battery and reports 18 minutes of runtime. PowerAcorn emails you. Everything keeps running.</p>
+            </li>
+            <li>
+              <h3>The NAS shuts down</h3>
+              <p>Runtime drops to the 5-minute limit you set for the NAS. PowerAcorn signs in over SSH and runs its shutdown command. The router and server stay on.</p>
+            </li>
+            <li>
+              <h3>The router and server shut down</h3>
+              <p>The UPS reports low battery, the trigger you chose for the router. PowerAcorn sends the router its shutdown command. NUT shuts down the server running PowerAcorn on its own, so this step doesn't depend on PowerAcorn.</p>
+            </li>
+            <li>
+              <h3>Power comes back</h3>
+              <p>The UPS starts recharging. Devices set to turn on when power returns start up again. Others wait for you to press the power button. <strong>History → Shutdowns</strong> lists the result for each device.</p>
+            </li>
+          </ol>
+        </section>
       </div>
     </div>
-
-    <section class="outage" aria-labelledby="outage-title">
-      <div class="wrap example">
-        <div>
-          <h2 id="outage-title">Example outage</h2>
-          <div class="readout">
-            <span class="gauge" aria-hidden="true"></span>
-            <span class="reading">18 min</span>
-          </div>
-          <span class="unit">Estimated runtime</span>
-        </div>
-        <div>
-          <div class="sequence" hidden role="group" aria-label="Choose a point in the example outage">
-            <button aria-pressed="true">On battery</button>
-            <button aria-pressed="false">NAS shutdown</button>
-            <button aria-pressed="false">Power restored</button>
-          </div>
-          <div class="events" aria-live="polite">
-            <p data-reading="18 min">The power goes out. Your UPS reports 18 minutes left. PowerAcorn emails you, and the NAS and router keep running.</p>
-            <p data-reading="5 min">At the five-minute limit you set, PowerAcorn sends a shutdown command to the NAS. The router stays on.</p>
-            <p data-reading="Online" data-unit="Utility power">Power returns and the UPS starts recharging. Depending on your NAS settings, you may need to turn it back on.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="wrap tour" id="screenshots" aria-labelledby="tour-title">
       <h2 id="tour-title">Screenshots</h2>

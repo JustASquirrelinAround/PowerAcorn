@@ -50,45 +50,44 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .bar .github { margin-left: 1.2rem; gap: .58rem }
 .github::before { content: ""; height: 1.4rem; width: 1px; background: #41645d; margin-right: 1.5rem }
 .github svg:last-child { width: 1rem }
-.intro { padding-block: clamp(3rem, 6vw, 5rem) 2.5rem }
+.intro { grid-area: intro; display: grid; align-content: center; min-height: min(46rem, calc(100svh - 4.9rem)); padding-block: 2.5rem }
 .intro p { margin-block: 1.25rem 2rem; max-width: 40em; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.6; color: #e1f0eb }
-.shot { padding-bottom: clamp(2.5rem, 5vw, 4rem) }
-.shot img { display: block; width: 100%; height: auto; border-radius: .85rem; border: 1px solid #2f5a51; box-shadow: 0 18px 40px #00000040 }
 .actions { gap: .9rem; flex-wrap: wrap }
 .button { justify-content: center; gap: .65rem; border: 1px solid #8ab5a7; background: #09272299; border-radius: .5rem; min-height: 3.2rem; padding: .7rem 1.3rem; font-weight: 650 }
 .primary { background: var(--mint); border-color: var(--mint); color: var(--pine) }
 .button:hover { background: #205448 }
 .primary:hover { background: #b2f1db }
 
-/* The example is local to this page. The line links events, not units of time. */
-.outage { background: var(--pine); color: #edf8f5; border-top: 1px solid #285048; border-bottom: 3px solid #5dbb97; --signal: #ffd599 }
-.example { display: grid; grid-template-columns: 25% 1fr; gap: 6%; align-items: center; padding-block: 2.1rem }
-.example > div:first-child { border-right: 1px solid #386159 }
-.example h2 { font: 600 1rem/1.3 system-ui, sans-serif; letter-spacing: 0; margin-bottom: .6rem }
-.readout { display: flex; align-items: center; gap: .8rem; color: var(--signal); font-size: 2.15rem; font-weight: 640; letter-spacing: -.035em; line-height: 1.25 }
-.unit { color: #c1d8d3; font-size: .92rem }
-.gauge { width: 2.65rem; height: 1.4rem; border: 2px solid; border-radius: .25rem; position: relative }
-.gauge::before, .gauge::after { content: ""; background: currentColor; position: absolute; border-radius: .06rem }
-.gauge::before { inset: 3px; width: 68% }
-.gauge::after { width: 3px; height: 50%; left: calc(100% + 3px); top: 25% }
-.outage:has(button:nth-child(2)[aria-pressed=true]) .gauge::before { width: 18% }
-.outage:has(button:last-child[aria-pressed=true]) { --signal: var(--mint) }
-.outage:has(button:last-child[aria-pressed=true]) .gauge::before { width: 23% }
-.sequence { display: flex; align-items: center; margin-bottom: .65rem }
-.sequence button { display: flex; align-items: center; padding: 0; font-size: 1.06rem; gap: .75rem; color: #c1d8d3; white-space: nowrap }
-.sequence button:not(:last-child) { flex: 1 }
-.sequence button:not(:last-child)::after { content: ""; height: 1px; background: #528275; flex: 1; margin-right: .75rem }
-.sequence button::before { content: ""; width: .65rem; height: .65rem; border: 2px solid; border-radius: 50% }
-.sequence button[aria-pressed=true] { color: var(--signal) }
-.sequence button[aria-pressed=true]::before { background: currentColor; box-shadow: 0 0 0 5px #ffffff12 }
-.sequence button:hover { text-decoration: underline; text-underline-offset: .3em }
-.outage :focus-visible { outline-color: var(--mint) }
-.events { display: grid }
-.events p { grid-area: 1 / 1 }
-.events p[aria-hidden=true] { visibility: hidden }
-.sequence[hidden] + .events { display: block }
-.sequence[hidden] + .events p + p { margin-top: .8rem }
-.events p { color: #d0e5df; max-width: 74ch; line-height: 1.6 }
+
+/* Scroll example: the steps scroll past while the dashboard stays pinned. */
+.hero { border-bottom: 3px solid #5dbb97 }
+.scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "intro pin" "story pin"; column-gap: 5%; padding-bottom: var(--space) }
+.scene h1 { font-size: clamp(2.3rem, 3.5vw, 3.2rem) }
+.pin { grid-area: pin; position: sticky; top: max(1.5rem, calc(50vh - 13rem)); margin-top: max(1.5rem, calc(50svh - 17.9rem)); align-self: start }
+.story { grid-area: story }
+.story h2 { color: #f0faf6; margin-block: 1rem 0 }
+.frames { display: grid; align-items: start }
+.frames img { grid-area: 1 / 1; display: block; width: 100%; height: auto; border-radius: .85rem; border: 1px solid #2f5a51; box-shadow: 0 18px 40px #00000040; opacity: 0; transition: opacity .45s }
+.frames img.current { opacity: 1 }
+.devices { display: flex; gap: .6rem; list-style: none; padding: 0; margin: 1rem 0 .5rem }
+.devices li { flex: 1; display: grid; gap: .15rem; padding: .7rem .9rem; border: 1px solid #2f5a51; border-radius: .6rem; background: #0d322c }
+.devices strong { color: #f0faf6; font-size: .95rem }
+.devices span { display: flex; align-items: center; gap: .45rem; font-size: .9rem; color: #c1d8d3 }
+.devices span::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--mint); flex: none }
+.devices span[data-now=off]::before { background: transparent; border: 2px solid #6f8f88 }
+.devices span[data-now=off] { color: #8fa9a3 }
+.devices span[data-now=starting]::before { background: #ffd599 }
+.pin small { color: #a9c3bd; font-size: .85rem }
+.steps { list-style: none; padding: 0; margin: 0 }
+.steps li { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; opacity: .4; transition: opacity .3s }
+.steps li.current { opacity: 1 }
+.steps li:first-child { min-height: 55vh; justify-content: flex-start; padding-top: 1.5rem }
+.steps h3 { color: #f0faf6; font-size: 1.45rem }
+.steps p { color: #d0e5df; font-size: 1.05rem; line-height: 1.65; max-width: 34em }
+.steps strong { color: #f0faf6 }
+@media (prefers-reduced-motion: reduce) {
+  .frames img, .steps li { transition: none }
+}
 
 .tour, .faq { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 6%; padding-block: var(--space); align-items: start }
 .tour { grid-template-rows: auto 1fr; row-gap: 0 }
@@ -138,10 +137,10 @@ code { user-select: all; overflow-wrap: anywhere; font: 1rem/1.65 ui-monospace, 
 .command button:hover { background: #19483d }
 .command button:focus-visible { outline-color: var(--mint) }
 .message { margin-top: .5rem; color: var(--accent); font-weight: 600 }
-ol { list-style: none; counter-reset: install; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-block: 2.75rem 2.25rem; padding: 0 }
-li { counter-increment: install }
-h3 { display: flex; align-items: center; gap: .65rem }
-h3::before { content: counter(install) "."; color: var(--accent) }
+.install ol { list-style: none; counter-reset: install; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-block: 2.75rem 2.25rem; padding: 0 }
+.install li { counter-increment: install }
+.install h3 { display: flex; align-items: center; gap: .65rem }
+.install h3::before { content: counter(install) "."; color: var(--accent) }
 .links { flex-wrap: wrap; gap: .75rem 1.6rem }
 .faq details:first-child { border-top: 1px solid var(--line) }
 footer .wrap { flex-wrap: wrap; gap: 1.2rem 2rem; justify-content: space-between; padding-block: 2.2rem; font-size: .92rem }
@@ -167,17 +166,14 @@ footer a { color: #b2f1db }
   .tour, .faq { grid-template-columns: 37% minmax(0, 1fr); gap: 4% }
 }
 @media (max-width: 54rem) {
-  .example { grid-template-columns: 27% 1fr; gap: 4% }
-  .sequence button { font-size: .95rem; gap: .45rem }
-  .sequence button:not(:last-child)::after { margin-right: .45rem }
   .bar { gap: .6rem }
   .bar .github { margin-left: .75rem }
   .github::before { display: none }
   .actions { gap: .55rem }
-  .tour, .faq, ol { grid-template-columns: 1fr; gap: 1.6rem }
+  .tour, .faq, .install ol { grid-template-columns: 1fr; gap: 1.6rem }
   .tour { grid-template-rows: auto; row-gap: 0 }
   figure { grid-column: 1; grid-row: 2; margin-bottom: 1rem }
-  ol { margin-block: 2rem }
+  .install ol { margin-block: 2rem }
   .command { flex-direction: column; align-items: flex-start }
   .command button { align-self: flex-end }
 }
@@ -189,18 +185,19 @@ footer a { color: #b2f1db }
   .bar .github { margin-left: auto }
   nav { order: 1; width: 100%; justify-content: space-between; gap: .3rem }
   nav a, .github { font-size: .9rem }
-  .intro { padding-block: 2.4rem 2rem }
+  .intro { min-height: 0; padding-block: 2.4rem 1rem }
   h1 { font-size: clamp(2rem, 8.6vw, 2.8rem) }
   .intro p { margin-block: 1.1rem 1.45rem }
-  .shot img { border-radius: .6rem }
-  .example { grid-template-columns: 1fr; padding-block: 1.5rem; gap: 1.3rem }
-  .example > div:first-child { border-right: 0; display: grid; grid-template-columns: 1fr auto; align-items: center }
-  .example h2 { margin-bottom: .15rem }
-  .readout { grid-area: 1 / 2 / 3; font-size: 1.55rem }
-  .gauge { width: 2rem; height: 1.2rem }
-  .sequence { align-items: start }
-  .sequence button { position: relative; flex: 1; display: grid; justify-items: center; justify-content: center; gap: .65rem; white-space: normal; font-size: .92rem; line-height: 1.25; text-wrap: balance }
-  .sequence button:not(:last-child)::after { position: absolute; top: .42rem; left: calc(50% + 1rem); width: calc(100% - 2rem) }
+  .scene { grid-template-columns: 1fr; grid-template-areas: "intro" "pin" "story" }
+  .scene h1 { font-size: clamp(2rem, 8.6vw, 2.8rem) }
+  .pin { top: 0; z-index: 1; background: var(--pine); padding: .75rem 0 .5rem; margin-top: 0 }
+  .frames img { border-radius: .55rem; box-shadow: none }
+  .devices { gap: .35rem; margin-block: .6rem .3rem }
+  .devices li { padding: .45rem .55rem }
+  .devices strong, .devices span { font-size: .8rem }
+  .steps li:first-child { min-height: 45vh }
+  .steps li { min-height: 55vh }
+  .steps h3 { font-size: 1.25rem }
 
   .actions { gap: .65rem }
   .button { min-height: 3rem; padding-inline: .75rem; gap: .45rem; font-size: .9rem }
