@@ -179,6 +179,13 @@ function render(at) {
   field('load').textContent = load + '%';
   bar('charge').style.setProperty('--value', charge / 100);
   bar('load').style.setProperty('--value', load / 100);
+  // Like the app: the bar runs to the estimate from before the outage.
+  // Online, that label goes away and the scale is 15 minutes.
+  const scale = restored ? 15 : 27;
+  bar('runtime').style.setProperty('--value', runtime / scale);
+  bar('runtime').firstElementChild.style.setProperty('--at', 5 / scale);
+  field('ticks').style.setProperty('--at', 5 / scale);
+  field('reference').style.visibility = restored ? 'hidden' : '';
   field('state').textContent = restored ? 'Online' : 'On battery';
   field('note').textContent = restored ? 'Battery is charging on utility power.' : 'Battery is supplying power.';
   ups.style.setProperty('--tone', restored ? 'var(--mint)' : low ? '#f28b82' : '#f0b95e');

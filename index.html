@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=12">
-  <script src="site/page.js?v=12" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=13">
+  <script src="site/page.js?v=13" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -62,9 +62,13 @@
             <div class="ups-row"><span data-field="row-label">Input voltage</span><b data-field="row-value">0 V</b></div>
             <div class="ups-stats">
               <div><span>Battery charge</span><b data-field="charge">82%</b><i data-bar="charge" style="--value: .82"></i></div>
-              <div><span>Estimated runtime</span><b data-field="runtime">18 min</b></div>
+              <div><span>Estimated runtime</span><b data-field="runtime">18 min</b>
+                <em data-field="reference">27 min before outage</em>
+                <i data-bar="runtime" style="--value: .67"><u style="--at: .185"></u></i>
+                <small data-field="ticks" style="--at: .185">NAS 5 min</small></div>
               <div><span>Output load</span><b data-field="load">34%</b><i data-bar="load" style="--value: .34"></i></div>
             </div>
+            <div class="ups-key"><p><b>Automatic shutdown</b> · 2 devices</p><p><strong>Router</strong> · when the UPS reports low battery</p></div>
           </div>
           <ol class="ruler" aria-label="Shutdown triggers in this example">
             <li style="--at: 0"><b>Power out</b><span>18 min left</span></li>
