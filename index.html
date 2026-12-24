@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=21">
+  <link rel="stylesheet" href="site/style.css?v=22">
   <script src="site/page.js?v=16" defer></script>
 </head>
 <body>
@@ -182,6 +182,21 @@
       </dialog>
     </section>
 
+    <section class="wrap faq security" id="security" aria-labelledby="security-title">
+      <div>
+        <h2 id="security-title">Security</h2>
+        <p>PowerAcorn can turn off your equipment, so it’s careful about when it acts and who can tell it to.</p>
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Security policy</a>
+      </div>
+      <ul class="points">
+        <li><h3>Only real outages trigger shutdowns</h3><p>A device shuts down only when fresh readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts.</p></li>
+        <li><h3>SSH keys are checked</h3><p>PowerAcorn saves and shows each device’s fingerprint on the first connection. If the key changes, it stops before sending a password.</p></li>
+        <li><h3>Saved passwords stay encrypted</h3><p>Device and email passwords are encrypted with AES-256-GCM, using a random key created on your server. They’re never shown again or written to logs.</p></li>
+        <li><h3>No analytics</h3><p>A daily update check asks GitHub for the latest release and sends nothing about your setup. You can turn it off.</p></li>
+        <li><h3>Signed releases</h3><p>The installer and updater check each release’s signature before installing it.</p></li>
+      </ul>
+    </section>
+
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 id="install-title">Install or update PowerAcorn</h2>
@@ -252,6 +267,12 @@
         <details>
           <summary>Who can see my readings?</summary>
           <p>By default, anyone on your local network can view the monitor. To limit access, turn on <strong>Require sign-in for UPS readings</strong> under <strong>Settings → Sharing and access</strong>. Changing settings always requires an administrator login. Keep the dashboard off the public internet.</p>
+        </details>
+        <details>
+          <summary>How are my device passwords stored?</summary>
+          <p>PowerAcorn encrypts saved SSH and email passwords with AES-256-GCM. The 256-bit key is created at random on your server during installation and never leaves it. Each password gets its own random nonce and is tied to its device entry, so it can’t be moved to another one. SSH and email passwords use separate keys.</p>
+          <p>After you save a password, it’s never shown again and stays out of logs, settings backups and previews. Only root and the automation service can read the key. The web service can’t.</p>
+          <p>Someone with root access to the server, or a copy of its disk, could decrypt them. Use full-disk encryption if that’s a concern. <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md#how-saved-passwords-are-encrypted">Read the full details</a>.</p>
         </details>
         <details>
           <summary>Is PowerAcorn free to use?</summary>
