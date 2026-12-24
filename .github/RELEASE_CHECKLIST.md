@@ -11,6 +11,9 @@ Keep source code and development history in PowerAcorn-Dev. This repository hold
 - [ ] Test a clean installation, upgrade, failed upgrade recovery and native NUT independence on isolated systems with simulated UPS data. Check that setup preserves existing NUT settings and that Preview stays local and Test connection cannot issue shutdown commands.
 - [ ] Record exactly which hardware, operating systems and architectures were tested. Keep private logs, credentials and network details out of release assets.
 
+- [ ] Check that the shared CycloneDX file matches both Linux builds. Include `poweracorn.cdx.json` in the signed checksum list and release assets.
+- [ ] Verify GitHub provenance for both archives, the installer and SBOM against PowerAcorn-Dev and the signed application source revision. Link the source and verification guide from the release notes.
+
 ## Stage the same files here
 
 - [ ] Create a **draft** release against a reviewed documentation commit. Keep the source revision in the signed build manifest. A published pre-release is visible to everyone with repository access.

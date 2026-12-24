@@ -91,6 +91,32 @@ bash install-bundle.sh
 
 On the first installation, choose an administrator password. Keep the terminal open so you can check the HTTPS address and certificate fingerprint.
 
+## Verify build provenance
+
+Starting with Build 32, you can check which source revision GitHub Actions used to build a download. This is optional. The installer still verifies PowerAcorn’s own signature on every installation and update.
+
+Download the archive and use a current [GitHub CLI](https://cli.github.com/) signed in to GitHub. Run this from the download folder, changing `amd64` to `arm64` for ARM.
+
+```sh
+gh attestation verify poweracorn-linux-amd64.tar.gz --repo JustASquirrelinAround/PowerAcorn-Dev
+```
+
+Check that the workflow is `.github/workflows/provenance.yml` and the source revision matches the **application source** link in the release notes. To require a specific commit, add `--source-digest` followed by its full hash. The GitHub release tag here points to documentation. The application is built in PowerAcorn-Dev.
+
+### What's in the download
+
+Open **Settings → About → Software components** to search the installed build by name, version or license. The list works offline. **System information** shows the Linux distribution, kernel and any NUT driver versions reported by your UPS devices.
+
+For a machine-readable list, choose **Release files and verification → Download SBOM** or download `poweracorn.cdx.json` from the same release. The CycloneDX file covers the Go runtime, linked modules, SQLite and the packages shipped with the dashboard. Linux and NUT are installed separately.
+
+To check the file, save it alongside `SHA256SUMS`, `SHA256SUMS.sig` and the fingerprint-checked public key from [Verify and install](#verify-and-install). Look for `poweracorn.cdx.json: OK`.
+
+```sh
+test -f poweracorn.cdx.json &&
+  openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
+  sha256sum --check --strict --ignore-missing SHA256SUMS
+```
+
 ## Connect your UPS
 
 1. Open the printed HTTPS address from a browser on your network. Include `https://`, for example `https://192.168.1.42/`. PowerAcorn signs its own certificate. Compare the **certificate** fingerprint in the browser with the one printed by the installer before accepting it. This is a different fingerprint from the release signing key.
