@@ -28,9 +28,19 @@ Starting with Build 28, sign in to see **Update available** below the version nu
 
 ## Getting started
 
-- A 64-bit x86 or ARM computer running Linux with systemd and NUT 2.8 or newer. Debian, Ubuntu, Raspberry Pi OS and DietPi use APT. Fedora, RHEL, Rocky Linux, AlmaLinux, Arch Linux and openSUSE require Build 30 or later.
+- A 64-bit x86 or ARM computer running Linux with systemd and NUT 2.8 or newer. The installer can install missing NUT packages from your distribution.
 - A UPS that the setup wizard can detect over USB or that NUT already monitors on that computer.
 - A phone or computer with a browser on the same network.
+
+| Distribution | Installer checks passed | Needs |
+| --- | --- | --- |
+| Debian, Ubuntu, Raspberry Pi OS, DietPi | Debian 13, Ubuntu 24.04 | Any build |
+| Fedora, Rocky Linux, AlmaLinux | Fedora 43, Rocky Linux 9, AlmaLinux 10 | Build 30 |
+| Arch Linux | Current rolling release | Build 30 |
+| openSUSE Leap, Tumbleweed | Leap 16, Tumbleweed | Build 30 |
+| RHEL | Not tested yet | Build 30 |
+
+Checks ran on 64-bit x86. RHEL uses the same packages as Rocky Linux and AlmaLinux. See the [requirements for each distribution](INSTALL.md#before-you-start), including EPEL on Red Hat systems.
 
 1. Sign in, open **UPS devices → Add a UPS** and select your UPS. If NUT already monitors it, choose **Remember these UPS devices** instead.
 2. Open **UPS monitor** to check the readings. The setup checklist there walks you through server protection, battery dates and email alerts. You can hide it and bring it back under **Settings → Preferences**.

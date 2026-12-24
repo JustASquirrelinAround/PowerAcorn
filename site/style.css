@@ -203,6 +203,12 @@ dialog img { display: block; margin: auto; max-width: 100% }
 
 .install { padding-block: var(--space); background: var(--shade) }
 .install p { max-width: 78ch; margin-top: .75rem }
+.distros { width: 100%; max-width: 52rem; margin-top: 1.5rem; border-collapse: collapse; font-size: .95rem; background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden }
+.distros th, .distros td { padding: .6rem 1rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line) }
+.distros thead th { border-top: 0; font-size: .82rem; font-weight: 650; color: var(--muted); background: var(--pale) }
+.distros tbody th { font-weight: 650 }
+.distros td:last-child { white-space: nowrap }
+.install .note { font-size: .9rem; color: var(--muted) }
 .command { background: #092722; color: #edf8f5; border-radius: .8rem; margin: 1.75rem 0 0; justify-content: space-between; padding: 1.15rem 1.35rem; gap: 1.25rem }
 code { user-select: all; overflow-wrap: anywhere; font: 1rem/1.65 ui-monospace, monospace }
 p code { white-space: nowrap; font-size: .9em; padding: .05rem .35rem; border-radius: .3rem; background: var(--panel); border: 1px solid var(--line) }
@@ -285,6 +291,13 @@ footer a { color: #b2f1db }
   .command button { align-self: flex-end }
 }
 @media (max-width: 46rem) {
+  /* Phones: each distribution becomes a short block. */
+  .distros thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .distros tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .7rem 1rem; border-top: 1px solid var(--line) }
+  .distros tbody tr:first-child { border-top: 0 }
+  .distros th, .distros td { padding: 0; border: 0 }
+  .distros td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; color: var(--muted) }
+  .distros td:last-child { grid-column: 2; grid-row: 1; font-size: .85rem; color: var(--muted) }
   .wrap { width: min(90%, 34rem) }
   .bar { flex-wrap: wrap; padding-top: .5rem; gap: .25rem .7rem }
   .brand { font-size: 1.25rem }
