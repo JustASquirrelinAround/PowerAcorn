@@ -6,7 +6,7 @@ Already running PowerAcorn? See [Upgrade PowerAcorn](#upgrade-poweracorn).
 
 ## Before you start
 
-Use a 64-bit x86 or ARM Linux computer with systemd and a free HTTPS port (443). Check the [latest release](https://github.com/JustASquirrelinAround/PowerAcorn/releases) before installing. **The additional distributions require Build 30 or later.** Build 29 supports the Debian family.
+Use a 64-bit x86 or ARM Linux computer with systemd and a free HTTPS port (443). Check the [latest release](https://github.com/JustASquirrelinAround/PowerAcorn/releases) before installing.
 
 | Linux distribution | Packages the installer looks for | NUT settings |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ PowerAcorn installs missing NUT packages from your system’s repositories. You�
 
 Use a standard installation with a writable system directory. This installer doesn’t support immutable systems such as Silverblue and MicroOS.
 
-[Build 30 installer checks](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/runs/51471688552) cover 64-bit x86 guests running Debian 13, Ubuntu 24.04, Fedora 43, Arch Linux, Rocky Linux 9, AlmaLinux 10, Leap 16.0 and Tumbleweed. RHEL uses the same package selection as Rocky Linux and AlmaLinux. Testing on a subscribed RHEL system and with SELinux enforcing is still open.
+[Installer checks](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/runs/51471688552) cover 64-bit x86 guests running Debian 13, Ubuntu 24.04, Fedora 43, Arch Linux, Rocky Linux 9, AlmaLinux 10, Leap 16.0 and Tumbleweed. RHEL uses the same package selection as Rocky Linux and AlmaLinux. Testing on a subscribed RHEL system and with SELinux enforcing is still open. Raspberry Pi OS and DietPi haven’t been tested on ARM.
 
 ## Install or update with one command
 
@@ -106,9 +106,9 @@ PowerAcorn checks GitHub once a day. When a newer version is available, sign in 
 
 Wait for stable utility power. Download a backup in **Settings → Backup and restore** and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.
 
-**Enabled shutdown switches stay on during upgrades from Build 11 onward.** If you want to test without sending remote shutdown commands, turn those switches off under **Shutdown → Other devices** first.
+**Enabled shutdown switches stay on during upgrades.** If you want to test without sending remote shutdown commands, turn those switches off under **Shutdown → Other devices** first.
 
-If you already have Build 28 or later, run this on the PowerAcorn server while utility power is stable.
+Run this on the PowerAcorn server while utility power is stable.
 
 ```sh
 sudo poweracorn -up
@@ -118,13 +118,7 @@ If you're signed in as root, run `poweracorn -up`. The updater pauses if any UPS
 
 Before replacing the program, the updater saves a root-only copy of PowerAcorn configuration and credentials to `/var/backups/poweracorn-config.tar`. Each update replaces that copy. Keep it private. It excludes NUT configuration and the live databases, so keep separate backups. PowerAcorn services restart briefly. Native NUT protection stays running.
 
-For Build 27 and earlier, run the original installer once to get the new command.
-
-```sh
-curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
-```
-
-The installer preserves the administrator password and settings. Check the version under **Settings → About**, then confirm readings, server protection and device switches.
+After the update, check the version under **Settings → About**, then confirm readings, server protection and device switches.
 
 ## Troubleshooting
 
