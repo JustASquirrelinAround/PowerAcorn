@@ -313,7 +313,8 @@ footer a { color: #b2f1db }
   .ups-state span { display: none }
   .ups-head { align-items: center }
   .ups-row { padding: .4rem .8rem }
-  .ups-stats { padding: .6rem .8rem .75rem }
+  /* The runtime column carries the pre-outage label, so it gets more room. */
+  .ups-stats { padding: .6rem .8rem .75rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr) }
   .ups-stats div { padding-inline: .55rem }
   .ups-stats span { font-size: .7rem }
   .ups-stats b { font-size: 1.25rem }
@@ -354,7 +355,7 @@ footer a { color: #b2f1db }
   .bar .github { gap: .35rem }
   .bar .github svg:last-child { display: none }
 }
-@media (max-width: 23rem) {
+@media (max-width: 23.5rem) {
   .actions { display: grid }
   .button { width: 100% }
 }
@@ -368,11 +369,14 @@ footer a { color: #b2f1db }
   .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 }
 
-/* Narrow phones: the GitHub link shows its icon only, and the card drops
-   the pre-outage label that no longer fits its column. */
-@media (max-width: 25rem) {
+/* Narrow phones: the card drops the pre-outage label that no longer fits
+   its column. */
+@media (max-width: 23.5rem) {
   .ups-stats { grid-template-rows: auto auto 0 auto minmax(1.3em, auto) }
   .ups-stats em { display: none }
+}
+/* Narrow phones: the GitHub link shows its icon only. */
+@media (max-width: 25rem) {
   .bar { column-gap: .45rem }
   .brand { font-size: 1.1rem; gap: .4rem }
   .brand svg { width: 1.35rem }
