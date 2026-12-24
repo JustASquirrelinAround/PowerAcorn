@@ -12,30 +12,31 @@ Describe what happened, who could be affected and how to reproduce it with simul
 
 ## Supported versions
 
-PowerAcorn is in beta. Security fixes ship in the next release, and older releases don't get separate fixes. To update, sign in and select **Update available**. Reports about older releases are still welcome.
+PowerAcorn is in beta. Security fixes ship in the next release, and older releases don't get separate fixes. Reports about older releases are still welcome.
+
+When an update is available, sign in and select **Update available** to see what's changed. To install it, run `sudo poweracorn -up` on the server, or `poweracorn -up` if you're signed in as root. See [Upgrade PowerAcorn](INSTALL.md#upgrade-poweracorn) for the full steps.
 
 ## How PowerAcorn protects you
 
 - **Only real outages trigger shutdowns.** PowerAcorn shuts down a device only when fresh NUT readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts. A command that may have reached a device is never sent again during the same outage.
-- **The server protects itself without PowerAcorn.** Native NUT shuts down the computer running PowerAcorn, even if every PowerAcorn service has stopped.
+- **Independent server protection.** Once you've set up server protection, NUT can shut down the computer running PowerAcorn even if PowerAcorn itself stops working. Check whether it's on under **Shutdown → This server**.
 - **SSH host keys are checked.** PowerAcorn saves each device's SSH fingerprint on the first connection and shows it to you. If the key changes later, PowerAcorn blocks the connection before sending a password and explains why.
-- **Saved passwords are encrypted.** Device and email passwords are encrypted with AES-256-GCM using a key created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. [How saved passwords are encrypted](#how-saved-passwords-are-encrypted) has the details.
-- **Settings need an administrator.** Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2 hash, and repeated sign-in attempts are limited.
+- **Saved passwords are encrypted.** Device and email passwords are encrypted with AES-256-GCM using keys created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. [How saved passwords are encrypted](#how-saved-passwords-are-encrypted) has the details.
+- **Settings need an administrator.** Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2id hash, and repeated sign-in attempts are limited.
 - **Services are kept apart.** The web, automation and mail services run as separate Linux accounts with systemd restrictions. The web service can't read the SSH key, and the browser can't run shell commands on the server.
 - **HTTPS from the start.** The installer creates a certificate for your server and prints its fingerprint, so you can confirm your browser is talking to the right computer.
 
 ## How saved passwords are encrypted
 
 - **Algorithm:** AES-256-GCM. It's authenticated encryption, so PowerAcorn rejects a saved value that was changed or damaged instead of using it.
-- **Key:** a random 256-bit key, created on your server during installation with Go's `crypto/rand`. It never leaves your server.
+- **Encryption keys:** PowerAcorn creates separate random 256-bit keys for SSH and email passwords during installation. The keys are stored on your server, separately from the saved passwords.
 - **Each value is sealed separately.** Every encryption uses a new random nonce. Each value is tied to its field, record and version, so an encrypted password can't be copied into another device's entry.
-- **Separate keys:** SSH passwords and email passwords use different keys.
-- **Where the key lives:** in its own file, apart from the database. Only root and the automation service can read it. The web service can't read saved passwords, and no command or environment variable prints the key.
+- **Who can read the keys:** only root and the service that uses each key. The web service can't read saved passwords, and no command or environment variable prints a key.
 - **Backups:** the settings export leaves out passwords. The updater's root-only archive `/var/backups/poweracorn-config.tar` includes the keys, so keep that file private.
-- **Replacing the key:** root can replace a key with a local maintenance command. Passwords on your devices stay the same. If a device password was exposed, change it on the device.
-- **Administrator password:** it's stored as an Argon2 hash, not encrypted, so it can't be turned back into the password.
+- **Replacing a key:** root can replace a key with a local maintenance command. Passwords on your devices stay the same. If a device password was exposed, change it on the device.
+- **Administrator password:** it's stored as an Argon2id hash, not encrypted, so it can't be turned back into the password.
 
-**What this doesn't protect against:** someone with root access to the server, or with a copy of its disk that includes the key file, can decrypt saved passwords. To protect a stolen disk, use full-disk encryption such as LUKS. NUT keeps its own configuration files, and this encryption doesn't cover them.
+**What this doesn't protect against:** someone with root access to the server, or with a copy of its disk that includes the key files, can decrypt saved passwords. To protect a stolen disk, use full-disk encryption such as LUKS. NUT keeps its own configuration files, and this encryption doesn't cover them.
 
 ## Device accounts
 
@@ -47,18 +48,23 @@ PowerAcorn signs in to each device with the account you give it. If that passwor
   powerdown ALL=(root) NOPASSWD: /usr/bin/systemctl poweroff
   ```
 
-  On TrueNAS SCALE, add `/usr/bin/systemctl poweroff` to the user's allowed sudo commands without a password in the TrueNAS web interface instead. **Test connection** checks that the account can run the saved command without a password.
+  On TrueNAS SCALE, add `/usr/bin/systemctl poweroff` to the user's allowed sudo commands without a password in the TrueNAS web interface instead.
+
+  If you can't easily set up sudo without a password, and sudo normally asks for the account's password, turn on **Use the saved SSH password for sudo** for that device. PowerAcorn then answers the sudo prompt with the saved password over the encrypted SSH connection. The account still needs permission to run the command.
 - **Where the device has a single admin account,** as on UniFi consoles, the saved password is a full administrator login. Use a long SSH password that you don't use anywhere else, including your UniFi account. If the device's firewall allows it, accept SSH only from the PowerAcorn server.
+
+**Test connection** checks the SSH login and looks for permission to run the saved command. It never runs the shutdown command. Some devices let PowerAcorn sign in but don't give enough information to confirm that shutdown is allowed. Test connection then says it couldn't confirm the permission.
 
 ## What leaves your server
 
-PowerAcorn sends no analytics or telemetry. It makes these connections:
+PowerAcorn doesn't collect analytics or telemetry. Once installed, PowerAcorn connects to these places:
 
-- **GitHub, once a day,** to check for a new release. The request carries no version, readings, settings or credentials. GitHub sees your server's IP address. Turn the check off under **Settings → About**.
-- **Your email provider,** when it sends an alert you set up.
-- **Your devices over SSH,** for Test connection and during an outage.
+- **GitHub,** to check for updates and to download them. Automatic checks run once a day and send no installed version, UPS readings, settings or credentials. GitHub can see your server's public IP address. You can turn automatic checks off under **Settings → About** and still check by hand.
+- **Your email provider,** when you check your email settings, send a test message or get an alert. The provider receives whatever that alert reports.
+- **Your devices over SSH,** to read the host fingerprint when you add a device, for Test connection and permission checks, and to send shutdown commands.
+- **A remote NUT server,** only if you set up optional remote monitoring.
 
-The monitor page loads without contacting GitHub.
+The installed monitor loads without contacting GitHub. The project website is separate: it asks GitHub for the latest release number when you open it.
 
 ## Verify a release
 
@@ -81,14 +87,18 @@ Since Build 32, each release also includes:
 
 ## Automated checks
 
-Code changes in the [development repository](https://github.com/JustASquirrelinAround/PowerAcorn-Dev) run these checks in [continuous integration](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml):
+Changes to the [development repository](https://github.com/JustASquirrelinAround/PowerAcorn-Dev) run checks in [continuous integration](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml). Releases and changes to the program, installer or dependencies run the full set:
 
 - `govulncheck` for known vulnerabilities in Go dependencies
 - `gosec` static security analysis
 - `npm audit` for the dashboard's JavaScript dependencies
 - Go tests with the race detector
+- Browser and accessibility tests of the dashboard
+- Installer and native NUT tests in virtual machines, when the installer or packaging changes
 
-Dependabot checks the Go modules, dashboard packages and GitHub Actions in the development repository every week. Both repositories have GitHub secret scanning with push protection turned on, so a push containing a known credential format is blocked.
+Changes that only touch the dashboard's look run a shorter set, including `npm audit` and the browser and accessibility tests.
+
+Dependabot checks the Go modules, dashboard packages and GitHub Actions in the development repository every week. GitHub secret scanning and push protection help catch supported types of credentials before they reach either repository.
 
 ## Protect your dashboard
 

@@ -372,7 +372,7 @@ footer a { color: #b2f1db }
   .controls { gap: 0 }
   dialog > div:first-child { font-size: .87rem; padding: .4rem .65rem }
 }
-@media (max-width: 25rem) {
+@media (max-width: 28rem) {
   .bar { column-gap: .5rem }
   .brand { font-size: 1.1rem; gap: .35rem }
   .bar .github { gap: .35rem }
@@ -384,7 +384,7 @@ footer a { color: #b2f1db }
   .button { width: 100% }
 }
 
-@media (max-width: 25rem), (min-width: 46.01rem) and (max-width: 62rem) {
+@media (max-width: 28rem), (min-width: 46.01rem) and (max-width: 62rem) {
   .github span, .github svg:last-child, .github::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .bar .github { margin-left: .2rem; min-width: 40px; justify-content: center }
 }
