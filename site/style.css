@@ -58,6 +58,8 @@ html { scroll-padding-top: var(--header, 5rem) }
 nav { gap: clamp(1.3rem, 3vw, 2.6rem); margin-left: auto }
 nav a, .github { font-size: .96rem; font-weight: 550 }
 nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration: underline }
+.bar nav a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent) }
+.bar nav a:hover { text-decoration-color: currentColor }
 .theme { display: flex; align-items: center; gap: .5rem; margin-left: 1.2rem; padding: 0 .7rem; border-color: #41645d; color: #f0faf6; font-size: .9rem }
 .theme:hover { background: #205448 }
 .theme[aria-pressed=true] { background: #1f5446; border-color: var(--mint); color: var(--mint) }
@@ -236,7 +238,7 @@ p code { white-space: nowrap; font-size: .9em; padding: .05rem .35rem; border-ra
 .install h3::before { content: counter(install) "."; color: var(--accent) }
 .links { flex-wrap: wrap; gap: .75rem 1.6rem }
 .faq details:first-child { border-top: 1px solid var(--line) }
-.security { padding-top: 0 }
+.security { padding-top: 0; scroll-margin-top: 1.5rem }
 .security > div p { margin-top: .75rem }
 .security > div a { display: inline-block; margin-top: .9rem }
 .points { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
