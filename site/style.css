@@ -203,6 +203,13 @@ dialog img { display: block; margin: auto; max-width: 100% }
 
 .install { padding-block: var(--space); background: var(--shade) }
 .install p { max-width: 78ch; margin-top: .75rem }
+/* Latest release line, filled in from GitHub by page.js. */
+.release { margin-top: .9rem; font-size: .9rem; color: var(--muted) }
+.release a { font-weight: 650 }
+.release a, .release span { white-space: nowrap }
+.hero .release { color: #c1d8d3 }
+.hero .release a { color: var(--mint) }
+.install .release { margin-top: .6rem }
 .distros { width: 100%; max-width: 30rem; margin-top: 1.5rem; border-collapse: collapse; font-size: .95rem; background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden }
 .distros th, .distros td { padding: .45rem 1rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line) }
 .distros thead th { border-top: 0; font-size: .82rem; font-weight: 650; color: var(--muted); background: var(--pale) }

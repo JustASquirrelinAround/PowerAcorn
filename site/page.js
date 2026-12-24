@@ -247,3 +247,44 @@ reserve();
 document.fonts?.ready.then(reserve);
 // Only log entries that appear while scrolling animate in.
 requestAnimationFrame(() => requestAnimationFrame(() => log.classList.add('ready')));
+
+// Show the release the installer would choose: drafts skipped, only
+// vX.Y.Z or vX.Y.Z-preview.N tags, stable first, then newest published.
+const releaseLines = document.querySelectorAll('[data-release]');
+const releasesPage = 'https://github.com/JustASquirrelinAround/PowerAcorn/releases/';
+function pickRelease(list) {
+  const valid = list.filter(r => !r.draft && /^v\d+\.\d+\.\d+(-preview\.[1-9]\d*)?$/.test(r.tag_name));
+  const stable = valid.filter(r => !r.tag_name.includes('-') && !r.prerelease);
+  return (stable.length ? stable : valid)
+    .sort((a, b) => b.published_at.localeCompare(a.published_at) || b.id - a.id)[0];
+}
+function showRelease({ name, url, date }) {
+  if (!url.startsWith(releasesPage)) return;
+  const when = new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  releaseLines.forEach(line => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = name;
+    const date = document.createElement('span');
+    date.textContent = '(' + when + ')';
+    line.replaceChildren('Latest release: ', link, ' ', date);
+  });
+}
+async function loadRelease() {
+  const key = 'poweracorn.site.release';
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved && Date.now() - saved.at < 10 * 60 * 1000) return showRelease(saved.release);
+  } catch {}
+  try {
+    const response = await fetch('https://api.github.com/repos/JustASquirrelinAround/PowerAcorn/releases?per_page=100',
+      { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(6000) });
+    if (!response.ok) return;
+    const latest = pickRelease(await response.json());
+    if (!latest) return;
+    const release = { name: latest.name ? latest.name.replace(/^PowerAcorn\s+/, '') : latest.tag_name, url: latest.html_url, date: latest.published_at };
+    showRelease(release);
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), release })); } catch {}
+  } catch {}
+}
+if (releaseLines.length) loadRelease();
