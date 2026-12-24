@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=20">
-  <script src="site/page.js?v=15" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=21">
+  <script src="site/page.js?v=16" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -52,7 +52,12 @@
             <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
             <a class="button" href="#screenshots">Screenshots</a>
           </div>
-          <p class="release" data-release><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">See the latest release</a></p>
+          <a class="release-card" href="https://github.com/JustASquirrelinAround/PowerAcorn/releases" data-release-card>
+            <span>Latest release</span>
+            <b>See all releases</b>
+            <small></small>
+            <svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
         </div>
         <div class="pin">
           <div class="ups" role="img" aria-label="Example UPS reading during an outage">

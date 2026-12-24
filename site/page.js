@@ -251,6 +251,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => log.classList.add('ready
 // Show the release the installer would choose: drafts skipped, only
 // vX.Y.Z or vX.Y.Z-preview.N tags, stable first, then newest published.
 const releaseLines = document.querySelectorAll('[data-release]');
+const releaseCard = document.querySelector('[data-release-card]');
 const releasesPage = 'https://github.com/JustASquirrelinAround/PowerAcorn/releases/';
 function pickRelease(list) {
   const valid = list.filter(r => !r.draft && /^v\d+\.\d+\.\d+(-preview\.[1-9]\d*)?$/.test(r.tag_name));
@@ -261,6 +262,12 @@ function pickRelease(list) {
 function showRelease({ name, url, date }) {
   if (!url.startsWith(releasesPage)) return;
   const when = new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  if (releaseCard) {
+    releaseCard.href = url;
+    releaseCard.querySelector('b').textContent = name;
+    releaseCard.querySelector('small').textContent = when;
+    releaseCard.setAttribute('aria-label', `Latest release: ${name}, ${when}. Release notes`);
+  }
   releaseLines.forEach(line => {
     const link = document.createElement('a');
     link.href = url;
@@ -287,4 +294,4 @@ async function loadRelease() {
     try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), release })); } catch {}
   } catch {}
 }
-if (releaseLines.length) loadRelease();
+if (releaseLines.length || releaseCard) loadRelease();
