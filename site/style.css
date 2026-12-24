@@ -353,13 +353,20 @@ footer a { color: #b2f1db }
   .button { width: 100% }
 }
 
+@media (max-width: 25rem), (min-width: 46.01rem) and (max-width: 62rem) {
+  .github span, .github svg:last-child, .github::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .bar .github { margin-left: .2rem; min-width: 40px; justify-content: center }
+}
+@media (min-width: 46.01rem) and (max-width: 54rem) {
+  .theme { margin-left: .3rem; min-width: 44px; justify-content: center; padding: 0 }
+  .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+
 /* Narrow phones: the GitHub link shows its icon only, and the card drops
    the pre-outage label that no longer fits its column. */
 @media (max-width: 25rem) {
   .ups-stats { grid-template-rows: auto auto 0 auto minmax(1.3em, auto) }
   .ups-stats em { display: none }
-  .github span, .github svg:last-child, .github::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .bar .github { margin-left: .2rem; min-width: 40px; justify-content: center }
   .bar { column-gap: .45rem }
   .brand { font-size: 1.1rem; gap: .4rem }
   .brand svg { width: 1.35rem }

@@ -6,13 +6,29 @@ Already running PowerAcorn? See [Upgrade PowerAcorn](#upgrade-poweracorn).
 
 ## Before you start
 
-- Use a 64-bit Debian, Ubuntu or Raspberry Pi OS host with systemd. Keep TCP port 443 available for the dashboard.
-- PowerAcorn uses the distribution’s NUT packages. The installer checks for `nut-server` and `nut-client` version 2.8.0 or later and uses APT to install missing packages. If your distribution ships an older version, upgrade it first.
-- If NUT already protects this computer, back up its configuration and leave the monitor running. You can use your existing UPS settings.
+Use a 64-bit x86 or ARM Linux computer with systemd and a free HTTPS port (443). Check the [latest release](https://github.com/JustASquirrelinAround/PowerAcorn/releases) before installing. **The additional distributions require Build 30 or later.** Build 29 supports the Debian family.
+
+| Linux distribution | Packages the installer looks for | NUT settings |
+| --- | --- | --- |
+| Debian, Ubuntu, Raspberry Pi OS, DietPi | `nut-server`, `nut-client` | `/etc/nut` |
+| Fedora, RHEL, Rocky Linux, AlmaLinux | `nut`, `nut-client` | `/etc/ups` |
+| Arch Linux | `nut` | `/etc/nut` |
+| openSUSE Leap or Tumbleweed | `nut` | `/etc/ups` |
+
+PowerAcorn installs missing NUT packages from your system’s repositories. You’ll need NUT 2.8 or newer. If NUT already protects this computer, back up its settings and leave its monitor running.
+
+- On RHEL, Rocky Linux or AlmaLinux, check [EPEL and its prerequisites](https://docs.fedoraproject.org/en-US/epel/getting-started/) if NUT isn’t available. PowerAcorn won’t enable extra repositories.
+- On Arch, finish any pending system update before installing.
+- On openSUSE, the installer saves a copy of the sample settings and disables the sample UPS when it installs NUT for the first time. If you already installed NUT, check for a sample called `myups` before setting up USB.
+- If the dashboard opens locally but another device can’t reach it, check that your firewall allows HTTPS from your home network. Leave SELinux enabled. The installer leaves your firewall rules and security policy alone.
+
+Use a standard installation with a writable system directory. This installer doesn’t support immutable systems such as Silverblue and MicroOS.
+
+[Build 30 installer checks](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/runs/51471688552) cover 64-bit x86 guests running Debian 13, Ubuntu 24.04, Fedora 43, Arch Linux, Rocky Linux 9, AlmaLinux 10, Leap 16.0 and Tumbleweed. RHEL uses the same package selection as Rocky Linux and AlmaLinux. Testing on a subscribed RHEL system and with SELinux enforcing is still open.
 
 ## Install or update with one command
 
-Run this command in a terminal on the server or over SSH. You’ll need Bash, curl and OpenSSL. Use your usual account with sudo or run it as root on systems such as DietPi.
+Run this command in a terminal on the server or over SSH. You’ll need Bash, curl, OpenSSL, awk, tar and gzip. Use your usual account with sudo or run it as root on systems such as DietPi.
 
 ```sh
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
@@ -32,12 +48,12 @@ If you prefer to check the signing key independently, follow the manual steps be
 
 ## Get the installer
 
-Open [PowerAcorn releases](https://github.com/JustASquirrelinAround/PowerAcorn/releases) and expand **Assets** for the version you want. On the Linux computer, run `dpkg --print-architecture` to choose the right download.
+Open [PowerAcorn releases](https://github.com/JustASquirrelinAround/PowerAcorn/releases) and expand **Assets** for the version you want. On the Linux computer, run `uname -m` to choose the right download.
 
 | Result | Download |
 | --- | --- |
-| `amd64` | `poweracorn-linux-amd64.tar.gz` |
-| `arm64` | `poweracorn-linux-arm64.tar.gz` |
+| `x86_64` or `amd64` | `poweracorn-linux-amd64.tar.gz` |
+| `aarch64` or `arm64` | `poweracorn-linux-arm64.tar.gz` |
 
 Save the archive, `install-bundle.sh`, `poweracorn-preview.pem`, `SHA256SUMS` and `SHA256SUMS.sig` in the same empty folder. If you downloaded them on another computer, copy all five files to the server. Leave the archive compressed. GitHub’s **Source code** links contain this documentation.
 
@@ -54,7 +70,11 @@ The current signing key fingerprint is `868e9811e710b4439ba059f3edc80a8186803afe
 Run these checks together. They verify the signed list of downloads, the installer and the archive for this computer.
 
 ```sh
-archive="poweracorn-linux-$(dpkg --print-architecture).tar.gz"
+case "$(uname -m)" in
+  x86_64|amd64) archive=poweracorn-linux-amd64.tar.gz ;;
+  aarch64|arm64) archive=poweracorn-linux-arm64.tar.gz ;;
+  *) echo 'Unsupported architecture' >&2; false ;;
+esac &&
 openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
   test -f install-bundle.sh && test -f "$archive" &&
   sha256sum --check --strict --ignore-missing SHA256SUMS &&

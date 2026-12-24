@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=15">
+  <link rel="stylesheet" href="site/style.css?v=16">
   <script src="site/page.js?v=14" defer></script>
 </head>
 <body>
@@ -179,7 +179,7 @@
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 id="install-title">Install or update PowerAcorn</h2>
-        <p>Use a 64-bit Debian, Ubuntu or Raspberry Pi OS computer with systemd. You’ll need Bash, curl, OpenSSL and a free HTTPS port (443). The installer checks for Network UPS Tools (NUT) 2.8 or newer and installs missing packages.</p>
+        <p>Check the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#before-you-start">requirements for your Linux distribution</a>. Use a 64-bit system with systemd. You’ll need Bash, curl, OpenSSL and a free HTTPS port (443). The installer checks for Network UPS Tools (NUT) 2.8 or newer and installs missing packages.</p>
         <div class="command">
           <code>curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash</code>
           <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>

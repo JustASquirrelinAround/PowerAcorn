@@ -12,7 +12,7 @@ If NUT already monitors your UPS, you can keep your existing configuration. From
 
 ## Install or update
 
-Run this on the 64-bit Debian, Ubuntu or Raspberry Pi OS computer that monitors your UPS. If you're updating, [back up your settings first](INSTALL.md#upgrade-poweracorn).
+Run this on the Linux computer that monitors your UPS. Check the [distribution and build requirements](INSTALL.md#before-you-start) first. If you're updating, [back up your settings first](INSTALL.md#upgrade-poweracorn).
 
 ```sh
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
@@ -28,7 +28,7 @@ Starting with Build 28, sign in to see **Update available** below the version nu
 
 ## Getting started
 
-- A 64-bit Linux computer running Debian, Ubuntu or Raspberry Pi OS with systemd and NUT 2.8 or newer. The installer can install missing NUT packages.
+- A 64-bit x86 or ARM computer running Linux with systemd and NUT 2.8 or newer. Debian, Ubuntu, Raspberry Pi OS and DietPi use APT. Fedora, RHEL, Rocky Linux, AlmaLinux, Arch Linux and openSUSE require Build 30 or later.
 - A UPS that the setup wizard can detect over USB or that NUT already monitors on that computer.
 - A phone or computer with a browser on the same network.
 
