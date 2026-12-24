@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
-  <link rel="stylesheet" href="site/style.css?v=17">
+  <link rel="stylesheet" href="site/style.css?v=18">
   <script src="site/page.js?v=14" defer></script>
 </head>
 <body>
@@ -181,22 +181,25 @@
         <h2 id="install-title">Install or update PowerAcorn</h2>
         <p>Use a 64-bit x86 or ARM computer with systemd. You’ll need Bash, curl, OpenSSL and a free HTTPS port (443). The installer checks for Network UPS Tools (NUT) 2.8 or newer and installs missing packages from your distribution.</p>
         <table class="distros">
-          <thead><tr><th scope="col">Distribution</th><th scope="col">Installer checks passed</th><th scope="col">Needs</th></tr></thead>
+          <thead><tr><th scope="col">Distribution</th><th scope="col">Tested version</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Debian, Ubuntu, Raspberry Pi OS, DietPi</th><td>Debian 13, Ubuntu 24.04</td><td>Any build</td></tr>
-            <tr><th scope="row">Fedora, Rocky Linux, AlmaLinux</th><td>Fedora 43, Rocky Linux 9, AlmaLinux 10</td><td>Build 30</td></tr>
-            <tr><th scope="row">Arch Linux</th><td>Current rolling release</td><td>Build 30</td></tr>
-            <tr><th scope="row">openSUSE Leap, Tumbleweed</th><td>Leap 16, Tumbleweed</td><td>Build 30</td></tr>
-            <tr><th scope="row">RHEL</th><td>Not tested yet</td><td>Build 30</td></tr>
+            <tr><th scope="row">Debian</th><td>13</td></tr>
+            <tr><th scope="row">Ubuntu</th><td>24.04</td></tr>
+            <tr><th scope="row">Fedora</th><td>43</td></tr>
+            <tr><th scope="row">Rocky Linux</th><td>9</td></tr>
+            <tr><th scope="row">AlmaLinux</th><td>10</td></tr>
+            <tr><th scope="row">Arch Linux</th><td>Rolling release</td></tr>
+            <tr><th scope="row">openSUSE Leap</th><td>16</td></tr>
+            <tr><th scope="row">openSUSE Tumbleweed</th><td>Rolling release</td></tr>
           </tbody>
         </table>
-        <p class="note">Checks ran on 64-bit x86. RHEL uses the same packages as Rocky Linux and AlmaLinux. See the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#before-you-start">requirements for each distribution</a>, including EPEL on Red Hat systems.</p>
+        <p class="note"><strong>Should work, not tested yet:</strong> RHEL uses the same packages as Rocky Linux and AlmaLinux but hasn’t been tested on a subscribed system. Raspberry Pi OS and DietPi are based on Debian but haven’t been tested on ARM. Checks ran on 64-bit x86. See the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#before-you-start">requirements for each distribution</a>, including EPEL on Red Hat systems.</p>
         <div class="command">
           <code>curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash</code>
           <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
         </div>
         <div role="status" class="message"></div>
-        <p>To update, wait for stable power and <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">back up your settings and NUT configuration</a>. From Build 28, sign in and select <strong>Update available</strong> below the version number, then run <code>sudo poweracorn -up</code> on the server. It waits if any UPS is on battery. For Build 27 and earlier, run the command above once. Your password, settings and shutdown switches stay in place.</p>
+        <p>To update, wait for stable power and <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">back up your settings and NUT configuration</a>. Then sign in, select <strong>Update available</strong> below the version number and run <code>sudo poweracorn -up</code> on the server. It waits if any UPS is on battery. Your password, settings and shutdown switches stay in place.</p>
         <ol>
           <li><h3>Run the command</h3>Open a terminal on the Linux computer or connect over SSH. The installer finds the right release for x64 or ARM64 and checks its signature.</li>
           <li><h3>Open the dashboard</h3>On first install, choose an administrator password. Open the printed HTTPS address on your network and compare the certificate fingerprint with the one in the terminal.</li>

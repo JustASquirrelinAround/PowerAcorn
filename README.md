@@ -18,9 +18,9 @@ Run this on the Linux computer that monitors your UPS. Check the [distribution a
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
 ```
 
-You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On a new installation, choose an administrator password, open the HTTPS address it prints and compare the certificate fingerprint with the one in the terminal. For Build 27 and earlier, use the same command to update.
+You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On a new installation, choose an administrator password, open the HTTPS address it prints and compare the certificate fingerprint with the one in the terminal.
 
-Starting with Build 28, sign in to see **Update available** below the version number when there's a new release. Run `sudo poweracorn -up` on the server while power is stable, or `poweracorn -up` as root. Your password, settings and shutdown switches stay in place.
+To update, sign in and select **Update available** below the version number when there's a new release. Run `sudo poweracorn -up` on the server while power is stable, or `poweracorn -up` as root. Your password, settings and shutdown switches stay in place.
 
 [Installation guide](INSTALL.md) · [Manual downloads](INSTALL.md#get-the-installer) · [Release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases)
 
@@ -32,15 +32,20 @@ Starting with Build 28, sign in to see **Update available** below the version nu
 - A UPS that the setup wizard can detect over USB or that NUT already monitors on that computer.
 - A phone or computer with a browser on the same network.
 
-| Distribution | Installer checks passed | Needs |
-| --- | --- | --- |
-| Debian, Ubuntu, Raspberry Pi OS, DietPi | Debian 13, Ubuntu 24.04 | Any build |
-| Fedora, Rocky Linux, AlmaLinux | Fedora 43, Rocky Linux 9, AlmaLinux 10 | Build 30 |
-| Arch Linux | Current rolling release | Build 30 |
-| openSUSE Leap, Tumbleweed | Leap 16, Tumbleweed | Build 30 |
-| RHEL | Not tested yet | Build 30 |
+| Distribution | Tested version |
+| --- | --- |
+| Debian | 13 |
+| Ubuntu | 24.04 |
+| Fedora | 43 |
+| Rocky Linux | 9 |
+| AlmaLinux | 10 |
+| Arch Linux | Rolling release |
+| openSUSE Leap | 16 |
+| openSUSE Tumbleweed | Rolling release |
 
-Checks ran on 64-bit x86. RHEL uses the same packages as Rocky Linux and AlmaLinux. See the [requirements for each distribution](INSTALL.md#before-you-start), including EPEL on Red Hat systems.
+**Should work, not tested yet:** RHEL uses the same packages as Rocky Linux and AlmaLinux but hasn't been tested on a subscribed system. Raspberry Pi OS and DietPi are based on Debian but haven't been tested on ARM.
+
+Checks ran on 64-bit x86. See the [requirements for each distribution](INSTALL.md#before-you-start), including EPEL on Red Hat systems.
 
 1. Sign in, open **UPS devices → Add a UPS** and select your UPS. If NUT already monitors it, choose **Remember these UPS devices** instead.
 2. Open **UPS monitor** to check the readings. The setup checklist there walks you through server protection, battery dates and email alerts. You can hide it and bring it back under **Settings → Preferences**.
