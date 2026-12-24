@@ -88,7 +88,7 @@ Code changes in the [development repository](https://github.com/JustASquirrelinA
 - `npm audit` for the dashboard's JavaScript dependencies
 - Go tests with the race detector
 
-Dependabot checks the Go modules, dashboard packages and GitHub Actions in the development repository every week. This repository has GitHub secret scanning with push protection turned on.
+Dependabot checks the Go modules, dashboard packages and GitHub Actions in the development repository every week. Both repositories have GitHub secret scanning with push protection turned on, so a push containing a known credential format is blocked.
 
 ## Protect your dashboard
 
