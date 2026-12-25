@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('nunito-sans-latin.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
 :root {
   --pine: #092722;
   --mint: #8cedc8;
@@ -22,7 +29,7 @@
   --trigger: #a05a00;
   background: var(--paper);
   color: var(--ink);
-  font: 100%/1.55 system-ui, sans-serif;
+  font: 450 100%/1.55 'Nunito Sans', system-ui, sans-serif;
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, figure, ol { margin: 0 }
@@ -39,10 +46,10 @@ header :focus-visible, .hero :focus-visible, footer :focus-visible { outline-col
 .skip:focus { top: .5rem; left: .5rem }
 .wrap { width: min(74rem, 88%); margin-inline: auto }
 h1, h2, h3 { line-height: 1.13; text-wrap: balance }
-h1, h2 { font-weight: 720; letter-spacing: -.035em }
-h1 { font-size: clamp(2.5rem, 4.4vw, 3.9rem); line-height: 1.05; max-width: 15em; color: #f0faf6 }
+h1, h2 { font-weight: 780; letter-spacing: -.035em }
+h1 { font-weight: 825; font-size: clamp(2.5rem, 4.4vw, 3.9rem); line-height: 1.05; max-width: 15em; color: #f0faf6 }
 h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: 1.25rem }
-h3 { font-size: 1.15rem; letter-spacing: -.02em; margin-bottom: .7rem; color: var(--ink) }
+h3 { font-weight: 740; font-size: 1.15rem; letter-spacing: -.02em; margin-bottom: .7rem; color: var(--ink) }
 p, li { text-wrap: pretty; color: var(--muted) }
 strong { color: var(--ink) }
 header, .hero, footer { color: #f0faf6; background: var(--hero) }
@@ -52,15 +59,15 @@ html { scroll-padding-top: var(--header, 5rem) }
 .bar { min-height: 4.9rem; gap: .9rem }
 .bar a, .button, footer a { text-decoration: none; color: inherit }
 .bar a { min-height: 44px }
-.brand { font-weight: 720; letter-spacing: -.04em; font-size: 1.5rem; gap: .65rem }
+.brand { font-weight: 825; letter-spacing: -.04em; font-size: 1.5rem; gap: .65rem }
 .brand svg { color: var(--mint); width: 1.8rem; height: 1.8rem }
 .bar .beta { border-radius: .4rem; font-size: .8rem; color: var(--mint); min-height: 1.7rem; padding: 0 .55rem; background: #19483d; border: 1px solid #366659 }
 nav { gap: clamp(1.3rem, 3vw, 2.6rem); margin-left: auto }
-nav a, .github { font-size: .96rem; font-weight: 550 }
+nav a, .github { font-size: .96rem; font-weight: 625 }
 nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration: underline }
 .bar nav a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent) }
 .bar nav a:hover { text-decoration-color: currentColor }
-.theme { display: flex; align-items: center; gap: .5rem; margin-left: 1.2rem; padding: 0 .7rem; border-color: #41645d; color: #f0faf6; font-size: .9rem }
+.theme { font-weight: 710; display: flex; align-items: center; gap: .5rem; margin-left: 1.2rem; padding: 0 .7rem; border-color: #41645d; color: #f0faf6; font-size: .9rem }
 .theme:hover { background: #205448 }
 .theme[aria-pressed=true] { background: #1f5446; border-color: var(--mint); color: var(--mint) }
 .theme svg { width: 1.1rem; height: 1.1rem }
@@ -69,7 +76,7 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .github svg:last-child { width: 1rem }
 .intro p { margin-block: 1.25rem 2rem; max-width: 40em; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.6; color: #e1f0eb }
 .actions { gap: .9rem; flex-wrap: wrap }
-.button { justify-content: center; gap: .65rem; border: 1px solid #8ab5a7; background: #09272299; border-radius: .5rem; min-height: 3.2rem; padding: .7rem 1.3rem; font-weight: 650 }
+.button { justify-content: center; gap: .65rem; border: 1px solid #8ab5a7; background: #09272299; border-radius: .5rem; min-height: 3.2rem; padding: .7rem 1.3rem; font-weight: 710 }
 .primary { background: var(--mint); border-color: var(--mint); color: var(--pine) }
 .button:hover { background: #205448 }
 .primary:hover { background: #b2f1db }
@@ -104,7 +111,8 @@ nav a:hover, .github:hover, footer a:hover { color: var(--mint); text-decoration
 .ups-stats div { display: grid; grid-row: 1 / 6; grid-template-rows: subgrid; align-content: start; gap: .2rem; padding-inline: .9rem; border-left: 1px solid var(--card-line) }
 .ups-stats div:first-child { padding-left: 0; border: 0 }
 .ups-stats span { grid-row: 1; align-self: end; color: var(--card-muted); font-size: .78rem }
-.ups-stats b { grid-row: 2; font-size: 1.6rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.ups-row b, .ruler { font-variant-numeric: tabular-nums }
+.ups-stats b { font-weight: 790; grid-row: 2; font-size: 1.6rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
 .ups-stats i { grid-row: 4; position: relative; height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--card-fill) calc(var(--value) * 100%), var(--card-track) 0) }
 /* Shutdown limits, as the app's monitor shows them on battery. */
 .ups-stats u { position: absolute; left: calc(var(--at) * 100%); top: 50%; width: 3px; height: 13px; border-radius: 2px; background: var(--trigger); box-shadow: 0 0 0 1px var(--card); transform: translate(-50%, -50%) }
