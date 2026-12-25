@@ -19,14 +19,14 @@ Keep source code and development history in PowerAcorn-Dev. This repository hold
 - [ ] Create a **draft** release against a reviewed documentation commit. Keep the source revision in the signed build manifest. A published pre-release is visible to everyone with repository access.
 - [ ] Attach only the verified installer, amd64 and arm64 archives, signed checksums, verification instructions, release terms and required third-party notices. Check that the installer uses version-specific release assets and needs no access to the source repository.
 - [ ] Download the draft assets with a maintainer account and compare every file with the tested candidate. Verify installation from the downloaded files in isolation. Testers without draft access can test the identical candidate through the private testing channel.
-- [ ] Review the GitHub Pages site in `index.html` and `site/`. Keep the install command in sync with this repository’s README and INSTALL.md. Open each screenshot, verify its caption and check for private information before replacing any images.
+- [ ] Review the project website in `index.html` and `site/`. Keep the install command in sync with this repository’s README and INSTALL.md. Open each screenshot, verify its caption and check for private information before replacing any images.
 - [ ] Write release notes covering what changed, installation and upgrade steps, supported systems, known limitations, native shutdown checks and recovery instructions. Label GitHub’s automatic source archives as documentation only.
 - [ ] If a file changes, repeat verification and testing before requesting approval.
 - [ ] Compare `install.sh` on the release repository’s main branch with the output of `packaging/public-installer.sh` in Dev. Verify the pinned key against the release signer. Only publish once all signed files are available together.
 
 ## Publish website changes
 
-GitHub Pages serves [the project website](https://justasquirrelinaround.github.io/PowerAcorn/) from the root of `gh-pages`. Keep the site files in `main`. When the website changes, preview the repository under `/PowerAcorn/`, check the gallery and Copy button, then fast-forward `gh-pages` to the reviewed commit with `git push origin main:gh-pages`. Check the Pages deployment and the public URL. Publishing the website does not publish a new PowerAcorn release.
+Cloudflare Workers serves [the project website](https://poweracorn.justasquirrelinaround.com/) from the root of `main`, using `wrangler.jsonc`. `.assetsignore` lists repository files that stay off the site, and `_headers` sets the security headers. Other branches get preview builds. When the website changes, check the branch preview, including the gallery, Copy button and theme toggle, then fast-forward `main` to the reviewed commit. Check the Cloudflare deployment and the public URL. If the inline theme script in `index.html` changes, update its hash in `_headers`. Publishing the website does not publish a new PowerAcorn release.
 
 ## Publish the release
 

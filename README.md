@@ -2,7 +2,7 @@
 
 > **PowerAcorn is in beta.**
 
-[Project website](https://justasquirrelinaround.github.io/PowerAcorn/) · [Screenshots](https://justasquirrelinaround.github.io/PowerAcorn/#screenshots) · [Installation guide](INSTALL.md)
+[Project website](https://poweracorn.justasquirrelinaround.com/) · [Screenshots](https://poweracorn.justasquirrelinaround.com/#screenshots) · [Installation guide](INSTALL.md)
 
 PowerAcorn is a browser dashboard for [Network UPS Tools (NUT)](https://networkupstools.org/), the software many Linux systems use to monitor an uninterruptible power supply (UPS).
 
