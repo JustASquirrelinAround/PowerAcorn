@@ -1,0 +1,7 @@
+# Update the script hash in the policy below whenever the inline theme script in index.html changes.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-VjPPEfPSL51d0D60adVS7tWqt8Tkxf96dK0x/v/ZVho='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000

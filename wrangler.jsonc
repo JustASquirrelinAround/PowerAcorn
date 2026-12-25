@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers serves the repository root as a static site.
+  "name": "poweracorn",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./"
+  }
+}
