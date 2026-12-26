@@ -5,11 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PowerAcorn: a browser dashboard for Network UPS Tools</title>
   <meta name="description" content="Plug a UPS into your Linux server by USB. PowerAcorn finds it, writes the NUT settings and shows the battery in a browser.">
+  <link rel="canonical" href="https://poweracorn.justasquirrelinaround.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://poweracorn.justasquirrelinaround.com/">
+  <meta property="og:title" content="PowerAcorn · A browser dashboard for Network UPS Tools">
+  <meta property="og:description" content="Monitor your UPS, get email alerts and shut down devices over SSH before the battery runs out.">
+  <meta property="og:image" content="https://poweracorn.justasquirrelinaround.com/site/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PowerAcorn showing 18 minutes of UPS runtime, with shutdown limits for a desktop and NAS.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#092722">
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
   <link rel="preload" href="site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site/style.css?v=27">
+  <link rel="stylesheet" href="site/style.css?v=28">
   <script src="site/page.js?v=16" defer></script>
 </head>
 <body>
@@ -137,7 +147,7 @@
           <p>Find out how long an outage lasted, see which devices got a shutdown command or export readings as a CSV file.</p>
           <div class="views">
             <a href="screenshots/history-trends.png" data-alt="Battery charge over time with a point selected on the chart">Readings</a>
-            <a href="screenshots/history-events.png" data-alt="Log of power and connection changes">Events</a>
+            <a href="screenshots/history-events.png" data-alt="Power changes and device shutdowns during two outages">Events</a>
             <a href="screenshots/history-outages.png" data-alt="Outage durations and the lowest recorded charge">Outages</a>
             <a href="screenshots/history-shutdowns.png" data-alt="Shutdown attempts with their commands and results">Shutdowns</a>
           </div>
@@ -156,7 +166,7 @@
       <figure>
         <div class="stage">
           <a class="screen" href="screenshots/monitor.png" aria-label="Enlarge screenshot">
-            <img src="screenshots/monitor.png" alt="Server rack UPS on battery with 82% charge and 18 minutes of runtime. Shutdown limits for a desktop and NAS are marked on the runtime bar" width="1280" height="950">
+            <img src="screenshots/monitor.png" alt="Server rack UPS on battery with 82% charge and 18 minutes of runtime. Shutdown limits for a desktop and NAS are marked on the runtime bar" width="1280" height="932">
           </a>
           <div class="parts" hidden>
             <button class="part-prev" aria-label="Higher on the page"><svg aria-hidden="true"><use href="#arrow"/></svg></button>

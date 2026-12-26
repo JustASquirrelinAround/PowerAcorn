@@ -177,7 +177,7 @@ summary:hover, details[open] summary, summary svg { color: var(--accent) }
 .views a { display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; min-height: 2.4rem; padding: 0 .65rem; border-radius: .44rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none }
 .views a:hover, .views a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--pale) }
 .screen { display: block; background: var(--shade); border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; box-shadow: 0 12px 32px #09272212; cursor: zoom-in }
-.screen img { display: block; width: 100%; height: auto; aspect-ratio: 1280/950; object-fit: contain; background: var(--shade); object-position: top }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 1280/932; object-fit: contain; background: var(--shade); object-position: top }
 /* Phone and tablet screenshots are split into parts of the page, shown
    one at a time in the same frame as the desktop views. */
 .stage { position: relative }
