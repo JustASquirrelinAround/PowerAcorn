@@ -2,7 +2,7 @@
 
 Run the installer on the Linux computer that will monitor your UPS. You can use an SSH session from another computer. Once PowerAcorn is running, you’ll use a browser for setup.
 
-Already running PowerAcorn? See [Upgrade PowerAcorn](#upgrade-poweracorn).
+[Upgrade PowerAcorn](#upgrade-poweracorn) · [Forgot your password?](#reset-the-dashboard-password) · [Troubleshooting](#troubleshooting) · [Move to another server](#moving-or-removing-poweracorn)
 
 ## Before you start
 
@@ -123,12 +123,24 @@ Before replacing the program, the updater saves a root-only copy of PowerAcorn c
 
 After the update, check the version under **Settings → About**, then confirm readings, server protection and device switches.
 
+## Reset the dashboard password
+
+Open a terminal on the PowerAcorn server, either locally or over SSH. Leave the PowerAcorn web service running. Run this command with a Linux administrator account.
+
+```sh
+sudo poweracorn reset-password
+```
+
+If you’re already root, use `poweracorn reset-password`. Type the new password twice. The terminal hides what you type. The reset signs out all browsers. Sign back in with the new password. Your UPS settings and saved device logins stay in place.
+
 ## Troubleshooting
 
 | Problem | What to check |
 | --- | --- |
 | The installer can’t reach GitHub | Check the server’s internet connection. If GitHub is limiting downloads, wait and try again or use the [manual download](#get-the-installer). |
 | The page won’t open | Use the printed HTTPS address. Check that the server is reachable and its firewall allows TCP port 443 from your network. |
+| Setup stopped partway through | Open **UPS devices → Add a UPS → Review recovery**. Keep the USB cables connected while you review the change. |
+| I’m monitoring more than one UPS | Follow the server’s power cord to its UPS. Check that it matches the power source in **Shutdown → This server**. Selecting another UPS on the monitor doesn’t change server protection. |
 | USB setup reports a permissions error | Open **Fix USB permissions**. Reconnect only the USB data cable. Leave the power cables in place. |
 | The UPS is online but server protection is off | Open **Shutdown → This server**. Reading the UPS and configuring native shutdown are separate steps. |
 | A shutdown result is uncertain | Check the device directly. PowerAcorn won’t repeat a command that may have reached the device during the same outage. |
@@ -138,7 +150,7 @@ For a support request, open **Troubleshooting → Download diagnostics summary**
 
 ## Moving or removing PowerAcorn
 
-On a new server, set up NUT first. Open **Settings → Backup and restore** and match the old UPS records to the new ones. Local names and inventory take priority. The backup excludes passwords, SMTP settings, API tokens and history. Restored devices start with automatic shutdown off. Check each connection before enabling it.
+Save a copy of your current PowerAcorn settings before restoring a backup. Save your NUT configuration separately. On a new server, set up NUT first. Open **Settings → Backup and restore** and match the old UPS records to the new ones. Local names and inventory take priority. The backup excludes passwords, SMTP settings, API tokens and history. Restored devices start with automatic shutdown off. Check each connection before enabling it.
 
 To uninstall, turn off remote shutdown switches and finish any pending setup or recovery. Run `sudo /usr/bin/poweracorn uninstall --confirm` on the server. Omit `sudo` if you’re already root. This removes the PowerAcorn services and program. NUT and native server protection stay in place. The host keeps saved data and credentials, so reinstalling can reactivate any switches you left on.
 

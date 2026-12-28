@@ -22,7 +22,7 @@ When an update is available, sign in and select **Update available** to see what
 - **Independent server protection.** Once you've set up server protection, NUT can shut down the computer running PowerAcorn even if PowerAcorn itself stops working. Check whether it's on under **Shutdown → This server**.
 - **SSH host keys are checked.** PowerAcorn shows the SSH fingerprint during setup and stores it when you save the device. If the key changes later, PowerAcorn blocks the connection before sending a password and explains why.
 - **Saved passwords are encrypted.** Device and email passwords are encrypted with AES-256-GCM using keys created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. [How saved passwords are encrypted](#how-saved-passwords-are-encrypted) has the details.
-- **Settings need an administrator.** Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2id hash, and repeated sign-in attempts are limited.
+- **Settings need an administrator.** Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2id hash, and repeated sign-in attempts are limited. A Linux administrator can [reset a forgotten password](INSTALL.md#reset-the-dashboard-password) on the server. This signs out all browsers.
 - **Services are kept apart.** The web, automation and mail services run as separate Linux accounts with systemd restrictions. The web service can't read the SSH key, and the browser can't run shell commands on the server.
 - **HTTPS from the start.** PowerAcorn creates and renews its own certificate. The installer checks that the dashboard responds over HTTPS using that certificate. Your browser may still show a warning because it doesn’t know who issued the certificate.
 
@@ -42,7 +42,7 @@ When an update is available, sign in and select **Update available** to see what
 
 PowerAcorn signs in to each device with the account you give it. If that password leaked, someone could do anything the account can do. Give PowerAcorn as little access as the device allows.
 
-- **Where you can add a limited account,** as on most Linux computers, create a user only for PowerAcorn and let it run just the shutdown command. The Generic Linux, Linux · systemd and Proxmox VE presets run `sudo -n /usr/bin/systemctl poweroff`. On those systems, run `sudo visudo -f /etc/sudoers.d/poweracorn` and add one line, replacing `powerdown` with the account name:
+- **Where you can add a limited account,** as on most Linux computers, create a user only for PowerAcorn and let it run just the shutdown command. The Linux systemd and Proxmox VE guides suggest `sudo -n /usr/bin/systemctl poweroff`. On those systems, run `sudo visudo -f /etc/sudoers.d/poweracorn` and add one line, replacing `powerdown` with the account name:
 
   ```text
   powerdown ALL=(root) NOPASSWD: /usr/bin/systemctl poweroff
