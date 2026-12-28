@@ -1,5 +1,7 @@
 # PowerAcorn
 
+[![Release](https://img.shields.io/github/v/release/JustASquirrelinAround/PowerAcorn?include_prereleases&label=release)](https://github.com/JustASquirrelinAround/PowerAcorn/releases) [![Build checks](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml/badge.svg?branch=main)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml) ![Platforms: Linux amd64 and arm64](https://img.shields.io/badge/platform-Linux%20amd64%20%7C%20arm64-informational)
+
 > **PowerAcorn is in beta.**
 
 [Project website](https://poweracorn.justasquirrelinaround.com/) · [Screenshots](https://poweracorn.justasquirrelinaround.com/#screenshots) · [Installation guide](INSTALL.md)
