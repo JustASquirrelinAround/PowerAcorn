@@ -126,13 +126,23 @@ test -f poweracorn.cdx.json &&
 
 To protect a NAS, router or another computer, follow [What happens during an outage?](README.md#what-happens-during-an-outage). For automatic startup, check the device’s **Turn on when power returns** setting.
 
+## Test a device shutdown
+
+**This can turn the device off immediately.** Save your work and make sure you can power it back on. If you test a router or switch, you may lose access to PowerAcorn and other devices. Be on site for that test.
+
+1. Wait for the local UPS to be on utility power with current readings. Under **Shutdown → Other devices**, choose **Test shutdown…** on the device you want to turn off. You can leave **Automatic shutdown** off.
+2. Check the SSH account, address, port and command. Enter your PowerAcorn administrator password and select **Shut down now**.
+3. Check the device itself. A completed command means SSH reported success. If the connection drops, the device may already be shutting down. Check it before requesting another test.
+
+PowerAcorn tries once and leaves the automatic settings alone. Find the result in **History → Shutdowns** under **Manual test**. If you only want to check the login and permissions, use **Test connection**.
+
 ## Upgrade PowerAcorn
 
 PowerAcorn checks GitHub once a day. When a newer version is available, sign in and select **Update available** below the version number to read the release notes and copy the command. On a phone, scroll to the bottom of the page. Under **Settings → About** you can turn daily checks off or select **Check for updates** at any time. Preview builds include prereleases. Stable builds skip them. Nothing installs automatically.
 
 Wait for stable utility power. Download a backup in **Settings → Backup and restore** and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.
 
-**Enabled shutdown switches stay on during upgrades.** If you want to test without sending remote shutdown commands, turn those switches off under **Shutdown → Other devices** first.
+**Enabled shutdown switches stay on during upgrades.** To prevent automatic shutdowns during testing, turn those switches off under **Shutdown → Other devices** first.
 
 Run this on the PowerAcorn server while utility power is stable.
 

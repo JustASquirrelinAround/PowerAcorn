@@ -60,7 +60,8 @@ By default, anyone on your network can open the dashboard and see live readings.
 
 - **Test connection** checks the SSH login and reports whether it can confirm permission to run the command. It never sends a shutdown command.
 - **Preview** shows what would run and when. It doesn't connect to the device.
-- **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command only when fresh readings show the UPS is on battery and your threshold is met.
+- **[Test shutdown…](INSTALL.md#test-a-device-shutdown)** sends the real shutdown command once. It asks for your administrator password each time and works even with automatic shutdown off.
+- **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met.
 
 Once you're signed in, **UPS monitor** marks each device's limit on the battery charge and runtime bars. During an outage, a label above the runtime bar shows the estimate from just before the power went out.
 

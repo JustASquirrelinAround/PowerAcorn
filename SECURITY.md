@@ -18,7 +18,7 @@ When an update is available, sign in and select **Update available** to see what
 
 ## How PowerAcorn protects you
 
-- **Only real outages trigger shutdowns.** PowerAcorn shuts down a device only when fresh NUT readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts. A command that may have reached a device is never sent again during the same outage.
+- **Automatic shutdown requires an outage.** PowerAcorn acts automatically only when fresh NUT readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts. A command that may have reached a device is never sent again during the same outage.
 - **Independent server protection.** Once you've set up server protection, NUT can shut down the computer running PowerAcorn even if PowerAcorn itself stops working. Check whether it's on under **Shutdown → This server**.
 - **SSH host keys are checked.** PowerAcorn saves each device's SSH fingerprint on the first connection and shows it to you. If the key changes later, PowerAcorn blocks the connection before sending a password and explains why.
 - **Saved passwords are encrypted.** Device and email passwords are encrypted with AES-256-GCM using keys created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. [How saved passwords are encrypted](#how-saved-passwords-are-encrypted) has the details.
@@ -54,6 +54,8 @@ PowerAcorn signs in to each device with the account you give it. If that passwor
 - **Where the device has a single admin account,** as on UniFi consoles, the saved password is a full administrator login. Use a long SSH password that you don't use anywhere else, including your UniFi account. If the device's firewall allows it, accept SSH only from the PowerAcorn server.
 
 **Test connection** checks the SSH login and looks for permission to run the saved command. It never runs the shutdown command. Some devices let PowerAcorn sign in but don't give enough information to confirm that shutdown is allowed. Test connection then says it couldn't confirm the permission.
+
+**Test shutdown…** sends the saved command once, even if automatic shutdown is off. Each test requires your administrator password over HTTPS and fresh readings showing utility power on the local UPS. PowerAcorn checks the saved SSH host key and records the attempt in History. [How to test a shutdown](INSTALL.md#test-a-device-shutdown)
 
 ## What leaves your server
 
