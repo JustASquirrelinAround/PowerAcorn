@@ -63,6 +63,7 @@ PowerAcorn doesn't collect analytics or telemetry. Once installed, PowerAcorn co
 
 - **GitHub,** to check for updates and to download them. Automatic checks run once a day and send no installed version, UPS readings, settings or credentials. GitHub can see your server's public IP address. You can turn automatic checks off under **Settings → About** and still check by hand.
 - **Your email provider,** when you check your email settings, send a test message or get an alert. The provider receives whatever that alert reports.
+- **Devices with automatic shutdown on,** to check whether they respond to ping. If there’s no reply, PowerAcorn tries the saved SSH port and closes the connection without signing in. This may leave a connection entry in the device’s SSH log. These checks never trigger shutdown. Only signed-in users see device details. If you enable recovery emails, they may include device names.
 - **Your devices over SSH,** to read the host fingerprint when you add a device, for Test connection and permission checks, and to send shutdown commands.
 - **A remote NUT server,** only if you set up optional remote monitoring.
 

@@ -58,7 +58,7 @@ By default, anyone on your network can open the dashboard and see live readings.
 
 **The computer running PowerAcorn** has its own setting. Open **Shutdown → This server** to check native protection. If it's off, choose **Turn on server protection** and follow the prompts for the UPS that powers the computer. Once configured, NUT handles shutdown even if PowerAcorn stops. To confirm it's running and starts at boot, check **Troubleshooting → Details → Server protection**. Some UPS models cut power to all battery-backed outlets after the server shuts down, so check what else is plugged in first.
 
-**Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. Choose a preset, such as Synology, UniFi or Linux, check the command for your model and enter the SSH login. Set a threshold for battery charge, remaining runtime or time on battery. You can also use the UPS’s low battery signal.
+**Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. Choose a preset for your device, check the command and enter the SSH login. Alongside the NAS, Linux and UniFi presets, there are [setup guides for Windows and macOS](INSTALL.md#protect-a-windows-pc-or-mac). Set a threshold for battery charge, remaining runtime or time on battery. You can also use the UPS’s low battery signal.
 
 - **Test connection** checks the SSH login and reports whether it can confirm permission to run the command. It never sends a shutdown command.
 - **Preview** shows what would run and when. It doesn't connect to the device.
@@ -66,6 +66,8 @@ By default, anyone on your network can open the dashboard and see live readings.
 - **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met.
 
 Once you're signed in, **UPS monitor** marks each device's limit on the battery charge and runtime bars. During an outage, a label above the runtime bar shows the estimate from just before the power went out.
+
+When power returns, [check which devices are reachable](INSTALL.md#check-devices-after-an-outage) under **Protected devices** on the signed-in monitor. You can also get an email when they all respond or when a device takes longer than expected.
 
 If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.
 

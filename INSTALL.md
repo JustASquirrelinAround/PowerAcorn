@@ -126,6 +126,27 @@ test -f poweracorn.cdx.json &&
 
 To protect a NAS, router or another computer, follow [What happens during an outage?](README.md#what-happens-during-an-outage). For automatic startup, check the device’s **Turn on when power returns** setting.
 
+## Protect a Windows PC or Mac
+
+PowerAcorn runs on Linux. The computer you want to protect needs an SSH server. Give it a stable private address, for example with a DHCP reservation on your router. Keep it awake when you need it to receive shutdown requests.
+
+Open **Shutdown → Other devices → Add device**, choose SSH and select a **Device guide**.
+
+- **Windows 10 or 11** — Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only. Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work. The preset uses `shutdown.exe /s /t 0`. An application with unsaved work can prevent shutdown.
+- **macOS** — Turn on **System Settings → General → Sharing → Remote Login**. Allow the account you plan to use. Enter its short name and login password. The preset uses `sudo -S /sbin/shutdown -h now`. Leave **Use the saved SSH password for sudo** checked if sudo asks for that password. The account needs permission to run the command.
+
+Review the UPS, address, command and threshold. Save the device and select **Test connection**. This checks login and asks Windows about shutdown privileges or macOS about sudo permissions. It leaves the computer running. Turn on **Automatic shutdown** when you’re ready.
+
+For automatic startup after a power cut, check the PC’s BIOS or UEFI power settings or the Mac’s Energy settings. A normal shutdown with uninterrupted outlet power may still need a manual restart. FileVault can require someone at the Mac to unlock it.
+
+## Check devices after an outage
+
+Sign in, select a UPS on **UPS monitor** and look under **Protected devices**. Each SSH device with automatic shutdown enabled shows its threshold, network status and last reply. **History** records when devices stop responding and come back.
+
+PowerAcorn checks about every 30 seconds, or every 10 seconds on battery and for five minutes after utility power returns. If ping fails, it tries the saved SSH port without logging in. After three misses the device shows as unreachable. A firewall or a router that’s still starting up can cause this too. A reply tells you the device is reachable. It can take longer for file shares and other services to start.
+
+For email, open **Alerts**, set up or edit email alerts and expand **Email rules**. Choose the events you want. You can ask for one reminder if devices are still unreachable after power returns (5 minutes by default, adjustable from 1 to 120) and a separate message when all protected devices on that UPS respond.
+
 ## Test a device shutdown
 
 **This can turn the device off immediately.** Save your work and make sure you can power it back on. If you test a router or switch, you may lose access to PowerAcorn and other devices. Be on site for that test.

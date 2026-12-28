@@ -111,7 +111,7 @@
               </li>
               <li data-at=".82">
                 <span>Charging</span><b>Utility power restored</b>
-                <p>Devices set to turn on when power returns start up. Others wait for you. <strong>History → Shutdowns</strong> lists each result.</p>
+                <p>The monitor shows which devices respond again. Some may need you to turn them back on.</p>
               </li>
             </ol>
             <small>Simulated readings</small>
@@ -268,14 +268,15 @@
         </details>
         <details>
           <summary>When will my NAS or router shut down?</summary>
-          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, enter the SSH login and check the command for your model. Presets are available for Synology, UniFi and Linux.</p>
+          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, enter the SSH login and check the command for your model. Choose a preset for Synology, UniFi or Linux, or follow the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#protect-a-windows-pc-or-mac">Windows and macOS setup guides</a>.</p>
           <p>Choose a battery percentage, remaining runtime, time on battery or the UPS low battery signal. <strong>Test connection</strong> checks the login and permissions without shutting anything down. <strong>Preview</strong> shows the plan. Turn on the switch and confirm your administrator password to enable it.</p>
           <p>PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met. If your NAS depends on the router, schedule the router last and mark it as providing the network.</p>
           <p>To try a real shutdown while utility power is on, choose <strong>Test shutdown…</strong> and confirm your administrator password. This sends the saved command once, even with automatic shutdown off. Make sure you can turn the device back on, especially if it provides your network connection.</p>
         </details>
         <details>
           <summary>What happens when power returns?</summary>
-          <p>Check each device for a “turn on when power returns” setting. Some equipment needs a manual restart. In <strong>History → Shutdowns</strong>, check the result of each attempt. If a result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.</p>
+          <p>Check each device for a “turn on when power returns” setting. Some equipment needs a manual restart. Sign in and look under <strong>Protected devices</strong> on the UPS monitor. A network reply means the device is reachable, even if its services are still starting. You can set up email alerts for devices that take longer to respond.</p>
+          <p>In <strong>History → Shutdowns</strong>, check the result of each attempt. If a result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.</p>
         </details>
         <details>
           <summary>Who can see my readings?</summary>
