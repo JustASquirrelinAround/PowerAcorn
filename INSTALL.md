@@ -132,10 +132,14 @@ To protect a NAS, router or another computer, follow [What happens during an out
 2. Follow the guide on the device you want to shut down. Turn on SSH and choose an account that can shut down that device. Keep SSH on your private network.
 3. Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. If you see **Passwords don’t match** in red, correct either entry. **Next** stays disabled until both entries match. PowerAcorn hides them again when you leave this step.
 4. Select **Next** to start **Verify SSH login**. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select **Back** to correct the details or **Try again** after a connection problem.
-5. Check the shutdown command and choose when it should run. If you need the router to reach other devices, give the router a later shutdown time.
-6. Review the destination, command and timing. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
+5. Check the shutdown command and choose when it should run. If you need the router to reach other devices, give the router a later shutdown time. On Synology and macOS, leave **Use the saved SSH password for sudo** selected if sudo asks for your login password.
+6. Review the destination, command and timing. PowerAcorn signs in again to check permission without running the shutdown command. If it can’t confirm permission, go back to check the command or save with shutdown off. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
 
-Use **Test connection** after saving to check permission to run the command. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
+Use **Test connection** to repeat that check after saving. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
+
+Give remote devices time to finish before NUT shuts down this server. PowerAcorn warns if you select low battery or set a threshold close to the UPS’s low charge or runtime limit. NUT’s forced shutdown signal (FSD) won’t trigger an SSH shutdown.
+
+To remove a device, choose **Edit → Remove this device** and confirm with **Remove device**. This turns off automatic shutdown and deletes the password and old SSH keys from PowerAcorn unless another device shares that login. Event history stays available. Remove old public keys from the device itself if needed.
 
 ### If the device already monitors the UPS
 
@@ -147,10 +151,10 @@ PowerAcorn runs on Linux. The computer you want to protect needs an SSH server. 
 
 Open **Shutdown → Other devices → Add device**, leave **SSH** selected and choose a **Device guide**.
 
-- **Windows 10 or 11** — Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only. Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work. The preset uses `shutdown.exe /s /t 0`. An application with unsaved work can prevent shutdown.
+- **Windows 10 or 11** — Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only. Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work. New setups use `shutdown.exe /s /f /t 0`. Windows starts shutdown immediately and forces applications to close. **Unsaved work can be lost.** This keeps an unattended PC from waiting for someone to respond to a prompt as the battery runs down. Clear **Force apps to close** if you prefer to let applications delay shutdown. Existing commands stay as saved. To update an older Windows preset, open **Edit → Shutdown command and timing** and select **Force apps to close**.
 - **macOS** — Turn on **System Settings → General → Sharing → Remote Login**. Allow the account you plan to use. Enter its short name and login password. The preset uses `sudo -S /sbin/shutdown -h now`. Leave **Use the saved SSH password for sudo** checked if sudo asks for that password. The account needs permission to run the command.
 
-Follow the [SSH setup steps](#add-a-device-over-ssh) to verify the login, choose a threshold and save. Then select **Test connection**. This checks login and asks Windows about shutdown privileges or macOS about sudo permissions. It leaves the computer running. Turn on **Automatic shutdown** when you’re ready.
+Follow the [SSH setup steps](#add-a-device-over-ssh) to verify the login, choose a threshold and review permissions before saving. The check asks Windows about shutdown privileges or macOS about sudo permissions. It leaves the computer running. Turn on **Automatic shutdown** when you’re ready.
 
 For automatic startup after a power cut, check the PC’s BIOS or UEFI power settings or the Mac’s Energy settings. A normal shutdown with uninterrupted outlet power may still need a manual restart. FileVault can require someone at the Mac to unlock it.
 
@@ -158,7 +162,9 @@ For automatic startup after a power cut, check the PC’s BIOS or UEFI power set
 
 Sign in, select a UPS on **UPS monitor** and look under **Protected devices**. Each SSH device with automatic shutdown enabled shows its threshold, network status and last reply. **History** records when devices stop responding and come back.
 
-PowerAcorn checks about every 30 seconds, or every 10 seconds on battery and for five minutes after utility power returns. If ping fails, it tries the saved SSH port without logging in. After three misses the device shows as unreachable. A firewall or a router that’s still starting up can cause this too. A reply tells you the device is reachable. It can take longer for file shares and other services to start.
+PowerAcorn pings about every 30 seconds, or every 10 seconds on battery, for five minutes after power returns and briefly after sending a command. If ping fails, it occasionally tries the SSH port without logging in. These connections may appear in the device’s logs. On steady utility power they become less frequent, up to 15 minutes apart. Allow ping from the PowerAcorn server for more frequent updates.
+
+After 45 seconds without a current check, the display shows **Unknown** and keeps the last reply time. After three completed checks without a reply the device shows as unreachable. A firewall or a router that’s still starting up can cause this too. A reply tells you the device is reachable. It can take longer for file shares and other services to start.
 
 For email, open **Alerts**, set up or edit email alerts and expand **Email rules**. Choose the events you want. You can ask for one reminder if devices are still unreachable after power returns (5 minutes by default, adjustable from 1 to 120) and a separate message when all protected devices on that UPS respond.
 
@@ -166,7 +172,7 @@ For email, open **Alerts**, set up or edit email alerts and expand **Email rules
 
 **This can turn the device off immediately.** Save your work and make sure you can power it back on. If you test a router or switch, you may lose access to PowerAcorn and other devices. Be on site for that test.
 
-1. Wait for the local UPS to be on utility power with current readings. Under **Shutdown → Other devices**, choose **Test shutdown…** on the device you want to turn off. You can leave **Automatic shutdown** off.
+1. Wait for the local UPS to be on utility power with current readings. Voltage correction (BOOST or TRIM) and battery warnings block a test. Charging is fine. Under **Shutdown → Other devices**, choose **Test shutdown…** on the device you want to turn off. You can leave **Automatic shutdown** off.
 2. Check the SSH account, address, port and command. Enter your PowerAcorn administrator password and select **Shut down now**.
 3. Check the device itself. A completed command means SSH reported success. If the connection drops, the device may already be shutting down. Check it before requesting another test.
 

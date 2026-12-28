@@ -60,7 +60,9 @@ By default, anyone on your network can open the dashboard and see live readings.
 
 **Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. SSH is selected by default. Choose a device guide and [verify the SSH login](INSTALL.md#add-a-device-over-ssh) before choosing when the device should shut down. Alongside the NAS, Linux and UniFi presets, there are [setup guides for Windows and macOS](INSTALL.md#protect-a-windows-pc-or-mac). Set a threshold for battery charge, remaining runtime or time on battery. You can also use the UPS’s low battery signal.
 
-- **Test connection** checks the SSH login and reports whether it can confirm permission to run the command. It never sends a shutdown command.
+Setup checks permission before you save. New Windows setups force apps to close immediately so a prompt won’t hold up shutdown. **Unsaved work can be lost.** You can clear **Force apps to close** in the device editor. Existing commands stay as saved.
+
+- **Test connection** repeats the login and permission checks without sending a shutdown command.
 - **Preview** shows what would run and when. It doesn't connect to the device.
 - **[Test shutdown…](INSTALL.md#test-a-device-shutdown)** sends the real shutdown command once. It asks for your administrator password each time and works even with automatic shutdown off.
 - **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met.
@@ -69,7 +71,7 @@ Once you're signed in, **UPS monitor** marks each device's limit on the battery 
 
 When power returns, [check which devices are reachable](INSTALL.md#check-devices-after-an-outage) under **Protected devices** on the signed-in monitor. You can also get an email when they all respond or when a device takes longer than expected.
 
-If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.
+Leave time for remote devices to stop before NUT shuts down the PowerAcorn server. If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.
 
 ![Shutdown settings for a NAS, router and desktop](screenshots/device-shutdown.png)
 
