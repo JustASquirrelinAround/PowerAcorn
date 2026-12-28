@@ -1,7 +1,7 @@
 # PowerAcorn
 
 [![Release](https://img.shields.io/github/v/release/JustASquirrelinAround/PowerAcorn?include_prereleases&label=release)](https://github.com/JustASquirrelinAround/PowerAcorn/releases) [![Build checks](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml/badge.svg?branch=main)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml) ![Platforms: Linux amd64 and arm64](https://img.shields.io/badge/platform-Linux%20amd64%20%7C%20arm64-informational) [![Linux installers](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/distributions.yml/badge.svg?branch=main)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/distributions.yml) [![Last commit](https://img.shields.io/github/last-commit/JustASquirrelinAround/PowerAcorn-Dev)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/commits/main) [![Signed builds](https://img.shields.io/badge/builds-signed%20%2B%20provenance-success)](INSTALL.md#verify-build-provenance)
-[![License: PowerAcorn](https://img.shields.io/badge/license-PowerAcorn-63CBA5)](LICENSE) [![Free to use: yes](https://img.shields.io/badge/free_to_use-yes-63CBA5)](LICENSE)
+[![License: PowerAcorn](https://img.shields.io/badge/license-PowerAcorn-8CEDC8?labelColor=30685D)](LICENSE) [![Free to use: yes](https://img.shields.io/badge/free_to_use-yes-8CEDC8?labelColor=30685D)](LICENSE)
 
 > **PowerAcorn is in beta.**
 

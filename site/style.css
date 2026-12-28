@@ -256,8 +256,8 @@ p code { white-space: nowrap; font-size: .9em; padding: .05rem .35rem; border-ra
 footer .wrap { flex-wrap: wrap; gap: 1.2rem 2rem; justify-content: space-between; padding-block: 2.2rem; font-size: .92rem }
 footer a { color: #b2f1db }
 .license-badges { display: flex; flex-wrap: wrap; width: fit-content; gap: .5rem; margin-top: .55rem; font-size: .8rem }
-.license-badges span { display: flex; align-items: center; padding-left: .55rem; border-radius: .3rem; overflow: hidden; background: var(--pine); color: #f0faf6 }
-.license-badges b { margin-left: .55rem; padding: .18rem .55rem; background: var(--mint); color: var(--pine) }
+.license-badges span { display: flex; align-items: center; padding-left: .5rem; border: 1px solid #78b6a6; border-radius: .35rem; overflow: hidden; background: #30685d; color: #fff; font-weight: 700 }
+.license-badges b { margin-left: .5rem; padding: .2rem .5rem; background: var(--mint); color: var(--pine); font-weight: 850 }
 .license-badges:hover b { background: #b2f1db }
 
 /* Dark theme: chosen with the header button, or from the system setting
