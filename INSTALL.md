@@ -180,7 +180,11 @@ PowerAcorn tries once and leaves the automatic settings alone. Find the result i
 
 ## Upgrade PowerAcorn
 
-PowerAcorn checks GitHub once a day. When a newer version is available, sign in and select **Update available** below the version number to read the release notes and copy the command. On a phone, scroll to the bottom of the page. Under **Settings → About** you can turn daily checks off or select **Check for updates** at any time. Preview builds include prereleases. Stable builds skip them. Nothing installs automatically.
+PowerAcorn checks GitHub once a day. When a newer version is available, sign in and select **Update available** below the version number to read the release notes and copy the command. On a phone, scroll to the bottom of the page. Under **Settings → About** you can turn daily checks off or select **Check for updates** at any time. Nothing installs automatically.
+
+Starting with Build 41, **Include beta versions** controls daily checks, manual checks and `poweracorn -up` for everyone on this server. It starts on during the beta. Turn it off to wait for a stable release. PowerAcorn keeps your current version until a newer eligible release is available.
+
+When you upgrade to 1.0.0 or a later stable version for the first time, beta updates turn off. To keep testing early releases, turn **Include beta versions** back on in **Settings → About**. Later updates keep that choice. You can leave daily checks off and still check manually.
 
 Wait for stable utility power. Download a backup in **Settings → Backup and restore** and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.
 

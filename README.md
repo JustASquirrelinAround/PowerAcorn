@@ -24,6 +24,8 @@ You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer download
 
 To update, sign in and select **Update available** below the version number when there's a new release. Run `sudo poweracorn -up` on the server while power is stable, or `poweracorn -up` as root. Your password, settings and shutdown switches stay in place.
 
+In Build 41, **Settings → About → Include beta versions** starts on. The first upgrade to 1.0.0 or a later stable release turns it off. Turn it back on if you want to keep testing betas.
+
 [Installation guide](INSTALL.md) · [Manual downloads](INSTALL.md#get-the-installer) · [Verify a build and view its components](INSTALL.md#verify-build-provenance) · [Release notes](https://github.com/JustASquirrelinAround/PowerAcorn/releases)
 
 ![UPS monitor during an outage, with shutdown limits for a desktop and NAS marked on the runtime bar](screenshots/monitor.png)
