@@ -53,7 +53,7 @@ PowerAcorn signs in to each device with the account you give it. If that passwor
   If you can't easily set up sudo without a password, and sudo normally asks for the account's password, turn on **Use the saved SSH password for sudo** for that device. PowerAcorn then answers the sudo prompt with the saved password over the encrypted SSH connection. The account still needs permission to run the command.
 - **Where the device has a single admin account,** as on UniFi consoles, the saved password is a full administrator login. Use a long SSH password that you don't use anywhere else, including your UniFi account. If the device's firewall allows it, accept SSH only from the PowerAcorn server.
 
-**Verify SSH login** runs during setup and when you replace a device password. Your browser compares the two password entries locally. PowerAcorn checks the host key before sending the password, signs in and disconnects without opening a shell or running a command. Cancelling setup leaves the saved login unchanged.
+**Verify SSH login** runs during setup and when you replace a device password. Your browser compares the two password entries locally. **Show passwords** reveals only the entries you’re typing. Leaving the SSH connection step hides them again. You can’t reveal a saved password. PowerAcorn checks the host key before sending the password, signs in and disconnects without opening a shell or running a command. Cancelling setup leaves the saved login unchanged.
 
 **Test connection** checks the SSH login and looks for permission to run the saved command. It never runs the shutdown command. Some devices let PowerAcorn sign in but don't give enough information to confirm that shutdown is allowed. Test connection then says it couldn't confirm the permission.
 

@@ -130,7 +130,7 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 1. Open **Shutdown → Other devices → Add device**. Enter a name and address, select the UPS that powers it, then choose **SSH** and a device guide.
 2. Follow the setup instructions for your device. Make sure its SSH server is running.
-3. Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces.
+3. Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. **Passwords match** means the two entries are identical. PowerAcorn hides them again when you leave this step.
 4. Select **Next** to start **Verify SSH login**. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select **Back** to correct the details or **Try again** after a connection problem.
 5. Check the shutdown command and choose when it should run. If you need the router to reach other devices, give the router a later shutdown time.
 6. Review the destination, command and timing. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
