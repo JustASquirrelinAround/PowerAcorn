@@ -202,7 +202,7 @@
       </div>
       <ul class="points">
         <li><h3>Automatic shutdown requires an outage</h3><p>PowerAcorn acts automatically only when fresh readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts.</p></li>
-        <li><h3>SSH keys are checked</h3><p>PowerAcorn saves and shows each device’s fingerprint on the first connection. If the key changes, it stops before sending a password.</p></li>
+        <li><h3>SSH keys are checked</h3><p>PowerAcorn checks the fingerprint during setup and stores it when you save the device. If the key changes, it stops before sending a password.</p></li>
         <li><h3>Saved passwords stay encrypted</h3><p>Device and email passwords are encrypted with AES-256-GCM, using a random key created on your server. They’re never shown again or written to logs.</p></li>
         <li><h3>No analytics</h3><p>A daily update check asks GitHub for the latest release and sends nothing about your setup. You can turn it off.</p></li>
         <li><h3>Signed releases</h3><p>The installer and updater check each release’s signature before installing it.</p></li>
@@ -268,8 +268,9 @@
         </details>
         <details>
           <summary>When will my NAS or router shut down?</summary>
-          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, enter the SSH login and check the command for your model. Choose a preset for Synology, UniFi or Linux, or follow the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#protect-a-windows-pc-or-mac">Windows and macOS setup guides</a>.</p>
-          <p>Choose a battery percentage, remaining runtime, time on battery or the UPS low battery signal. <strong>Test connection</strong> checks the login and permissions without shutting anything down. <strong>Preview</strong> shows the plan. Turn on the switch and confirm your administrator password to enable it.</p>
+          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, select <strong>Add device</strong>. Choose a preset for Synology, UniFi or Linux, or follow the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#protect-a-windows-pc-or-mac">Windows and macOS setup guides</a>.</p>
+          <p>Enter the device password twice. <strong>Verify SSH login</strong> signs in and disconnects without running any commands. Once the login works, review the command and choose a battery percentage, remaining runtime, time on battery or the UPS low battery signal.</p>
+          <p>Save the device. <strong>Test connection</strong> checks the login and permissions without shutting anything down. <strong>Preview</strong> shows the plan. Turn on the switch and confirm your administrator password to enable it.</p>
           <p>PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met. If your NAS depends on the router, schedule the router last and mark it as providing the network.</p>
           <p>To try a real shutdown while utility power is on, choose <strong>Test shutdown…</strong> and confirm your administrator password. This sends the saved command once, even with automatic shutdown off. Make sure you can turn the device back on, especially if it provides your network connection.</p>
         </details>

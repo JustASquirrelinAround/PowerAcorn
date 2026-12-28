@@ -20,7 +20,7 @@ When an update is available, sign in and select **Update available** to see what
 
 - **Automatic shutdown requires an outage.** PowerAcorn acts automatically only when fresh NUT readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts. A command that may have reached a device is never sent again during the same outage.
 - **Independent server protection.** Once you've set up server protection, NUT can shut down the computer running PowerAcorn even if PowerAcorn itself stops working. Check whether it's on under **Shutdown → This server**.
-- **SSH host keys are checked.** PowerAcorn saves each device's SSH fingerprint on the first connection and shows it to you. If the key changes later, PowerAcorn blocks the connection before sending a password and explains why.
+- **SSH host keys are checked.** PowerAcorn shows the SSH fingerprint during setup and stores it when you save the device. If the key changes later, PowerAcorn blocks the connection before sending a password and explains why.
 - **Saved passwords are encrypted.** Device and email passwords are encrypted with AES-256-GCM using keys created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. [How saved passwords are encrypted](#how-saved-passwords-are-encrypted) has the details.
 - **Settings need an administrator.** Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2id hash, and repeated sign-in attempts are limited.
 - **Services are kept apart.** The web, automation and mail services run as separate Linux accounts with systemd restrictions. The web service can't read the SSH key, and the browser can't run shell commands on the server.
@@ -53,6 +53,8 @@ PowerAcorn signs in to each device with the account you give it. If that passwor
   If you can't easily set up sudo without a password, and sudo normally asks for the account's password, turn on **Use the saved SSH password for sudo** for that device. PowerAcorn then answers the sudo prompt with the saved password over the encrypted SSH connection. The account still needs permission to run the command.
 - **Where the device has a single admin account,** as on UniFi consoles, the saved password is a full administrator login. Use a long SSH password that you don't use anywhere else, including your UniFi account. If the device's firewall allows it, accept SSH only from the PowerAcorn server.
 
+**Verify SSH login** runs during setup and when you replace a device password. Your browser compares the two password entries locally. PowerAcorn checks the host key before sending the password, signs in and disconnects without opening a shell or running a command. Cancelling setup leaves the saved login unchanged.
+
 **Test connection** checks the SSH login and looks for permission to run the saved command. It never runs the shutdown command. Some devices let PowerAcorn sign in but don't give enough information to confirm that shutdown is allowed. Test connection then says it couldn't confirm the permission.
 
 **Test shutdown…** sends the saved command once, even if automatic shutdown is off. Each test requires your administrator password over HTTPS and fresh readings showing utility power on the local UPS. PowerAcorn checks the saved SSH host key and records the attempt in History. [How to test a shutdown](INSTALL.md#test-a-device-shutdown)
@@ -64,7 +66,7 @@ PowerAcorn doesn't collect analytics or telemetry. Once installed, PowerAcorn co
 - **GitHub,** to check for updates and to download them. Automatic checks run once a day and send no installed version, UPS readings, settings or credentials. GitHub can see your server's public IP address. You can turn automatic checks off under **Settings → About** and still check by hand.
 - **Your email provider,** when you check your email settings, send a test message or get an alert. The provider receives whatever that alert reports.
 - **Devices with automatic shutdown on,** to check whether they respond to ping. If there’s no reply, PowerAcorn tries the saved SSH port and closes the connection without signing in. This may leave a connection entry in the device’s SSH log. These checks never trigger shutdown. Only signed-in users see device details. If you enable recovery emails, they may include device names.
-- **Your devices over SSH,** to read the host fingerprint when you add a device, for Test connection and permission checks, and to send shutdown commands.
+- **Your devices over SSH,** to read the host fingerprint, verify a new login, check permissions and send shutdown commands.
 - **A remote NUT server,** only if you set up optional remote monitoring.
 
 The installed monitor loads without contacting GitHub. The project website is separate: it asks GitHub for the latest release number when you open it.

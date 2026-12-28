@@ -126,6 +126,17 @@ test -f poweracorn.cdx.json &&
 
 To protect a NAS, router or another computer, follow [What happens during an outage?](README.md#what-happens-during-an-outage). For automatic startup, check the device’s **Turn on when power returns** setting.
 
+## Add a device over SSH
+
+1. Open **Shutdown → Other devices → Add device**. Enter a name and address, select the UPS that powers it, then choose **SSH** and a device guide.
+2. Follow the setup instructions for your device. Make sure its SSH server is running.
+3. Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces.
+4. Select **Next** to start **Verify SSH login**. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select **Back** to correct the details or **Try again** after a connection problem.
+5. Check the shutdown command and choose when it should run. If you need the router to reach other devices, give the router a later shutdown time.
+6. Review the destination, command and timing. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
+
+Use **Test connection** after saving to check permission to run the command. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
+
 ## Protect a Windows PC or Mac
 
 PowerAcorn runs on Linux. The computer you want to protect needs an SSH server. Give it a stable private address, for example with a DHCP reservation on your router. Keep it awake when you need it to receive shutdown requests.
@@ -135,7 +146,7 @@ Open **Shutdown → Other devices → Add device**, choose SSH and select a **De
 - **Windows 10 or 11** — Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only. Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work. The preset uses `shutdown.exe /s /t 0`. An application with unsaved work can prevent shutdown.
 - **macOS** — Turn on **System Settings → General → Sharing → Remote Login**. Allow the account you plan to use. Enter its short name and login password. The preset uses `sudo -S /sbin/shutdown -h now`. Leave **Use the saved SSH password for sudo** checked if sudo asks for that password. The account needs permission to run the command.
 
-Review the UPS, address, command and threshold. Save the device and select **Test connection**. This checks login and asks Windows about shutdown privileges or macOS about sudo permissions. It leaves the computer running. Turn on **Automatic shutdown** when you’re ready.
+Follow the [SSH setup steps](#add-a-device-over-ssh) to verify the login, choose a threshold and save. Then select **Test connection**. This checks login and asks Windows about shutdown privileges or macOS about sudo permissions. It leaves the computer running. Turn on **Automatic shutdown** when you’re ready.
 
 For automatic startup after a power cut, check the PC’s BIOS or UEFI power settings or the Mac’s Energy settings. A normal shutdown with uninterrupted outlet power may still need a manual restart. FileVault can require someone at the Mac to unlock it.
 
