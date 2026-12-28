@@ -36,90 +36,11 @@ curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/ma
 
 The installer selects the right Linux download, checks the release signature and verifies the installer and archive before asking for administrator access. It uses the newest published beta until a stable release is available. After that it prefers stable releases. You don’t need a GitHub account, token, Python or jq.
 
-On first install, choose a password for the dashboard and [connect your UPS](#connect-your-ups). The installer prints the HTTPS address. For an existing installation, see [Upgrade PowerAcorn](#upgrade-poweracorn).
-
-The command runs [install.sh](install.sh) directly from this repository. To review it first, save the script and open it in a text editor before running `bash install.sh`. You can also check the downloads without installing anything.
-
-```sh
-curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash -s -- --verify-only
-```
-
-If you prefer to check the signing key independently, follow the manual steps below.
-
-## Get the installer
-
-Open [PowerAcorn releases](https://github.com/JustASquirrelinAround/PowerAcorn/releases) and expand **Assets** for the version you want. On the Linux computer, run `uname -m` to choose the right download.
-
-| Result | Download |
-| --- | --- |
-| `x86_64` or `amd64` | `poweracorn-linux-amd64.tar.gz` |
-| `aarch64` or `arm64` | `poweracorn-linux-arm64.tar.gz` |
-
-Save the archive, `install-bundle.sh`, `poweracorn-preview.pem`, `SHA256SUMS` and `SHA256SUMS.sig` in the same empty folder. If you downloaded them on another computer, copy all five files to the server. Leave the archive compressed. GitHub’s **Source code** links contain this documentation.
-
-## Verify and install
-
-Open a terminal in the download folder. Check the fingerprint of the release signing key.
-
-```sh
-openssl pkey -pubin -in poweracorn-preview.pem -outform DER | sha256sum
-```
-
-The current signing key fingerprint is `868e9811e710b4439ba059f3edc80a8186803afe836869bce68797a65274c8e3`. Confirm it with a trusted copy or the maintainer. Stop if it differs.
-
-Run these checks together. They verify the signed list of downloads, the installer and the archive for this computer.
-
-```sh
-case "$(uname -m)" in
-  x86_64|amd64) archive=poweracorn-linux-amd64.tar.gz ;;
-  aarch64|arm64) archive=poweracorn-linux-arm64.tar.gz ;;
-  *) echo 'Unsupported architecture' >&2; false ;;
-esac &&
-openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
-  test -f install-bundle.sh && test -f "$archive" &&
-  sha256sum --check --strict --ignore-missing SHA256SUMS &&
-  bash install-bundle.sh --verify-only
-```
-
-Check that the installer and your archive both show `OK`, the build matches the release and the last line says `Verified` followed by your archive’s name. If any check fails, stop and download the files again from the same release.
-
-Run the installer as root or with an account that can use sudo. It asks for elevated access when needed.
-
-```sh
-bash install-bundle.sh
-```
-
-On the first installation, choose an administrator password. Keep the terminal open so you can check the HTTPS address and certificate fingerprint.
-
-## Verify build provenance
-
-Starting with Build 32, you can check which source revision GitHub Actions used to build a download. This is optional. The installer still verifies PowerAcorn’s own signature on every installation and update.
-
-Download the archive and use a current [GitHub CLI](https://cli.github.com/) signed in to GitHub. Run this from the download folder, changing `amd64` to `arm64` for ARM.
-
-```sh
-gh attestation verify poweracorn-linux-amd64.tar.gz --repo JustASquirrelinAround/PowerAcorn-Dev
-```
-
-Check that the workflow is `.github/workflows/provenance.yml` and the source revision matches the **application source** link in the release notes. To require a specific commit, add `--source-digest` followed by its full hash. The GitHub release tag here points to documentation. The application is built in PowerAcorn-Dev.
-
-### What's in the download
-
-Open **Settings → About → Software components** to search the installed build by name, version or license. The list works offline. **System information** shows the Linux distribution, kernel and any NUT driver versions reported by your UPS devices.
-
-For a machine-readable list, choose **Release files and verification → Download SBOM** or download `poweracorn.cdx.json` from the same release. The CycloneDX file covers the Go runtime, linked modules, SQLite and the packages shipped with the dashboard. Linux and NUT are installed separately.
-
-To check the file, save it alongside `SHA256SUMS`, `SHA256SUMS.sig` and the fingerprint-checked public key from [Verify and install](#verify-and-install). Look for `poweracorn.cdx.json: OK`.
-
-```sh
-test -f poweracorn.cdx.json &&
-  openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
-  sha256sum --check --strict --ignore-missing SHA256SUMS
-```
+On first install, choose a password for the dashboard and [connect your UPS](#connect-your-ups). For an existing installation, see [Upgrade PowerAcorn](#upgrade-poweracorn).
 
 ## Connect your UPS
 
-1. Open the printed HTTPS address from a browser on your network. Include `https://`, for example `https://192.168.1.42/`. PowerAcorn signs its own certificate. Compare the **certificate** fingerprint in the browser with the one printed by the installer before accepting it. This is a different fingerprint from the release signing key.
+1. On a phone or computer on the same network, open the address the installer prints, including `https://`. For example, `https://192.168.1.42/`. Your browser may show a warning because PowerAcorn creates its own certificate. If you don’t recognize the address, stop before signing in.
 2. Sign in and open **UPS devices → Add a UPS**. For a new USB setup, connect the data cable, select the UPS, give it a name and review the driver. You can set up up to four supported USB units together. If NUT already monitors the UPS, choose **Remember these UPS devices**.
 3. Check the charge and power source on **UPS monitor**. Choose your date and time formats during setup or later under **Settings → Preferences**.
 4. Open **Shutdown → This server** to check native protection. If the computer has one power supply and no other computer controls the UPS, trace the power cable to the correct UPS before choosing **Turn on server protection**. Some UPS models cut power to every battery-backed outlet after the server shuts down. Make sure the other equipment can safely lose power. Check the monitor and boot settings in **Troubleshooting**.
@@ -220,3 +141,84 @@ For a support request, open **Troubleshooting → Download diagnostics summary**
 On a new server, set up NUT first. Open **Settings → Backup and restore** and match the old UPS records to the new ones. Local names and inventory take priority. The backup excludes passwords, SMTP settings, API tokens and history. Restored devices start with automatic shutdown off. Check each connection before enabling it.
 
 To uninstall, turn off remote shutdown switches and finish any pending setup or recovery. Run `sudo /usr/bin/poweracorn uninstall --confirm` on the server. Omit `sudo` if you’re already root. This removes the PowerAcorn services and program. NUT and native server protection stay in place. The host keeps saved data and credentials, so reinstalling can reactivate any switches you left on.
+
+## Optional download checks and manual installation
+
+The [one-line command](#install-or-update-with-one-command) runs [install.sh](install.sh) directly from this repository. To review it first, save the script and open it in a text editor before running `bash install.sh`. You can also check the downloads without installing anything.
+
+```sh
+curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash -s -- --verify-only
+```
+
+For a manual installation, follow the steps below.
+
+## Get the installer
+
+Open [PowerAcorn releases](https://github.com/JustASquirrelinAround/PowerAcorn/releases) and expand **Assets** for the version you want. On the Linux computer, run `uname -m` to choose the right download.
+
+| Result | Download |
+| --- | --- |
+| `x86_64` or `amd64` | `poweracorn-linux-amd64.tar.gz` |
+| `aarch64` or `arm64` | `poweracorn-linux-arm64.tar.gz` |
+
+Save the archive, `install-bundle.sh`, `poweracorn-preview.pem`, `SHA256SUMS` and `SHA256SUMS.sig` in the same empty folder. If you downloaded them on another computer, copy all five files to the server. Leave the archive compressed. GitHub’s **Source code** links contain this documentation.
+
+## Verify and install
+
+Open a terminal in the download folder. Check the fingerprint of the release signing key.
+
+```sh
+openssl pkey -pubin -in poweracorn-preview.pem -outform DER | sha256sum
+```
+
+The current signing key fingerprint is `868e9811e710b4439ba059f3edc80a8186803afe836869bce68797a65274c8e3`. Confirm it with a trusted copy or the maintainer. Stop if it differs.
+
+Run these checks together. They verify the signed list of downloads, the installer and the archive for this computer.
+
+```sh
+case "$(uname -m)" in
+  x86_64|amd64) archive=poweracorn-linux-amd64.tar.gz ;;
+  aarch64|arm64) archive=poweracorn-linux-arm64.tar.gz ;;
+  *) echo 'Unsupported architecture' >&2; false ;;
+esac &&
+openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
+  test -f install-bundle.sh && test -f "$archive" &&
+  sha256sum --check --strict --ignore-missing SHA256SUMS &&
+  bash install-bundle.sh --verify-only
+```
+
+Check that the installer and your archive both show `OK`, the build matches the release and the last line says `Verified` followed by your archive’s name. If any check fails, stop and download the files again from the same release.
+
+Run the installer as root or with an account that can use sudo. It asks for elevated access when needed.
+
+```sh
+bash install-bundle.sh
+```
+
+On your first install, choose an administrator password, then [connect your UPS](#connect-your-ups).
+
+## Verify build provenance
+
+Starting with Build 32, you can check which source revision GitHub Actions used to build a download. This is optional. The installer still verifies PowerAcorn’s own signature on every installation and update.
+
+Download the archive and use a current [GitHub CLI](https://cli.github.com/) signed in to GitHub. Run this from the download folder, changing `amd64` to `arm64` for ARM.
+
+```sh
+gh attestation verify poweracorn-linux-amd64.tar.gz --repo JustASquirrelinAround/PowerAcorn-Dev
+```
+
+Check that the workflow is `.github/workflows/provenance.yml` and the source revision matches the **application source** link in the release notes. To require a specific commit, add `--source-digest` followed by its full hash. The GitHub release tag here points to documentation. The application is built in PowerAcorn-Dev.
+
+### What's in the download
+
+Open **Settings → About → Software components** to search the installed build by name, version or license. The list works offline. **System information** shows the Linux distribution, kernel and any NUT driver versions reported by your UPS devices.
+
+For a machine-readable list, choose **Release files and verification → Download SBOM** or download `poweracorn.cdx.json` from the same release. The CycloneDX file covers the Go runtime, linked modules, SQLite and the packages shipped with the dashboard. Linux and NUT are installed separately.
+
+To check the file, save it alongside `SHA256SUMS`, `SHA256SUMS.sig` and the fingerprint-checked public key from [Verify and install](#verify-and-install). Look for `poweracorn.cdx.json: OK`.
+
+```sh
+test -f poweracorn.cdx.json &&
+  openssl dgst -sha256 -verify poweracorn-preview.pem -signature SHA256SUMS.sig SHA256SUMS &&
+  sha256sum --check --strict --ignore-missing SHA256SUMS
+```

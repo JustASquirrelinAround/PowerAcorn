@@ -24,7 +24,7 @@ When an update is available, sign in and select **Update available** to see what
 - **Saved passwords are encrypted.** Device and email passwords are encrypted with AES-256-GCM using keys created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. [How saved passwords are encrypted](#how-saved-passwords-are-encrypted) has the details.
 - **Settings need an administrator.** Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2id hash, and repeated sign-in attempts are limited.
 - **Services are kept apart.** The web, automation and mail services run as separate Linux accounts with systemd restrictions. The web service can't read the SSH key, and the browser can't run shell commands on the server.
-- **HTTPS from the start.** The installer creates a certificate for your server and prints its fingerprint, so you can confirm your browser is talking to the right computer.
+- **HTTPS from the start.** PowerAcorn creates and renews its own certificate. The installer checks that the dashboard responds over HTTPS using that certificate. Your browser may still show a warning because it doesn’t know who issued the certificate.
 
 ## How saved passwords are encrypted
 
@@ -107,6 +107,6 @@ Dependabot checks the Go modules, dashboard packages and GitHub Actions in the d
 
 ## Protect your dashboard
 
-Keep PowerAcorn on a trusted network. Don't forward the dashboard port through your router. Use HTTPS for administration and compare the browser certificate fingerprint with the one printed by the installer. To hide readings from people who aren't signed in, open **Settings → Sharing and access → Monitor access**.
+Keep PowerAcorn on a trusted network. Don't forward the dashboard port through your router. Use the HTTPS address the installer prints. If the address looks unfamiliar or a new warning appears unexpectedly, check the server before signing in. To hide readings from people who aren't signed in, open **Settings → Sharing and access → Monitor access**.
 
 If PowerAcorn reports that a device's SSH host key has changed, confirm the new fingerprint directly on the device before updating the saved connection.
