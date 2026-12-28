@@ -128,20 +128,24 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 ## Add a device over SSH
 
-1. Open **Shutdown → Other devices → Add device**. Enter a name and address, select the UPS that powers it, then choose **SSH** and a device guide.
-2. Follow the setup instructions for your device. Make sure its SSH server is running.
-3. Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. **Passwords match** means the two entries are identical. PowerAcorn hides them again when you leave this step.
+1. Open **Shutdown → Other devices → Add device**. Name the device, enter its host name or IP address and select the UPS it’s plugged into. You can find the IP address in the device’s network settings or your router’s list of connected devices. Leave **SSH** selected and choose a **Device guide** for your model or operating system.
+2. Follow the guide on the device you want to shut down. Turn on SSH and choose an account that can shut down that device. Keep SSH on your private network.
+3. Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. If you see **Passwords don’t match** in red, correct either entry. **Next** stays disabled until both entries match. PowerAcorn hides them again when you leave this step.
 4. Select **Next** to start **Verify SSH login**. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select **Back** to correct the details or **Try again** after a connection problem.
 5. Check the shutdown command and choose when it should run. If you need the router to reach other devices, give the router a later shutdown time.
 6. Review the destination, command and timing. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
 
 Use **Test connection** after saving to check permission to run the command. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
 
+### If the device already monitors the UPS
+
+Select **NUT – Device shuts itself down** under **Connection method**. The device uses Network UPS Tools (NUT) to decide when to shut down. Saving here only records which UPS powers it. Check the shutdown settings on the device itself. If it needs UPS readings from this server, open **NUT sharing** after saving and follow the instructions.
+
 ## Protect a Windows PC or Mac
 
 PowerAcorn runs on Linux. The computer you want to protect needs an SSH server. Give it a stable private address, for example with a DHCP reservation on your router. Keep it awake when you need it to receive shutdown requests.
 
-Open **Shutdown → Other devices → Add device**, choose SSH and select a **Device guide**.
+Open **Shutdown → Other devices → Add device**, leave **SSH** selected and choose a **Device guide**.
 
 - **Windows 10 or 11** — Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only. Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work. The preset uses `shutdown.exe /s /t 0`. An application with unsaved work can prevent shutdown.
 - **macOS** — Turn on **System Settings → General → Sharing → Remote Login**. Allow the account you plan to use. Enter its short name and login password. The preset uses `sudo -S /sbin/shutdown -h now`. Leave **Use the saved SSH password for sudo** checked if sudo asks for that password. The account needs permission to run the command.
