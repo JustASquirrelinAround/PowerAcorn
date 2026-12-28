@@ -40,7 +40,7 @@ On first install, choose a password for the dashboard and [connect your UPS](#co
 
 ## Connect your UPS
 
-1. On a phone or computer on the same network, open the address the installer prints, including `https://`. For example, `https://192.168.1.42/`. Your browser may show a warning because PowerAcorn creates its own certificate. If you don’t recognize the address, stop before signing in.
+1. On a phone or computer on the same network, open the HTTPS address shown in the terminal, such as `https://192.168.1.42/`. Your browser may show a warning because PowerAcorn creates its own certificate. If you don’t recognize the address, stop before signing in.
 2. Sign in and open **UPS devices → Add a UPS**. For a new USB setup, connect the data cable, select the UPS, give it a name and review the driver. You can set up up to four supported USB units together. If NUT already monitors the UPS, choose **Remember these UPS devices**.
 3. Check the charge and power source on **UPS monitor**. Choose your date and time formats during setup or later under **Settings → Preferences**.
 4. Open **Shutdown → This server** to check native protection. If the computer has one power supply and no other computer controls the UPS, trace the power cable to the correct UPS before choosing **Turn on server protection**. Some UPS models cut power to every battery-backed outlet after the server shuts down. Make sure the other equipment can safely lose power. Check the monitor and boot settings in **Troubleshooting**.

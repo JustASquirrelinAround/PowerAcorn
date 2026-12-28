@@ -21,7 +21,7 @@ Run this on the Linux computer that monitors your UPS. Check the [distribution a
 curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash
 ```
 
-You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On your first install, choose an administrator password. Open the HTTPS address the installer prints on a phone or computer on the same network and sign in.
+You need Bash, curl, OpenSSL and a free HTTPS port (443). The installer downloads the release for your computer and checks its signature. On your first install, choose an administrator password. On a phone or computer on the same network, open the HTTPS address shown in the terminal and sign in.
 
 To update, sign in and select **Update available** below the version number when there's a new release. Run `sudo poweracorn -up` on the server while power is stable, or `poweracorn -up` as root. Your password, settings and shutdown switches stay in place.
 
