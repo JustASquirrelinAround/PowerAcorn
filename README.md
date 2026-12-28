@@ -1,6 +1,7 @@
 # PowerAcorn
 
 [![Release](https://img.shields.io/github/v/release/JustASquirrelinAround/PowerAcorn?include_prereleases&label=release)](https://github.com/JustASquirrelinAround/PowerAcorn/releases) [![Build checks](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml/badge.svg?branch=main)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/foundation.yml) ![Platforms: Linux amd64 and arm64](https://img.shields.io/badge/platform-Linux%20amd64%20%7C%20arm64-informational) [![Linux installers](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/distributions.yml/badge.svg?branch=main)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/actions/workflows/distributions.yml) [![Last commit](https://img.shields.io/github/last-commit/JustASquirrelinAround/PowerAcorn-Dev)](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/commits/main) [![Signed builds](https://img.shields.io/badge/builds-signed%20%2B%20provenance-success)](INSTALL.md#verify-build-provenance)
+[![License: PowerAcorn](https://img.shields.io/badge/license-PowerAcorn-63CBA5)](LICENSE) [![Free to use: yes](https://img.shields.io/badge/free_to_use-yes-63CBA5)](LICENSE)
 
 > **PowerAcorn is in beta.**
 
@@ -111,6 +112,8 @@ These examples use simulated UPS readings.
 
 For setup problems, see the [installation and troubleshooting guide](INSTALL.md). To report a security issue privately, see [SECURITY.md](SECURITY.md).
 
-Anyone can install and use PowerAcorn for free, including at work. JustASquirrelinAround retains ownership. You need prior written permission to redistribute copies, even for free. To share PowerAcorn, send a link to the [official downloads](https://github.com/JustASquirrelinAround/PowerAcorn/releases).
+PowerAcorn is free to install and use, including for commercial purposes. You can inspect the [source code](https://github.com/JustASquirrelinAround/PowerAcorn-Dev) and build PowerAcorn for yourself or your organization.
 
-See the [PowerAcorn license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt).
+JustASquirrelinAround owns PowerAcorn. You need prior written permission to redistribute original or modified copies, even for free. You can always share a link to the [official downloads](https://github.com/JustASquirrelinAround/PowerAcorn/releases). See the [PowerAcorn License](LICENSE) for details.
+
+Third-party components have [their own licenses](THIRD-PARTY-NOTICES.txt).
