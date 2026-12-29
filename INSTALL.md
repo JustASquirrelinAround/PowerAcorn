@@ -54,14 +54,20 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
    Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. If you see **Passwords don’t match** in red, correct either entry. **Next** stays disabled until both entries match. PowerAcorn hides them again when you leave this step.
 3. Select **Next** to start **Verify SSH login**. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select **Back** to correct the details or **Try again** after a connection problem.
-4. Under **Shutdown command and timing**, check the command and choose when it should run. If you need the router to reach other devices, give the router a later shutdown time. On Synology and macOS, leave **Use the saved SSH password for sudo** selected if sudo asks for your login password.
+4. Under **Shutdown command and timing**, check the command and choose when it should run. Choose **Add another shutdown condition** to use a second limit. For example, a NAS could shut down at 60% charge or 15 minutes of runtime remaining, whichever comes first while on battery. On Synology and macOS, leave **Use the saved SSH password for sudo** selected if sudo asks for your login password.
 5. In **Review and save**, check the destination, command and timing. PowerAcorn signs in again to check permission without running the shutdown command. If it can’t confirm permission, go back to check the command or save with shutdown off. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
 
 Use **Test connection** to repeat that check after saving. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
 
-Give remote devices time to finish before NUT shuts down this server. PowerAcorn warns if you select low battery or set a threshold close to the UPS’s low charge or runtime limit. NUT’s forced shutdown signal (FSD) won’t trigger an SSH shutdown.
-
 To remove a device, choose **Edit → Remove this device** and confirm with **Remove device**. This turns off automatic shutdown and deletes the password and old SSH keys from PowerAcorn unless another device shares that login. Event history stays available. Remove old public keys from the device itself if needed.
+
+### Leave time for devices to shut down
+
+If your NAS depends on a router or switch, select **This device provides the network** on the router or switch. Schedule it later than the NAS. If a single reading crosses both devices’ limits, PowerAcorn gives the other devices on that UPS a two-second head start. That alone may be too short for a slow SSH login.
+
+Check **UPS devices → Edit → Supported features → Shutdown timing**. A charge warning can differ from the UPS’s low-battery limit. Runtime estimates can fall several minutes in seconds under heavy load. PowerAcorn suggests limits for new devices and keeps existing choices when you upgrade.
+
+NUT shuts down this server independently. The UPS may then turn off its outlets. The delays shown are what the driver reports. Actual timing depends on the hardware. PowerAcorn leaves these settings alone. Give devices time to finish before the server shuts down. NUT’s forced shutdown signal (FSD) won’t trigger an SSH shutdown.
 
 ### If the device already monitors the UPS
 
@@ -81,6 +87,10 @@ Follow the [SSH setup steps](#add-a-device-over-ssh) to verify the login, choose
 For automatic startup after a power cut, check the PC’s BIOS or UEFI power settings or the Mac’s Energy settings. A normal shutdown with uninterrupted outlet power may still need a manual restart. FileVault can require someone at the Mac to unlock it.
 
 ## Check devices after an outage
+
+Compare **History → Shutdowns** with **Events**. For new automatic attempts, the log shows when PowerAcorn first saw the condition, what the UPS reported and when it tried to send the command. A successful reply confirms the command returned successfully. Check the device itself to confirm it powered off.
+
+**Readings** saves extra samples every five seconds on battery and every 15 seconds for five minutes after power returns. If the server restarts, **Outages** can show when PowerAcorn saw utility power again. A gap in readings leaves the duration unknown.
 
 Sign in, select a UPS on **UPS monitor** and look under **Protected devices**. Each SSH device with automatic shutdown enabled shows its threshold, network status and last reply. **History** records when devices stop responding and come back.
 

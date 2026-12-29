@@ -61,16 +61,16 @@ By default, anyone on your network can open the dashboard and see live readings.
 
 **The computer running PowerAcorn** has its own setting. Open **Shutdown → This server** to check native protection. If it's off, choose **Turn on server protection** and follow the prompts for the UPS that powers the computer. Once configured, NUT handles shutdown even if PowerAcorn stops. To confirm it's running and starts at boot, check **Troubleshooting → Details → Server protection**. Some UPS models cut power to all battery-backed outlets after the server shuts down, so check what else is plugged in first.
 
-**Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. SSH is selected by default. Choose a device guide and [verify the SSH login](INSTALL.md#add-a-device-over-ssh) before choosing when the device should shut down. Alongside the NAS, Linux and UniFi presets, there are [setup guides for Windows and macOS](INSTALL.md#protect-a-windows-pc-or-mac). Set a threshold for battery charge, remaining runtime or time on battery. You can also use the UPS’s low battery signal.
+**Other devices**, such as a NAS, router or second computer, shut down over SSH. Add each one under **Shutdown → Other devices**. SSH is selected by default. Choose a device guide and [verify the SSH login](INSTALL.md#add-a-device-over-ssh) before choosing when the device should shut down. Alongside the NAS, Linux and UniFi presets, there are [setup guides for Windows and macOS](INSTALL.md#protect-a-windows-pc-or-mac). Choose one or two [shutdown conditions](INSTALL.md#leave-time-for-devices-to-shut-down) from battery charge, remaining runtime, time on battery and the UPS’s low-battery signal. The first one met while on battery starts shutdown.
 
 Setup checks permission before you save. New Windows setups force apps to close immediately so a prompt won’t hold up shutdown. **Unsaved work can be lost.** You can clear **Force apps to close** in the device editor. Existing commands stay as saved.
 
 - **Test connection** repeats the login and permission checks without sending a shutdown command.
 - **Preview** shows what would run and when. It doesn't connect to the device.
 - **[Test shutdown…](INSTALL.md#test-a-device-shutdown)** sends the real shutdown command once. It asks for your administrator password each time and works even with automatic shutdown off.
-- **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met.
+- **Automatic shutdown** is off for each new device. Turn it on and confirm your administrator password. PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and a condition you chose is met.
 
-Once you're signed in, **UPS monitor** marks each device's limit on the battery charge and runtime bars. During an outage, a label above the runtime bar shows the estimate from just before the power went out.
+Once you're signed in, **UPS monitor** marks each device’s limits on the battery charge and runtime bars. During an outage, a label above the runtime bar shows the estimate from just before the power went out.
 
 When power returns, [check which devices are reachable](INSTALL.md#check-devices-after-an-outage) under **Protected devices** on the signed-in monitor. You can also get an email when they all respond or when a device takes longer than expected.
 
@@ -82,9 +82,9 @@ Leave time for remote devices to stop before NUT shuts down the PowerAcorn serve
 
 Devices set to “turn on when power returns” start up on their own. Check that setting on each device. Others need a manual restart. Open **History** to see what happened during the outage.
 
-- **Outages** shows how long the UPS ran on battery and how low the charge fell.
+- **Outages** shows how low the charge fell and how long the UPS ran on battery when readings were uninterrupted.
 - **Events** lists power and connection changes.
-- **Shutdowns** shows the configured command and the result of each attempt. If the result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.
+- **Shutdowns** shows when the trigger was met, when PowerAcorn tried to send the command and the result. If the result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.
 - **Readings** charts a measurement over time, such as charge or input voltage.
 
 Each tab can export its records as a CSV file.
@@ -112,7 +112,7 @@ These examples use simulated UPS readings.
 
 Guided USB setup handles up to four supported UPS devices. The guided shutdown rule for the PowerAcorn server covers one local UPS. Set each remote device’s threshold early enough for it to finish before the server and network switch lose power.
 
-Device guides suggest commands that can vary by model and software version. A UniFi NAS shut down successfully in a manual SSH test. On a Dream Machine SE with UniFi OS 6.0.19, the test covered SSH login only. Those checks don’t cover a full outage and restart. [Test connection and Test shutdown](INSTALL.md#test-a-device-shutdown) do different things. Only the latter can turn off the device during a test.
+Device guides suggest commands that can vary by model and software version. A UniFi NAS shut down successfully in a manual SSH test. On a Dream Machine SE with UniFi OS 6.0.19, the test covered SSH login only. In a separate [accelerated outage test](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/blob/build-44/docs/COMPATIBILITY.md#accelerated-discharge), the NAS and Dream Machine both started shutting down but lost outlet power before they finished. [Test connection and Test shutdown](INSTALL.md#test-a-device-shutdown) do different things. Only the latter can turn off the device during a test.
 
 ## Help and licensing
 
