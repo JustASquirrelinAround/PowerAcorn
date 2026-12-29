@@ -102,8 +102,8 @@
                 <p>PowerAcorn emails you. The NAS, router and server keep running.</p>
               </li>
               <li data-at=".3">
-                <span>5 min left</span><b>NAS: Shutdown command completed</b>
-                <p>Runtime reached the NAS trigger you set. PowerAcorn signed in over SSH and ran its shutdown command. The load drops.</p>
+                <span>5 min left</span><b>NAS: Shutdown command accepted</b>
+                <p>Runtime reached the NAS trigger you set. PowerAcorn signed in over SSH and ran its shutdown command. Check the NAS to confirm it powered off.</p>
               </li>
               <li data-at=".58">
                 <span>2 min left</span><b>Low battery</b>
@@ -144,11 +144,12 @@
         </details>
         <details name="tour">
           <summary><svg aria-hidden="true"><use href="#history"/></svg>History</summary>
-          <p>Find out how long an outage lasted, see which devices got a shutdown command or export readings as a CSV file.</p>
+          <p>Find out how long an outage lasted, compare shutdown attempts with the low-battery signal or export readings as a CSV file.</p>
           <div class="views">
             <a href="screenshots/history-trends.png" data-alt="Battery charge over time with a point selected on the chart">Readings</a>
             <a href="screenshots/history-events.png" data-alt="Power changes and device shutdowns during two outages">Events</a>
             <a href="screenshots/history-outages.png" data-alt="Outage durations and the lowest recorded charge">Outages</a>
+            <a href="screenshots/outage-timing.png" data-alt="Command attempts and results before and after the UPS reported low battery">Shutdown timing</a>
             <a href="screenshots/history-shutdowns.png" data-alt="Shutdown attempts with their commands and results">Shutdowns</a>
           </div>
         </details>
@@ -234,7 +235,7 @@
         <p class="release" data-release><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">See the latest release</a></p>
         <div role="status" class="message"></div>
         <p>To update, wait for stable power and <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">back up your settings and NUT configuration</a>. Then sign in, select <strong>Update available</strong> below the version number and run <code>sudo poweracorn -up</code> on the server. It waits if any UPS is on battery. Your password, settings and shutdown switches stay in place.</p>
-        <p>In Build 41, <strong>Settings → About → Include beta versions</strong> starts on. Your first stable upgrade turns it off. Turn it back on to keep testing betas.</p>
+        <p>During the beta, <strong>Settings → About → Include beta versions</strong> starts on. Your first stable upgrade turns it off. Turn it back on to keep testing betas.</p>
         <ol>
           <li><h3>Run the command</h3>Open a terminal on the Linux computer or connect over SSH. The installer finds the right release for x64 or ARM64 and checks its signature.</li>
           <li><h3>Open the dashboard</h3>Choose an administrator password during setup. On a phone or computer on the same network, open the HTTPS address the installer prints.</li>

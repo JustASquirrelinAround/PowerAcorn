@@ -49,15 +49,17 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 ## Add a device over SSH
 
-1. Open **Shutdown → Other devices → Add device**. Name the device, enter its host name or IP address and select the UPS it’s plugged into. You can find the IP address in the device’s network settings or your router’s list of connected devices. Leave **SSH** selected and choose a **Device guide** for your model or operating system.
+1. Open **Shutdown → Other devices → Add device**. Name the device, enter its private IP address (IPv4 or IPv6) and select the UPS it’s plugged into. You can find the IP address in the device’s network settings or your router’s list of connected devices. Leave **SSH** selected and choose a **Device guide** for your model or operating system.
 2. **SSH connection** opens the guide above the login fields. Follow it to turn on SSH on the device, or collapse it if you’re ready to sign in. Keep SSH on your private network. Choose an account that can shut down the device.
 
-   Check the private IP address and SSH port. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. If you see **Passwords don’t match** in red, correct either entry. **Next** stays disabled until both entries match. PowerAcorn hides them again when you leave this step.
+   Check the address shown and the SSH port. Choose **Back** to change the address. Enter the device username and type its password twice. Both entries must match, including spaces. Select **Show passwords** to check what you typed. If you see **Passwords don’t match** in red, correct either entry. **Next** stays disabled until both entries match. PowerAcorn hides them again when you leave this step.
 3. Select **Next** to start **Verify SSH login**. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select **Back** to correct the details or **Try again** after a connection problem.
 4. Under **Shutdown command and timing**, check the command and choose when it should run. Choose **Add another shutdown condition** to use a second limit. For example, a NAS could shut down at 60% charge or 15 minutes of runtime remaining, whichever comes first while on battery. On Synology and macOS, leave **Use the saved SSH password for sudo** selected if sudo asks for your login password.
 5. In **Review and save**, check the destination, command and timing. PowerAcorn signs in again to check permission without running the shutdown command. If it can’t confirm permission, go back to check the command or save with shutdown off. Select **Save device** to store the fingerprint and encrypted password. Automatic shutdown starts off.
 
 Use **Test connection** to repeat that check after saving. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
+
+If you see **Review shutdown timing** under a device, compare its threshold with the UPS settings shown there. Expand the note for suggestions, then choose **Edit** to adjust the plan. For older entries, PowerAcorn shows the IP address it actually uses for SSH, even if you originally entered a host name for the list.
 
 To remove a device, choose **Edit → Remove this device** and confirm with **Remove device**. This turns off automatic shutdown and deletes the password and old SSH keys from PowerAcorn unless another device shares that login. Event history stays available. Remove old public keys from the device itself if needed.
 
@@ -88,6 +90,8 @@ For automatic startup after a power cut, check the PC’s BIOS or UEFI power set
 
 ## Check devices after an outage
 
+Open **History → Outages → Shutdown timing**. **Send attempt** shows when PowerAcorn tried to send the command. **Result recorded** shows when it learned the outcome. If readings were continuous and the UPS reported low battery, you can compare both times with that signal. Older records may have only a result.
+
 Compare **History → Shutdowns** with **Events**. For new automatic attempts, the log shows when PowerAcorn first saw the condition, what the UPS reported and when it tried to send the command. A successful reply confirms the command returned successfully. Check the device itself to confirm it powered off.
 
 **Readings** saves extra samples every five seconds on battery and every 15 seconds for five minutes after power returns. If the server restarts, **Outages** can show when PowerAcorn saw utility power again. A gap in readings leaves the duration unknown.
@@ -98,7 +102,7 @@ PowerAcorn pings every 30 seconds on utility power and every 10 seconds on batte
 
 Only **Online** and **Back online** count toward the reachable total. After 45 seconds, **Last seen** tells you how old a successful reply is while the next port check waits. **Unknown** means there’s no reliable current result. Three completed checks without a reply mean **Unreachable**. A skipped check never counts as a failure. Check the router or firewall before assuming a device is off. A network reply doesn’t guarantee that file shares or other services are ready.
 
-For email, open **Alerts**, set up or edit email alerts and expand **Email rules**. Choose the events you want. You can ask for one reminder if devices are still unreachable after power returns (5 minutes by default, adjustable from 1 to 120) and a separate message when all protected devices on that UPS respond.
+For email, open **Alerts**, set up or edit email alerts and expand **Email rules**. Select **Utility power restored** to get an email when PowerAcorn sees power return, even after the server restarts during a recorded outage. You can ask for one reminder if devices are still unreachable after power returns (5 minutes by default, adjustable from 1 to 120) and a separate message when all protected devices on that UPS respond.
 
 ## Test a device shutdown
 
@@ -106,7 +110,7 @@ For email, open **Alerts**, set up or edit email alerts and expand **Email rules
 
 1. Wait for the local UPS to be on utility power with current readings. Voltage correction (BOOST or TRIM) and battery warnings block a test. Charging is fine. Under **Shutdown → Other devices**, choose **Test shutdown…** on the device you want to turn off. You can leave **Automatic shutdown** off.
 2. Check the SSH account, address, port and command. Enter your PowerAcorn administrator password and select **Shut down now**.
-3. Check the device itself. A completed command means SSH reported success. If the connection drops, the device may already be shutting down. Check it before requesting another test.
+3. Check the device itself. **Shutdown command accepted** means SSH reported success. If the connection drops, the device may already be shutting down. Check it before requesting another test.
 
 PowerAcorn tries once and leaves the automatic settings alone. Find the result in **History → Shutdowns** under **Manual test**. If you only want to check the login and permissions, use **Test connection**.
 

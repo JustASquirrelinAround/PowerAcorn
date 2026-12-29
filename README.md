@@ -53,7 +53,7 @@ During the beta, **Settings → About → Include beta versions** starts on. The
 Checks ran on 64-bit x86. See the [requirements for each distribution](INSTALL.md#before-you-start), including EPEL on Red Hat systems.
 
 1. Sign in, open **UPS devices → Add a UPS** and select your UPS. If NUT already monitors it, choose **Remember these UPS devices** instead.
-2. Open **UPS monitor** to check the readings. The setup checklist there walks you through server protection, battery dates and email alerts. You can hide it and bring it back under **Settings → Preferences**.
+2. Open **UPS monitor** to check the readings. The setup checklist covers server protection, battery dates and email alerts. Choose **Protect other devices** if you also want to shut down a NAS, router or another computer. You can hide it and bring it back under **Settings → Preferences**.
 
 By default, anyone on your network can open the dashboard and see live readings. Changing settings always needs a sign-in. To hide the readings too, turn on **Require sign-in for UPS readings** under **Settings → Sharing and access**. Don't expose PowerAcorn to the internet.
 
@@ -82,7 +82,7 @@ Leave time for remote devices to stop before NUT shuts down the PowerAcorn serve
 
 Devices set to “turn on when power returns” start up on their own. Check that setting on each device. Others need a manual restart. Open **History** to see what happened during the outage.
 
-- **Outages** shows how low the charge fell and how long the UPS ran on battery when readings were uninterrupted.
+- **Outages** shows how low the charge fell and how long the UPS ran on battery when readings were uninterrupted. Open **Shutdown timing** to compare each command attempt and result with the UPS’s first low-battery signal.
 - **Events** lists power and connection changes.
 - **Shutdowns** shows when the trigger was met, when PowerAcorn tried to send the command and the result. If the result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.
 - **Readings** charts a measurement over time, such as charge or input voltage.
@@ -101,7 +101,7 @@ To get email, open **Alerts → Set up email alerts**, connect your mail provide
 
 These examples use simulated UPS readings.
 
-[Setup checklist](screenshots/setup-checklist.png) · [Server protection](screenshots/system-shutdown.png) · [Battery health](screenshots/battery-health.png) · [Events](screenshots/history-events.png) · [Outages](screenshots/history-outages.png) · [Shutdown history](screenshots/history-shutdowns.png)
+[Setup checklist](screenshots/setup-checklist.png) · [Server protection](screenshots/system-shutdown.png) · [Battery health](screenshots/battery-health.png) · [Events](screenshots/history-events.png) · [Outages](screenshots/history-outages.png) · [Shutdown timing](screenshots/outage-timing.png) · [Shutdown history](screenshots/history-shutdowns.png)
 
 <p>
   <img src="screenshots/monitor-tablet-dark.png" alt="UPS monitor in the dark theme on a tablet" width="480">
