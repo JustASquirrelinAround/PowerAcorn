@@ -19,8 +19,9 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
   <link rel="preload" href="site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site/style.css?v=29">
-  <script src="site/page.js?v=16" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=30">
+  <script src="site/page.js?v=17" defer></script>
+  <script src="site/releases.js?v=1" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -41,7 +42,7 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="./"><svg aria-hidden="true"><use href="#power"/></svg>PowerAcorn</a>
-      <a class="beta" href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">Beta</a>
+      <a class="beta" href="#releases">Beta</a>
       <nav aria-label="Main">
         <a href="#screenshots">Screenshots</a>
         <a href="#security">Security</a>
@@ -64,11 +65,11 @@
             <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#terminal"/></svg>Install PowerAcorn</a>
             <a class="button" href="#screenshots">Screenshots</a>
           </div>
-          <a class="release-card" href="https://github.com/JustASquirrelinAround/PowerAcorn/releases" data-release-card>
+          <a class="release-card" href="#releases" data-release-card>
             <span>Latest release</span>
-            <b>See all releases</b>
+            <b>Release notes</b>
             <small></small>
-            <svg aria-hidden="true"><use href="#external"/></svg>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
         <div class="pin">
@@ -244,9 +245,29 @@
         <div class="links">
           <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md">Installation guide</a>
           <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#verify-and-install">Check downloads manually</a>
-          <a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">Downloads and release notes</a>
+          <a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">Downloads on GitHub</a>
         </div>
       </div>
+    </section>
+
+    <section class="wrap faq releases" id="releases" aria-labelledby="notes-title">
+      <div>
+        <h2 id="notes-title">Release notes</h2>
+        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">All releases on GitHub</a>
+        <label hidden><input type="checkbox" autocomplete="off"> Show beta releases</label>
+      </div>
+      <div>
+        <p role="status">Read the latest changes and download PowerAcorn on GitHub.</p>
+        <div class="versions"></div>
+        <button class="older" type="button" hidden>Show older releases</button>
+      </div>
+      <dialog aria-labelledby="version-title">
+        <div>
+          <strong id="version-title"></strong>
+          <button type="button" autofocus>Close</button>
+        </div>
+        <article tabindex="0" aria-labelledby="version-title"></article>
+      </dialog>
     </section>
 
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
