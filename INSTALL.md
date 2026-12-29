@@ -59,7 +59,7 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 Use **Test connection** to repeat that check after saving. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
 
-If you see **Review shutdown timing** under a device, compare its threshold with the UPS settings shown there. Expand the note for suggestions, then choose **Edit** to adjust the plan. For older entries, PowerAcorn shows the IP address it actually uses for SSH, even if you originally entered a host name for the list.
+If you see **Review shutdown timing** under a device, compare its threshold with the UPS settings shown there. PowerAcorn shows the suggested setting beside the device. Choose **Edit** to adjust the plan. For older entries, PowerAcorn shows the IP address it actually uses for SSH, even if you originally entered a host name for the list.
 
 To remove a device, choose **Edit → Remove this device** and confirm with **Remove device**. This turns off automatic shutdown and deletes the password and old SSH keys from PowerAcorn unless another device shares that login. Event history stays available. Remove old public keys from the device itself if needed.
 
@@ -69,7 +69,24 @@ If your NAS depends on a router or switch, select **This device provides the net
 
 Check **UPS devices → Edit → Supported features → Shutdown timing**. A charge warning can differ from the UPS’s low-battery limit. Runtime estimates can fall several minutes in seconds under heavy load. PowerAcorn suggests limits for new devices and keeps existing choices when you upgrade.
 
+PowerAcorn compares the charge trigger with the higher of the UPS charge warning and low charge limit. A gap below 5 percentage points shows in red. A gap of 5 to under 10 points shows in amber. For example, if the higher value is 35%, a 40% trigger shows amber and 45% clears the charge warning. A runtime trigger less than five minutes above the low runtime can still show a separate warning.
+
 NUT shuts down this server independently. The UPS may then turn off its outlets. The delays shown are what the driver reports. Actual timing depends on the hardware. PowerAcorn leaves these settings alone. Give devices time to finish before the server shuts down. NUT’s forced shutdown signal (FSD) won’t trigger an SSH shutdown.
+
+### Automatic power recovery
+
+If power comes back after your NAS shuts down but before the UPS cuts power, the NAS may stay off. Its automatic startup setting needs a real interruption at the outlet.
+
+**Automatic power recovery is off by default.** It can shut down the PowerAcorn server and interrupt power to everything on the UPS. Leave it off unless you’ve verified that the UPS cycles its output even when utility power is already back, the server starts again and every connected device can safely lose power.
+
+1. Open **Shutdown → This server**. The switch appears when PowerAcorn detects a single managed USB UPS with active native protection and NUT reports support for `shutdown.return`. That command alone can’t guarantee a restart.
+2. On utility power, turn on **Automatic power recovery**. Choose how long to wait after power returns. Under **Advanced timing**, allow enough time for the slowest device to shut down. Confirm the equipment checks and enter your administrator password.
+3. Both waits default to five minutes and can be set from 1 to 60 minutes. They overlap. If the last device accepts its shutdown command at 7:00 and utility power returns at 7:02, the earliest request with the defaults is 7:07. A reading gap or another outage restarts the wait for stable power.
+4. Check **UPS monitor** for the scheduled time. Turn the switch off to cancel before PowerAcorn hands the request to NUT. Native low-battery shutdown always takes priority.
+
+Every enabled SSH device on this UPS must accept its automatic shutdown command. An accepted command doesn’t prove the device finished shutting down. If a device misses its trigger or the result is uncertain, check the devices locally. **Test shutdown** never starts recovery.
+
+PowerAcorn asks NUT once. Check **History → Events** for the result. Under **Alerts → Email rules**, select **Power recovery scheduled** and **Power recovery needs attention** for email. If the router is off, email may not get through. See [how recovery works](https://github.com/JustASquirrelinAround/PowerAcorn-Dev/blob/build-46/docs/NATIVE-PROTECTION.md#automatic-power-recovery).
 
 ### If the device already monitors the UPS
 

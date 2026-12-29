@@ -72,6 +72,8 @@ Setup checks permission before you save. New Windows setups force apps to close 
 
 Once you're signed in, **UPS monitor** marks each device’s limits on the battery charge and runtime bars. During an outage, a label above the runtime bar shows the estimate from just before the power went out.
 
+If utility power returns before the UPS cuts power, your NAS or router may stay off. [Automatic power recovery](INSTALL.md#automatic-power-recovery) can ask NUT to shut down this server and restart the output on a compatible UPS. It affects every connected load and starts off.
+
 When power returns, [check which devices are reachable](INSTALL.md#check-devices-after-an-outage) under **Protected devices** on the signed-in monitor. You can also get an email when they all respond or when a device takes longer than expected.
 
 Leave time for remote devices to stop before NUT shuts down the PowerAcorn server. If PowerAcorn reaches your NAS through a router or switch on the same UPS, set the router to shut down later than the NAS. On the router, select **This device provides the network**. Preview then warns you if the timing could cut off another device.

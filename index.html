@@ -202,7 +202,7 @@
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Security policy</a>
       </div>
       <ul class="points">
-        <li><h3>Automatic shutdown requires an outage</h3><p>PowerAcorn acts automatically only when fresh readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts.</p></li>
+        <li><h3>Automatic SSH shutdown requires an outage</h3><p>PowerAcorn sends a device its shutdown command automatically only when fresh readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts.</p></li>
         <li><h3>SSH keys are checked</h3><p>PowerAcorn checks the fingerprint during setup and stores it when you save the device. If the key changes, it stops before sending a password.</p></li>
         <li><h3>Saved passwords stay encrypted</h3><p>Device and email passwords are encrypted with AES-256-GCM, using a random key created on your server. They’re never shown again or written to logs.</p></li>
         <li><h3>No analytics</h3><p>A daily update check asks GitHub for the latest release and sends nothing about your setup. You can turn it off.</p></li>
@@ -279,6 +279,7 @@
         <details>
           <summary>What happens when power returns?</summary>
           <p>Check each device for a “turn on when power returns” setting. Some equipment needs a manual restart. Sign in and look under <strong>Protected devices</strong> on the UPS monitor. A network reply means the device is reachable, even if its services are still starting. You can set up email alerts for devices that take longer to respond.</p>
+          <p>If the UPS never cuts power, a NAS or router may stay off. On compatible systems, <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#automatic-power-recovery">Automatic power recovery</a> can ask NUT to shut down this server and restart the UPS output after power stabilizes. This affects everything on the UPS. It’s off by default.</p>
           <p>In <strong>History → Shutdowns</strong>, check the result of each attempt. If a result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.</p>
         </details>
         <details>
