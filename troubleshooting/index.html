@@ -131,9 +131,9 @@
           <dt>Setup stopped partway through</dt><dd>Open <strong>UPS devices → Add a UPS → Review recovery</strong>. Keep the USB cables connected while you review the change.</dd>
           <dt>I’m monitoring more than one UPS</dt><dd>Follow the server’s power cord to its UPS. Check that it matches the power source in <strong>Shutdown → This server</strong>. Selecting another UPS on the monitor doesn’t change server protection.</dd>
           <dt>USB setup reports a permissions error</dt><dd>Open <strong>Fix USB permissions</strong>. Reconnect only the USB data cable. Leave the power cables in place.</dd>
-          <dt>The UPS is online but server protection is off</dt><dd>Open <strong>Shutdown → This server</strong>. Reading the UPS and configuring native shutdown are separate steps.</dd>
+          <dt>The UPS is online but server protection is off</dt><dd>Open <strong>Shutdown → This server</strong>. Reading the UPS and turning on server protection are separate steps.</dd>
           <dt>A shutdown result is uncertain</dt><dd>Check the device directly. PowerAcorn won’t repeat a command that may have reached the device during the same outage.</dd>
-          <dt>An upgrade stopped</dt><dd>Save any backup path the installer prints. Check the rollback message and service status before retrying. Keep the existing installation files in place.</dd>
+          <dt>An upgrade stopped</dt><dd>If you see <strong>Could not confirm rollback</strong> or the dashboard won’t open, keep the backup files and save the error message and backup location for support. Otherwise, check <strong>Settings → About</strong> for the previous version and <strong>UPS monitor</strong> for current readings. Retry only after you’ve fixed the cause of the interruption and power is steady.</dd>
           </dl>
           <p>For a support request, open <strong>Troubleshooting → Download diagnostics summary</strong>. Review the file for identifying information before sharing it.</p>
         </section>

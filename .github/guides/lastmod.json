@@ -13,19 +13,19 @@
   },
   "ssh/index.html": {
     "date": "2026-12-30",
-    "hash": "ccf536f05a4a917a53370d00f8dff4061667f857948ae7a9d816585ec2b0383d"
+    "hash": "bda1dd8121f2dd44b0658897182d674f40885757e026ef2be5f1d6a99d17bd9c"
   },
   "shutdown-timing/index.html": {
     "date": "2026-12-30",
-    "hash": "3fd37fc7e693ccd9a2ba469075d94b44a1e6f1ce5b019917faffba5af70db42c"
+    "hash": "dc1add357de09b57a9cf7548412c0ae0b12677375f12c333d2066f0dccab5ce3"
   },
   "power-recovery/index.html": {
     "date": "2026-12-30",
-    "hash": "cb12a935e2e01c5addd44e22165df792b913d44195132a9161c5a347f8c00451"
+    "hash": "036a241b1a20afda5dc52df28438b9f59a7cb5f078a4fa1bb5aeaffe3011b217"
   },
   "troubleshooting/index.html": {
     "date": "2026-12-30",
-    "hash": "d774c2ea19dde1e20665bdee9b0d1425c4e2bf5bbc4cc864507d37edb8f701d6"
+    "hash": "2c3304bb87ab390e114556ba4d8b1bea323f3e976ee5de865c3ef696d6ffec16"
   },
   "updates/index.html": {
     "date": "2026-12-30",
@@ -37,6 +37,6 @@
   },
   "releases/index.html": {
     "date": "2026-12-30",
-    "hash": "59accfa41109e6cba41fca09e576c5143bb8ae869e26eaaba7d35a78ac740f6c"
+    "hash": "4f892d1a9ee466d7b4c49240634da821595cb5fcd2773496d85a6ff6c8c1cd8a"
   }
 }

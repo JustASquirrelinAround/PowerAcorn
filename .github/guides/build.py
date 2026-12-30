@@ -39,7 +39,7 @@ PAGES = {
     'power-recovery': (
         'Power recovery', 'Automatic power recovery',
         'Learn when PowerAcorn can ask NUT to cycle UPS power after an outage, how long it waits and what to check before enabling automatic power recovery.',
-        'The lights are back on, but your NAS is still off. Here’s why that happens and when it makes sense to use the UPS to restart it.'),
+        'Automatic power recovery can restart equipment that stayed off after a short outage. It only works with some UPS models. Without it, you may need to turn devices back on yourself.'),
     'troubleshooting': (
         'Troubleshooting', 'Troubleshoot PowerAcorn',
         'Fix common PowerAcorn installation, USB and SSH problems, reset a dashboard password and check which devices came back online after an outage.',

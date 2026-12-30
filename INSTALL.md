@@ -105,7 +105,11 @@ If one reading crosses both limits, PowerAcorn gives the other devices on the sa
 
 Open **UPS devices → Edit → Supported features → Shutdown timing** to see when your UPS reports low battery. If the NAS starts shutting down at 15 minutes remaining and the UPS reports low battery at 5 minutes, you have about 10 minutes at a steady load.
 
-Time a planned shutdown and leave extra time for the slowest device. If the battery percentage drops faster than the time estimate, choose **Add another shutdown condition**. For example, use 60% charge or 15 minutes remaining. PowerAcorn acts when either limit is reached on battery.
+Time a planned shutdown and leave extra time for the slowest device.
+
+Look for **Low battery charge** under **Shutdown timing**. If it shows a percentage, choose **Add another shutdown condition** when editing the device and set a charge limit above that percentage. **Charge warning** is a separate alert and can come earlier.
+
+For example, if **Low battery charge** is 35%, you could have the NAS shut down at 60% charge or 15 minutes remaining. PowerAcorn acts when either limit is reached on battery.
 
 <details>
 <summary>Technical details</summary>
@@ -129,11 +133,32 @@ The time between an SSH request and the outlets switching off includes the time 
 
 ### Automatic power recovery
 
-If power comes back after your NAS shuts down but before the UPS cuts power, the NAS may stay off. Its automatic startup setting needs a real interruption at the outlet.
+Whether your devices restart depends on what happened at the UPS outlets.
 
-**Automatic power recovery is off by default.** It can shut down the PowerAcorn server and interrupt power to everything on the UPS. Leave it off unless you’ve verified that the UPS switches its outlets off and back on even when utility power is already back, the server starts again and every connected device can safely lose power.
+- **The UPS switched its outlets off.** When the battery runs low, Network UPS Tools (NUT) can shut down the server. Some UPS models then switch off their outlets. If the outlets come back on when utility power returns, devices set to start when power returns will restart on their own.
+- **The outlets stayed on.** Power can return after your devices shut down but before the UPS switches off its outlets. A device waiting for power to return never sees an interruption, so it stays off. You can turn it back on by hand or use automatic power recovery on a supported UPS.
+
+On each device, look for **Turn on when power returns** or **Restore on AC power loss**. If that setting is missing or turned off, you may need to restart the device by hand even if the outlets come back on.
+
+#### Does my UPS support it?
+
+Look under **Shutdown → This server**. PowerAcorn offers the **Automatic power recovery** switch when it can confirm all three conditions.
+
+- PowerAcorn manages one UPS connected to this server by USB.
+- Server protection is on and NUT is monitoring that same UPS.
+- The UPS reports that it supports switching its outlets off and back on.
+
+If the switch is missing, check the UPS connection and server protection. Until PowerAcorn can confirm support, plan to turn devices back on by hand if the outlets stay on. If you’ve already enabled recovery and it becomes unavailable, the switch stays visible so you can turn it off.
 
 #### Before you turn it on
+
+**Automatic power recovery is off by default.** It asks NUT to shut down the PowerAcorn server and can cut power to everything plugged into the UPS. Some UPS models skip the restart or leave the outlets off when utility power is already back. Leave recovery off until you’ve checked all three points.
+
+- The UPS switches its outlets off and back on even when utility power is already back.
+- The PowerAcorn server starts again on its own.
+- Every device plugged into the UPS can safely lose power.
+
+#### When will recovery start?
 
 Open **Shutdown → This server** while the power is on. Select the **Automatic power recovery** switch to set the two timers.
 
@@ -142,7 +167,7 @@ Open **Shutdown → This server** while the power is on. Select the **Automatic 
 
 Each timer is set to five minutes by default. They can run at the same time. PowerAcorn waits until both have finished.
 
-For example, the last device accepts its command at 7:00 and power returns at 7:02. The device timer ends at 7:05 and the power timer ends at 7:07. The earliest PowerAcorn can ask Network UPS Tools (NUT) to start recovery is **7:07**.
+For example, the last device accepts its command at 7:00 and power returns at 7:02. The device timer ends at 7:05 and the power timer ends at 7:07. The earliest PowerAcorn can ask NUT to start recovery is **7:07**.
 
 Confirm the equipment checks, enter your administrator password and select **Turn on recovery**. You can cancel from **Shutdown → This server** until PowerAcorn sends the request to NUT.
 
@@ -301,6 +326,8 @@ For email, open **Alerts**, set up or edit email alerts and expand **Email rules
 
 PowerAcorn tries once and leaves the automatic settings alone. Find the result in **History → Shutdowns** under **Manual test**. If you only want to check the login and permissions, use **Test connection**.
 
+After the test, turn the device back on yourself. **Test shutdown** never starts automatic power recovery.
+
 <details>
 <summary>Technical details</summary>
 
@@ -380,9 +407,9 @@ If you’re already root, use `poweracorn reset-password`. Type the new password
 | Setup stopped partway through | Open **UPS devices → Add a UPS → Review recovery**. Keep the USB cables connected while you review the change. |
 | I’m monitoring more than one UPS | Follow the server’s power cord to its UPS. Check that it matches the power source in **Shutdown → This server**. Selecting another UPS on the monitor doesn’t change server protection. |
 | USB setup reports a permissions error | Open **Fix USB permissions**. Reconnect only the USB data cable. Leave the power cables in place. |
-| The UPS is online but server protection is off | Open **Shutdown → This server**. Reading the UPS and configuring native shutdown are separate steps. |
+| The UPS is online but server protection is off | Open **Shutdown → This server**. Reading the UPS and turning on server protection are separate steps. |
 | A shutdown result is uncertain | Check the device directly. PowerAcorn won’t repeat a command that may have reached the device during the same outage. |
-| An upgrade stopped | Save any backup path the installer prints. Check the rollback message and service status before retrying. Keep the existing installation files in place. |
+| An upgrade stopped | If you see **Could not confirm rollback** or the dashboard won’t open, keep the backup files and save the error message and backup location for support. Otherwise, check **Settings → About** for the previous version and **UPS monitor** for current readings. Retry only after you’ve fixed the cause of the interruption and power is steady. |
 
 For a support request, open **Troubleshooting → Download diagnostics summary**. Review the file for identifying information before sharing it.
 

@@ -131,7 +131,9 @@
         <section id="limits">
           <h2>How much time is left?</h2>
           <p>Open <strong>UPS devices → Edit → Supported features → Shutdown timing</strong> to see when your UPS reports low battery. If the NAS starts shutting down at 15 minutes remaining and the UPS reports low battery at 5 minutes, you have about 10 minutes at a steady load.</p>
-          <p>Time a planned shutdown and leave extra time for the slowest device. If the battery percentage drops faster than the time estimate, choose <strong>Add another shutdown condition</strong>. For example, use 60% charge or 15 minutes remaining. PowerAcorn acts when either limit is reached on battery.</p>
+          <p>Time a planned shutdown and leave extra time for the slowest device.</p>
+          <p>Look for <strong>Low battery charge</strong> under <strong>Shutdown timing</strong>. If it shows a percentage, choose <strong>Add another shutdown condition</strong> when editing the device and set a charge limit above that percentage. <strong>Charge warning</strong> is a separate alert and can come earlier.</p>
+          <p>For example, if <strong>Low battery charge</strong> is 35%, you could have the NAS shut down at 60% charge or 15 minutes remaining. PowerAcorn acts when either limit is reached on battery.</p>
           <p>If you see <strong>Review shutdown timing</strong>, compare the device’s setting with the UPS warning. Choose <strong>Edit</strong> to give the device more time.</p>
         </section>
         <section id="outlets">
