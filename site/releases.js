@@ -130,10 +130,12 @@
     const name = latest.name.replace(/^PowerAcorn\s+/, '') || latest.tag_name;
     const when = dateFormat.format(Date.parse(latest.published_at));
     const card = document.querySelector('[data-release-card]');
-    card.querySelector('b').textContent = name;
-    card.querySelector('small').textContent = when;
-    card.setAttribute('aria-label', `Latest release: ${name}, ${when}. Release notes`);
-    document.querySelector('[data-release]').replaceChildren('Latest release: ',
+    if (card) {
+      card.querySelector('b').textContent = name;
+      card.querySelector('small').textContent = when;
+      card.setAttribute('aria-label', `Latest release: ${name}, ${when}. Release notes`);
+    }
+    document.querySelector('[data-release]')?.replaceChildren('Latest release: ',
       link(name, '#releases'), ' ', element('span', '(' + when + ')'));
 
     betas.parentElement.hidden = !stable.length || stable.length === releases.length;
@@ -155,6 +157,15 @@
     betas.onchange = filter;
     status.hidden = true;
     filter();
+
+    // Match the version offered for download without hard-coding a build in the HTML.
+    const metadata = document.getElementById('project');
+    if (metadata) {
+      const data = JSON.parse(metadata.textContent);
+      const app = data['@graph'].find(item => item['@type'] === 'SoftwareApplication');
+      app.softwareVersion = latest.tag_name;
+      metadata.textContent = JSON.stringify(data);
+    }
   }
 
   // Keep the GitHub asset metadata out of the tab cache. Apply the same

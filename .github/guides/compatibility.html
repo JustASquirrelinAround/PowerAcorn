@@ -1,0 +1,26 @@
+<section id="ups">
+  <h2>Find your UPS model</h2>
+  <p>Look for the model number on the back or bottom of the UPS. Search for it on the <a href="https://networkupstools.org/stable-hcl.html">Network UPS Tools hardware list</a>. Check the connection type as well as the model. Two units with similar names can use different drivers.</p>
+  <p>PowerAcorn can set up up to four supported USB units together. If NUT already monitors your UPS on this server, use <strong>Remember these UPS devices</strong> during setup.</p>
+  <p>In a test with a CyberPower PR750LCD3C, the <code>usbhid-ups</code> driver reported charge, load and estimated runtime. Other models may report fewer readings. If yours doesn’t report runtime, you can use battery charge or time on battery for shutdown.</p>
+</section>
+<section id="linux">
+  <h2>Linux distributions</h2>
+  <p>PowerAcorn runs on 64-bit x86 and ARM Linux systems with systemd and NUT 2.8 or later. These installer tests ran on 64-bit x86 virtual machines.</p>
+  $distros
+  <p>Raspberry Pi OS and DietPi use Debian packages. The ARM builds still need hardware testing. RHEL uses the same packages as Rocky Linux and AlmaLinux, but the installer hasn’t been tested on a subscribed RHEL system.</p>
+  <p>If NUT is missing from the package list on a Red Hat system, check the <a href="$manual#before-you-start">EPEL requirements</a>.</p>
+</section>
+<section id="devices">
+  <h2>NAS, routers and computers</h2>
+  <p>The dashboard runs on Linux. The devices it shuts down over SSH can run a different operating system. Each needs an SSH login with permission to shut it down.</p>
+  <p>There are setup guides for Synology, UniFi, Linux, Windows and macOS. On Windows, save open work before testing. The default command forces apps to close.</p>
+  <p><a href="$manual#protect-a-windows-pc-or-mac">Enable SSH on Windows or macOS</a></p>
+  $devices
+</section>
+<section id="hardware">
+  <h2>What happened in testing</h2>
+  <p>A UniFi NAS powered off during a manual SSH shutdown test. In a separate outage test under heavy load, the NAS and a Dream Machine both started shutting down, but the UPS cut power before they finished.</p>
+  <p>If your router also connects the NAS to the server, set the NAS to shut down first. A heavy load can take several minutes off the runtime estimate in seconds. Leave extra time and check <strong>History → Outages → Shutdown timing</strong> after an outage.</p>
+  <p><a href="/install/">Install PowerAcorn</a> or <a href="$manual#leave-time-for-devices-to-shut-down">check your shutdown timing</a>.</p>
+</section>

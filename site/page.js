@@ -1,24 +1,3 @@
-// Theme: a saved choice wins, otherwise the page follows the system setting.
-const root = document.documentElement;
-const themeButton = document.querySelector('.theme');
-const systemDark = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => (root.dataset.theme || (systemDark.matches ? 'dark' : 'light')) === 'dark';
-function applyTheme() {
-  const dark = isDark();
-  themeButton.setAttribute('aria-pressed', dark);
-  if (links.length) show(links[current], true);
-}
-themeButton.hidden = false;
-themeButton.onclick = () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('poweracorn.site.theme', root.dataset.theme) } catch {}
-  applyTheme();
-};
-systemDark.addEventListener('change', () => { if (!root.dataset.theme) applyTheme() });
-
-// Each screenshot has a dark version named with a -dark suffix.
-const themed = href => isDark() ? href.replace(/\.png$/, '-dark.png') : href;
-
 const links = [...document.querySelectorAll('.views a')];
 const screenLink = document.querySelector('.screen');
 const screenImage = screenLink.querySelector('img');
@@ -94,7 +73,7 @@ for (const group of document.querySelectorAll('.choices details')) {
   });
 }
 show(links[0]);
-applyTheme();
+document.addEventListener('themechange', () => show(links[current], true));
 controls.hidden = false;
 controls.querySelector('.prev').onclick = () => show(links[(current + links.length - 1) % links.length]);
 controls.querySelector('.next').onclick = () => show(links[(current + 1) % links.length]);
@@ -115,24 +94,6 @@ screenLink.addEventListener('click', event => {
 controls.querySelector('.zoom').onclick = enlarge;
 viewer.querySelector('button').onclick = () => viewer.close();
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
-
-const command = document.querySelector('code');
-const copy = document.querySelector('.command button');
-const message = document.querySelector('.message');
-copy.hidden = false;
-copy.onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(command.textContent);
-    message.textContent = 'Command copied.';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(command);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    message.textContent = 'The command is selected. Use your browser’s Copy option.';
-  }
-};
 
 // The outage example. A sticky block (the whole hero on wide screens, the
 // card and log on phones) stays put while the page scrolls past the .track
@@ -235,12 +196,7 @@ function reserve() {
 }
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', () => { reserve(); queue(); });
-// The header stays at the top, so pinned parts sit below it.
-const header = document.querySelector('header');
-new ResizeObserver(() => {
-  root.style.setProperty('--header', header.offsetHeight + 'px');
-  queue();
-}).observe(header);
+document.addEventListener('headerresize', queue);
 
 update();
 reserve();

@@ -1,0 +1,18 @@
+$notes
+<div class="wrap faq guide-copy">
+  <div><h2>Updating your server</h2></div>
+  <div>
+    <section id="updates">
+      <h3>Which version will I get?</h3>
+      <p>The installer picks the latest stable release when one is available. Until then it installs the newest public beta.</p>
+      <p>On an existing server, check <strong>Settings → About → Include beta versions</strong>. Your first upgrade to a stable version turns that switch off. You can turn it back on to keep testing betas.</p>
+      <p><a href="/install/#update">Back up your settings and run the update</a></p>
+    </section>
+    <section id="shutdown">
+      <h3>When did shutdown timing change?</h3>
+      <p><a href="$repo/releases/tag/v0.1.0-preview.44">Build 44</a> added a second shutdown condition. A NAS can shut down when either the charge or the runtime drops below its limit.</p>
+      <p><a href="$repo/releases/tag/v0.1.0-preview.45">Build 45</a> shows how close a device’s shutdown limit is to the UPS low battery warning.</p>
+      <p><a href="$repo/releases/tag/v0.1.0-preview.46">Build 46</a> added optional power recovery for compatible setups. It’s off by default. Read <a href="$manual#automatic-power-recovery">what happens to the UPS outlets</a> before turning it on.</p>
+    </section>
+  </div>
+</div>

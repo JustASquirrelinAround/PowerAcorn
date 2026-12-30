@@ -1,0 +1,2 @@
+# Cloudflare adds the site's content signals at the edge.
+Sitemap: https://poweracorn.justasquirrelinaround.com/sitemap.xml
