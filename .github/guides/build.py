@@ -97,20 +97,20 @@ def render(slug):
     assets = between('  <meta name="theme-color"', '  <script src="site/page.js')
     if slug == 'releases':
         assets += between('  <script src="site/releases.js', '  <script type="application/ld+json"')
-    header = between('  <svg xmlns=', '      <nav aria-label="Main">').replace('href="./"', 'href="/"')
-    header = header.replace('href="#releases"', 'href="/releases/"')
-    nav = ['        <a href="/">Home</a>']
-    for key, (name, *_) in PAGES.items():
-        current = ' aria-current="page"' if key == slug else ''
-        nav.append(f'        <a href="/{key}/"{current}>{name}</a>')
+    # Keep one navigation for every page. Only the current link changes.
+    header = between('  <svg xmlns=', '  <main id="main">')
+    header = header.replace('href="/" aria-current="page"', 'href="/"')
+    link = f'<a href="/{slug}/">'
+    if header.count(link) != 1:
+        raise ValueError(f'Add one {link} link to the navigation in index.html')
+    header = header.replace(link, f'<a href="/{slug}/" aria-current="page">')
     template = Template((HERE / 'layout.html').read_text())
     return template.substitute(
         title=escape(title), description=escape(description), intro=escape(intro), label=label,
         url=url, share=between('  <meta property="og:image"', '  <meta name="theme-color"').rstrip(),
         assets=assets.replace('"site/', '"/site/').rstrip(),
         breadcrumb=indent(json.dumps(breadcrumb, indent=2), '  '),
-        header=header.rstrip(), links='\n'.join(nav),
-        controls=between('      </nav>', '  <main id="main">').rstrip(),
+        header=header.rstrip(),
         body=indent(guide_body(slug), '    '), footer=HOME[HOME.index('  <footer>'):].rstrip())
 
 
