@@ -1,0 +1,33 @@
+name: Website
+on:
+  push:
+    paths: &site
+      - '**/index.html'
+      - 'index.html'
+      - 'site/**'
+      - 'screenshots/**'
+      - '.github/guides/**'
+      - '.github/workflows/website.yml'
+      - 'INSTALL.md'
+      - 'SECURITY.md'
+      - '_headers'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'wrangler.jsonc'
+      - '.assetsignore'
+  pull_request:
+    paths: *site
+permissions:
+  contents: read
+jobs:
+  guides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check generated pages and sitemap
+        run: python3 .github/guides/build.py --check
+      - name: Check navigation, commands and release highlights
+        run: python3 .github/guides/test_site.py

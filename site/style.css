@@ -77,7 +77,7 @@ nav a[aria-current] { color: var(--mint); font-weight: 780; text-decoration: und
 .theme svg { width: 1.1rem; height: 1.1rem }
 
 /* Leave ordinary links available if scripting is disabled. */
-nav:not(.ready) #navigation, nav:not(.ready) #overview-links { display: flex; flex-wrap: wrap; gap: 0 1rem }
+nav:not(.ready) #navigation, nav:not(.ready) .more > div { display: flex; flex-wrap: wrap; gap: 0 1rem }
 nav button[aria-expanded=false]:not([hidden]) + div { display: none }
 nav button[aria-expanded=true] + div {
   position: absolute; top: calc(100% + .5rem); right: 0; min-width: 12rem;
@@ -87,25 +87,29 @@ nav button[aria-expanded=true] + div {
 }
 nav button[aria-expanded=true] + div a { padding: .6rem .85rem; border-radius: .45rem }
 nav button[aria-expanded=true] + div a:hover, nav button[aria-expanded=true] + div a:focus-visible { background: #205448 }
-@media (min-width: 62.01rem) {
-  #navigation { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.8rem) }
+@media (min-width: 68.01rem) {
+  #navigation { display: flex; align-items: center; gap: clamp(1rem, 1.75vw, 1.8rem) }
   .more { position: relative; display: flex; align-items: center; min-height: 4.9rem }
+  .more.guides > div { min-width: 16rem }
+  .more:has([aria-current]) button { color: var(--mint); text-decoration: underline; text-underline-offset: .45em; text-decoration-thickness: 2px }
   .more button { padding: 0; border: 0 }
   .more button:hover, .more button[aria-expanded=true] { color: var(--mint); background: transparent }
   .github::before { content: ""; height: 1.4rem; width: 1px; background: #41645d; margin-right: .8rem }
 }
-@media (max-width: 70rem) {
+@media (max-width: 76rem) {
   .theme { min-width: 44px; padding: 0 }
   .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 }
-@media (max-width: 62rem) {
+@media (max-width: 68rem) {
   .bar { position: relative; min-height: 4rem; gap: .65rem }
   .bar:has(nav:not(.ready)) { flex-wrap: wrap; padding-block: .4rem }
   header:has(nav:not(.ready)) { position: static }
   nav.ready #navigation { width: min(100%, 24rem) }
   nav a[aria-current] { background: #205448; text-decoration: none }
   nav a[aria-current]::after { content: ""; width: .45rem; height: .45rem; background: var(--mint); margin-left: auto; border-radius: 50% }
+  nav.ready .more + .more { border-top: 0; padding-top: 0 }
   nav.ready .more { padding-block: .3rem; margin-block: .3rem; border-block: 1px solid #41645d }
+  nav.ready .guides::before { content: "Guides"; display: block; color: #b5dacf; font-size: .84rem; font-weight: 780; margin: .5rem .85rem .15rem }
   .github svg:last-child { margin-left: auto }
 }
 @media (max-width: 29rem) {
@@ -281,7 +285,9 @@ dialog img { display: block; margin: auto; max-width: 100% }
 .command { background: #092722; color: #edf8f5; border-radius: .8rem; margin: 1.75rem 0 0; justify-content: space-between; padding: 1.15rem 1.35rem; gap: 1.25rem }
 code { user-select: all; overflow-wrap: anywhere; font: 1rem/1.65 ui-monospace, monospace }
 p code { white-space: nowrap; font-size: .9em; padding: .05rem .35rem; border-radius: .3rem; background: var(--panel); border: 1px solid var(--line) }
-.command button { border-color: #65968b; color: var(--mint); padding-inline: .9rem; font-size: .92rem; justify-content: center }
+.command code { min-width: 0; overflow-x: auto; white-space: pre; padding-block: .35rem; scrollbar-color: #65968b transparent; scrollbar-width: thin }
+.command code:focus-visible { outline-color: var(--mint) }
+.command button { flex: none; border-color: #65968b; color: var(--mint); padding-inline: .9rem; font-size: .92rem; justify-content: center }
 .command button:hover { background: #19483d }
 .command button:focus-visible { outline-color: var(--mint) }
 .message { margin-top: .5rem; color: var(--accent); font-weight: 600 }
@@ -403,8 +409,7 @@ footer a { color: #b2f1db }
   .tour { grid-template-rows: auto; row-gap: 0 }
   figure { grid-column: 1; grid-row: 2; margin-bottom: 1rem }
   .install ol { margin-block: 2rem }
-  .command { flex-direction: column; align-items: flex-start }
-  .command button { align-self: flex-end }
+  .command { gap: .75rem; padding: .85rem }
 }
 @media (max-width: 46rem) {
   .wrap { width: min(90%, 34rem) }
@@ -450,7 +455,8 @@ footer a { color: #b2f1db }
 
   .actions { gap: .65rem }
   .button { min-height: 3rem; padding-inline: .75rem; gap: .45rem; font-size: .9rem }
-  .command { padding: 1rem }
+  .command { padding: .75rem; gap: .5rem }
+  .command button { padding-inline: .65rem }
   footer .wrap { flex-direction: column; align-items: start; gap: 1rem; padding-block: 1.6rem }
   .links { flex-direction: column; align-items: start }
   footer .links { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 2rem }
@@ -501,16 +507,25 @@ footer a { color: #b2f1db }
 .contents a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 0; text-decoration: none }
 .contents a::after { content: "↓"; font-weight: 750 }
 .contents a:hover { text-decoration: underline }
+.guide-copy > div { min-width: 0 }
 .guide-copy section { scroll-margin-top: 1.5rem }
 .guide-copy section + section { margin-top: 2.25rem; border-top: 1px solid var(--line); padding-top: 2.25rem }
 .guide-copy h2 { font-size: clamp(1.65rem, 2.5vw, 2.1rem); margin-bottom: .9rem }
 .guide-copy p + p, .guide-copy div + p, .guide-copy table + p { margin-top: 1rem }
 .guide-copy p code { white-space: normal }
+.guide-copy section > :is(ol,ul) { padding-left: 1.5rem; margin-block: 1rem }
+.guide-copy section li p { margin-top: .65rem }
+.guide-copy section li + li { margin-top: .7rem }
+.guide-copy section li::marker { color: var(--accent); font-weight: 750 }
+.guide-copy dt { font-weight: 750; margin-top: 1.15rem }
+.guide-copy dd { margin: .25rem 0 0; color: var(--muted) }
+.guide-copy a { overflow-wrap: anywhere }
+.guide-copy .command + .message { margin-bottom: 1rem }
 .guide-copy .command { margin-top: 1.25rem }
 .guide-screen { display: block; margin-top: 1.5rem; cursor: zoom-in }
 .guide-screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .8rem }
 @media (min-width: 54.01rem) and (min-height: 32rem) {
-  .contents { position: sticky; top: calc(var(--header, 5rem) + 1.5rem) }
+  .contents { position: sticky; top: calc(var(--header, 5rem) + 1.5rem); max-height: calc(100dvh - var(--header, 5rem) - 3rem); overflow-y: auto }
 }
 @media (max-width: 54rem) {
   .contents a { padding: .5rem 0; min-height: 44px; font-size: .95rem }

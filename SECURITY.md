@@ -69,7 +69,7 @@ PowerAcorn doesn't collect analytics or telemetry. Once installed, PowerAcorn co
 - **Your devices over SSH,** to read the host fingerprint, verify a new login, check permissions and send shutdown commands.
 - **A remote NUT server,** only if you set up optional remote monitoring.
 
-The installed monitor loads without contacting GitHub. The project website is separate: it asks GitHub for the latest release number when you open it.
+The installed monitor loads without contacting GitHub. The public project website asks GitHub for release notes and uses Cloudflare Web Analytics to measure page visits and loading times. The installed dashboard has no analytics script.
 
 ## Verify a release
 

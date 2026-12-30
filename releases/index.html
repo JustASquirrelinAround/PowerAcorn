@@ -22,9 +22,9 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=32">
-  <script src="/site/shared.js?v=2" defer></script>
-  <script src="/site/releases.js?v=2" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=33">
+  <script src="/site/shared.js?v=3" defer></script>
+  <script src="/site/releases.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,14 +75,26 @@
           <a href="/install/">Install</a>
           <a href="/compatibility/">Compatibility</a>
           <a href="/releases/" aria-current="page">Releases</a>
+          <div class="more guides">
+            <button type="button" aria-controls="guide-links" aria-expanded="false" hidden>
+              Guides<svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <div id="guide-links">
+              <a href="/ssh/">SSH shutdown</a>
+              <a href="/shutdown-timing/">Shutdown timing</a>
+              <a href="/power-recovery/">Automatic power recovery</a>
+              <a href="/troubleshooting/">Troubleshooting</a>
+              <a href="/updates/">Backups and updates</a>
+            </div>
+          </div>
           <div class="more">
             <button type="button" aria-controls="overview-links" aria-expanded="false" hidden>
               More<svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
             <div id="overview-links">
               <a href="/#screenshots">Screenshots</a>
-              <a href="/#security">Security</a>
-              <a href="/#faq">Questions</a>
+              <a href="/security/">Security</a>
+              <a href="/#faq">FAQ</a>
             </div>
           </div>
           <a class="github" href="https://github.com/JustASquirrelinAround/PowerAcorn">
@@ -111,8 +123,37 @@
         <label hidden><input type="checkbox" autocomplete="off"> Show beta releases</label>
       </div>
       <div>
-        <p role="status">Read the latest changes and download PowerAcorn on GitHub.</p>
-        <div class="versions"></div>
+        <p role="status" hidden></p>
+        <div class="versions">
+          <!-- published builds -->
+          <details open>
+            <summary><b>Build 46</b><span class="preview">Beta</span><time datetime="2026-12-29">Dec 29, 2026</time></summary>
+            <p>If your NAS shuts down on battery and the power comes back before the UPS cuts its output, the NAS can stay off. <strong>Automatic power recovery</strong> gives compatible installations a way to restart the equipment after utility power stabilizes.</p>
+            <p><strong>Recovery is off by default.</strong> It can shut down this server and interrupt power to everything plugged into the UPS. Leave it off until you’ve verified how your equipment behaves with utility power already back. The NUT command list alone can’t confirm that the outlets will cycle.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.46">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 45</b><span class="preview">Beta</span><time datetime="2026-12-29">Dec 29, 2026</time></summary>
+            <p><strong>Shutdown → Other devices</strong> now explains why a device may have too little time to shut down. Compare its trigger with the UPS settings, expand <strong>Review shutdown timing</strong> for suggestions and choose <strong>Edit</strong> if you want to change the plan. Your existing limits, shutdown switches and UPS delays stay as configured.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.45">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 44</b><span class="preview">Beta</span><time datetime="2026-12-29">Dec 29, 2026</time></summary>
+            <p>A UPS can lose several minutes of estimated runtime in seconds under a heavy load. Build 44 gives you a second way to start shutdown and a clearer record of how much time your devices had.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.44">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 43</b><span class="preview">Beta</span><time datetime="2026-12-28">Dec 28, 2026</time></summary>
+            <ul><li><strong>SSH setup</strong> now takes five steps. The device guide opens above the login fields, so you can follow it as you go or collapse it if SSH is already working.</li><li><strong>Protected devices</strong> shows <strong>Last seen</strong> when a device blocks ping and the next SSH port check is waiting. The reachable count includes only devices with a current reply.</li><li><strong>During an outage</strong>, PowerAcorn waits until it sends a device’s shutdown request before trying that device’s SSH port as a fallback for ping. If power returns first, normal checks resume. Skipped checks don’t count as missed replies.</li></ul>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.43">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 42</b><span class="preview">Beta</span><time datetime="2026-12-28">Dec 28, 2026</time></summary>
+            <p>This build makes it easier to recover a setup, move settings to a new server and see which UPS protects the server.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.42">Full notes on GitHub</a></div>
+          </details>
+          <!-- end builds -->
+        </div>
         <button class="older" type="button" hidden>Show older releases</button>
       </div>
       <dialog aria-labelledby="version-title">
@@ -130,13 +171,13 @@
           <h3>Which version will I get?</h3>
           <p>The installer picks the latest stable release when one is available. Until then it installs the newest public beta.</p>
           <p>On an existing server, check <strong>Settings → About → Include beta versions</strong>. Your first upgrade to a stable version turns that switch off. You can turn it back on to keep testing betas.</p>
-          <p><a href="/install/#update">Back up your settings and run the update</a></p>
+          <p><a href="/updates/">Back up your settings and run the update</a></p>
         </section>
         <section id="shutdown">
           <h3>When did shutdown timing change?</h3>
           <p><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.44">Build 44</a> added a second shutdown condition. A NAS can shut down when either the charge or the runtime drops below its limit.</p>
           <p><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.45">Build 45</a> shows how close a device’s shutdown limit is to the UPS low battery warning.</p>
-          <p><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.46">Build 46</a> added optional power recovery for compatible setups. It’s off by default. Read <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#automatic-power-recovery">what happens to the UPS outlets</a> before turning it on.</p>
+          <p><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.46">Build 46</a> added optional power recovery for compatible setups. It’s off by default. Read <a href="/power-recovery/">what happens to the UPS outlets</a> before turning it on.</p>
         </section>
       </div>
     </div>
@@ -153,7 +194,7 @@
       </div>
       <div class="links">
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn-Dev">Source code</a>
-        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Security</a>
+        <a href="/security/">Security</a>
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/LICENSE">License</a>
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
       </div>

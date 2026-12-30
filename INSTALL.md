@@ -49,6 +49,8 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 ## Add a device over SSH
 
+Give the device a stable address on your network. You can usually reserve its address in your router’s settings. Keep the device awake while it needs to receive shutdown requests. For help enabling SSH, see [Synology](#synology-nas), [UniFi](#unifi-os-console), [Linux](#linux-computer), [Windows](#windows-10-or-11) or [Mac](#macos).
+
 1. Open **Shutdown → Other devices → Add device**. Name the device, enter its private IP address (IPv4 or IPv6) and select the UPS it’s plugged into. You can find the IP address in the device’s network settings or your router’s list of connected devices. Leave **SSH** selected and choose a **Device guide** for your model or operating system.
 2. **SSH connection** opens the guide above the login fields. Follow it to turn on SSH on the device, or collapse it if you’re ready to sign in. Keep SSH on your private network. Choose an account that can shut down the device.
 
@@ -59,7 +61,11 @@ To protect a NAS, router or another computer, follow [What happens during an out
 
 Use **Test connection** to repeat that check after saving. **Preview** shows what would happen during an outage. Turn on **Automatic shutdown** when you’re ready. You can edit the timing later without entering the device password again.
 
+### Review a saved device
+
 If you see **Review shutdown timing** under a device, compare its threshold with the UPS settings shown there. PowerAcorn shows the suggested setting beside the device. Choose **Edit** to adjust the plan. For older entries, PowerAcorn shows the IP address it actually uses for SSH, even if you originally entered a host name for the list.
+
+### Remove a device
 
 To remove a device, choose **Edit → Remove this device** and confirm with **Remove device**. This turns off automatic shutdown and deletes the password and old SSH keys from PowerAcorn unless another device shares that login. Event history stays available. Remove old public keys from the device itself if needed.
 
@@ -67,11 +73,21 @@ To remove a device, choose **Edit → Remove this device** and confirm with **Re
 
 If your NAS depends on a router or switch, select **This device provides the network** on the router or switch. Schedule it later than the NAS. If a single reading crosses both devices’ limits, PowerAcorn gives the other devices on that UPS a two-second head start. That alone may be too short for a slow SSH login.
 
+### How much time is left?
+
+If your NAS starts shutting down at 15 minutes remaining and the UPS reports low battery at 5 minutes, the apparent gap is 10 minutes. That assumes a steady load. A sudden increase in load can take the UPS past both limits in one reading. A separate low charge limit can also come first.
+
+Time how long the device takes to turn off during a planned test. Allow for SSH login, the slowest device and a margin for changes in load. Start earlier if the estimate drops quickly.
+
 Check **UPS devices → Edit → Supported features → Shutdown timing**. A charge warning can differ from the UPS’s low-battery limit. Runtime estimates can fall several minutes in seconds under heavy load. PowerAcorn suggests limits for new devices and keeps existing choices when you upgrade.
 
 PowerAcorn compares the charge trigger with the higher of the UPS charge warning and low charge limit. A gap below 5 percentage points shows in red. A gap of 5 to under 10 points shows in amber. For example, if the higher value is 35%, a 40% trigger shows amber and 45% clears the charge warning. A runtime trigger less than five minutes above the low runtime can still show a separate warning.
 
+### When the outlets turn off
+
 NUT shuts down this server independently. The UPS may then turn off its outlets. The delays shown are what the driver reports. Actual timing depends on the hardware. PowerAcorn leaves these settings alone. Give devices time to finish before the server shuts down. NUT’s forced shutdown signal (FSD) won’t trigger an SSH shutdown.
+
+The time between an SSH request and the outlets switching off includes the time until low battery, any wait in NUT, the server’s own shutdown and any delay the UPS actually applies. Some CyberPower USB models round down to whole minutes. A reported 20 seconds can leave no extra time. Allow enough time for the remote device to finish before low battery.
 
 ### Automatic power recovery
 
@@ -79,10 +95,14 @@ If power comes back after your NAS shuts down but before the UPS cuts power, the
 
 **Automatic power recovery is off by default.** It can shut down the PowerAcorn server and interrupt power to everything on the UPS. Leave it off unless you’ve verified that the UPS cycles its output even when utility power is already back, the server starts again and every connected device can safely lose power.
 
+#### Before you turn it on
+
 1. Open **Shutdown → This server**. The switch appears when PowerAcorn detects a single managed USB UPS with active native protection and NUT reports support for `shutdown.return`. That command alone can’t guarantee a restart.
 2. On utility power, turn on **Automatic power recovery**. Choose how long to wait after power returns. Under **Advanced timing**, allow enough time for the slowest device to shut down. Confirm the equipment checks and enter your administrator password.
 3. Both waits default to five minutes and can be set from 1 to 60 minutes. They overlap. If the last device accepts its shutdown command at 7:00 and utility power returns at 7:02, the earliest request with the defaults is 7:07. A reading gap or another outage restarts the wait for stable power.
 4. Check **UPS monitor** for the scheduled time. Turn the switch off to cancel before PowerAcorn hands the request to NUT. Native low-battery shutdown always takes priority.
+
+#### What can stop recovery?
 
 Every enabled SSH device on this UPS must accept its automatic shutdown command. An accepted command doesn’t prove the device finished shutting down. If a device misses its trigger or the result is uncertain, check the devices locally. **Test shutdown** never starts recovery.
 
@@ -92,14 +112,51 @@ PowerAcorn asks NUT once. Check **History → Events** for the result. Under **A
 
 Select **NUT – Device shuts itself down** under **Connection method**. The device uses Network UPS Tools (NUT) to decide when to shut down. Saving here only records which UPS powers it. Check the shutdown settings on the device itself. If it needs UPS readings from this server, open **NUT sharing** after saving and follow the instructions.
 
+## Set up SSH on a NAS, router or Linux computer
+
+Choose the matching **Device guide** when you [add a device](#add-a-device-over-ssh). The commands below are the presets you’ll see in PowerAcorn. Running one yourself can turn the device off immediately.
+
+### Synology NAS
+
+1. Sign in to DSM. Open **Control Panel → Terminal & SNMP → Terminal**.
+2. Select **Enable SSH service**, note the port and choose **Apply**.
+3. In PowerAcorn, select **Synology NAS · DSM**. Enter the port and the login for a DSM account in the administrators group.
+
+Check that your DSM version supports `synopoweroff`. The preset is `sudo -S /usr/syno/sbin/synopoweroff`. Leave **Use the saved SSH password for sudo** on if the NAS asks for the same password to shut down.
+
+### UniFi OS console
+
+1. Sign in to UniFi OS on the console, such as a Dream Machine. Turn on SSH in the console settings. The Network app has separate SSH settings for switches and access points.
+2. Set a console SSH password. In PowerAcorn, choose **Ubiquiti UniFi OS console** and enter `root` with that password. Your UniFi cloud login won’t work here.
+3. Check that your version of UniFi OS supports `/sbin/poweroff`. If this console is your router, select **This device provides the network** and schedule it to shut down last.
+
+### Linux computer
+
+1. Turn on **Secure Shell (SSH)** or **Remote Login**. If there’s no switch, install and start OpenSSH Server using your distribution’s instructions.
+2. Choose **Linux** in PowerAcorn and use an account with permission to shut down the computer.
+3. On a systemd computer, check that `systemctl` is in `/usr/bin`. The preset `sudo -n /usr/bin/systemctl poweroff` requires permission to run that command without a password. If sudo needs your login password, choose **Use the saved SSH password for sudo**. Check the alternative shutdown command if your system uses `/usr/sbin/shutdown`.
+
 ## Protect a Windows PC or Mac
 
 PowerAcorn runs on Linux. The computer you want to protect needs an SSH server. Give it a stable private address, for example with a DHCP reservation on your router. Keep it awake when you need it to receive shutdown requests.
 
 Open **Shutdown → Other devices → Add device**, leave **SSH** selected and choose a **Device guide**.
 
-- **Windows 10 or 11** — Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only. Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work. New setups use `shutdown.exe /s /f /t 0`. Windows starts shutdown immediately and forces applications to close. **Unsaved work can be lost.** This keeps an unattended PC from waiting for someone to respond to a prompt as the battery runs down. Clear **Force apps to close** if you prefer to let applications delay shutdown. Existing commands stay as saved. To update an older Windows preset, open **Edit → Shutdown command and timing** and select **Force apps to close**.
-- **macOS** — Turn on **System Settings → General → Sharing → Remote Login**. Allow the account you plan to use. Enter its short name and login password. The preset uses `sudo -S /sbin/shutdown -h now`. Leave **Use the saved SSH password for sudo** checked if sudo asks for that password. The account needs permission to run the command.
+### Windows 10 or 11
+
+Select **Windows · OpenSSH**. Search Settings for **Optional features** and install **OpenSSH Server**. In Services, set **OpenSSH SSH Server** to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only.
+
+Use a local account with the **Shut down the system** right. Enter its account name and password. A Windows Hello PIN won’t work.
+
+New setups use `shutdown.exe /s /f /t 0`. Windows starts shutdown immediately and forces applications to close. **Unsaved work can be lost.** This keeps an unattended PC from waiting for someone to respond to a prompt as the battery runs down. Clear **Force apps to close** if you prefer to let applications delay shutdown. Existing commands stay as saved. To update an older Windows preset, open **Edit → Shutdown command and timing** and select **Force apps to close**.
+
+### macOS
+
+Turn on **System Settings → General → Sharing → Remote Login**. Allow the account you plan to use. Enter its short name and login password.
+
+The preset uses `sudo -S /sbin/shutdown -h now`. Leave **Use the saved SSH password for sudo** checked if sudo asks for that password. The account needs permission to run the command.
+
+### After setup
 
 Follow the [SSH setup steps](#add-a-device-over-ssh) to verify the login, choose a threshold and review permissions before saving. The check asks Windows about shutdown privileges or macOS about sudo permissions. It leaves the computer running. Turn on **Automatic shutdown** when you’re ready.
 
@@ -112,6 +169,8 @@ Open **History → Outages → Shutdown timing**. **Send attempt** shows when Po
 Compare **History → Shutdowns** with **Events**. For new automatic attempts, the log shows when PowerAcorn first saw the condition, what the UPS reported and when it tried to send the command. A successful reply confirms the command returned successfully. Check the device itself to confirm it powered off.
 
 **Readings** saves extra samples every five seconds on battery and every 15 seconds for five minutes after power returns. If the server restarts, **Outages** can show when PowerAcorn saw utility power again. A gap in readings leaves the duration unknown.
+
+### Is the device back online?
 
 Sign in, select a UPS on **UPS monitor** and look under **Protected devices**. Each SSH device with automatic shutdown enabled shows its threshold, network status and last reply. **History** records when devices stop responding and come back.
 
@@ -139,9 +198,22 @@ Starting with Build 41, **Include beta versions** controls daily checks, manual 
 
 When you upgrade to 1.0.0 or a later stable version for the first time, beta updates turn off. To keep testing early releases, turn **Include beta versions** back on in **Settings → About**. Later updates keep that choice. You can leave daily checks off and still check manually.
 
+### Back up your settings
+
 Wait for stable utility power. Download a backup in **Settings → Backup and restore** and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.
 
 **Enabled shutdown switches stay on during upgrades.** To prevent automatic shutdowns during testing, turn those switches off under **Shutdown → Other devices** first.
+
+The settings file includes UPS names, battery service dates, linked devices and shutdown thresholds. It leaves out passwords, API tokens, email server settings and event history. Keep it private. It can identify equipment on your network.
+
+### Restore a settings backup
+
+1. If you’re moving to a new server, connect the UPS and finish setup first.
+2. Open **Settings → Backup and restore → Restore from a backup**. Choose the settings file you downloaded.
+3. Match each saved UPS to the one it belongs to now. Review the proposed changes, enter the dashboard administrator password and select **Restore operations settings**.
+4. Check the UPS assignments, device logins and shutdown switches. On a new server, enter the device passwords again. Test each connection before relying on it during an outage.
+
+### Run the update
 
 Run this on the PowerAcorn server while utility power is stable.
 
@@ -150,6 +222,8 @@ sudo poweracorn -up
 ```
 
 If you're signed in as root, run `poweracorn -up`. The updater pauses if any UPS is on battery or it can't confirm fresh online readings for every UPS. Check the monitor and try again when power and readings are back.
+
+### What the updater saves
 
 Before replacing the program, the updater saves a root-only copy of PowerAcorn configuration and credentials to `/var/backups/poweracorn-config.tar`. Each update replaces that copy. Keep it private. It excludes NUT configuration and the live databases, so keep separate backups. PowerAcorn services restart briefly. Native NUT protection stays running.
 
@@ -179,6 +253,14 @@ If you’re already root, use `poweracorn reset-password`. Type the new password
 | An upgrade stopped | Save any backup path the installer prints. Check the rollback message and service status before retrying. Leave the installed generation record in place. |
 
 For a support request, open **Troubleshooting → Download diagnostics summary**. Review the file for identifying information before sharing it.
+
+### Check an SSH connection
+
+Use **Test connection** on the saved device. If login fails, check the IP address, SSH port and device account. If the host key changed, confirm the fingerprint directly on the device before trusting the new key.
+
+If login works but the command check fails, check the command path and the account’s shutdown permissions. On Linux, a command that starts with `sudo -n` fails when sudo asks for a password. If the device accepts the SSH password for sudo, enable **Use the saved SSH password for sudo** and test the connection again.
+
+**Shutdown command accepted** means the remote command returned successfully. Check the device itself to see whether it finished powering off. Losing a network connection can look the same as a shutdown.
 
 ## Moving or removing PowerAcorn
 

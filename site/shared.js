@@ -49,43 +49,55 @@ for (const block of document.querySelectorAll('.command')) {
 // Both layouts use the same links. On phones the whole list opens at once.
 const navigation = document.querySelector('nav[aria-label="Main"]');
 const menu = navigation.querySelector('.menu');
-const more = navigation.querySelector('.more button');
-const compact = matchMedia('(max-width: 62rem)');
-
-let toggle;
-let panel;
+const groups = [...navigation.querySelectorAll('.more button')];
+const compact = matchMedia('(max-width: 68rem)');
+let expanded;
 
 function closeMenu() {
-  toggle.setAttribute('aria-expanded', 'false');
+  expanded?.setAttribute('aria-expanded', 'false');
+  expanded = null;
 }
 
 function setLayout() {
   const focused = document.activeElement;
-  if (toggle) closeMenu();
+  closeMenu();
   menu.hidden = !compact.matches;
-  more.hidden = compact.matches;
-  toggle = compact.matches ? menu : more;
-  panel = document.getElementById(toggle.getAttribute('aria-controls'));
-  if (navigation.contains(focused) && !focused.getClientRects().length) toggle.focus();
+  for (const button of groups) button.hidden = compact.matches;
+  if (navigation.contains(focused) && !focused.getClientRects().length) {
+    (compact.matches ? menu : focused.closest('.more')?.querySelector('button') || groups[0]).focus();
+  }
 }
 navigation.classList.add('ready');
 setLayout();
 compact.addEventListener('change', setLayout);
 
-document.addEventListener('click', event => {
-  if (toggle.contains(event.target)) {
-    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
-  } else if (!panel.contains(event.target) || event.target.closest('a')) {
+navigation.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) {
+    const opening = expanded !== button;
     closeMenu();
-  }
+    if (opening) {
+      expanded = button;
+      button.setAttribute('aria-expanded', 'true');
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      panel.scrollTop = 0;
+      if (button === menu) {
+        // Keep the active link visible on short screens.
+        const current = panel.querySelector('[aria-current]');
+        if (current && current.offsetTop >= panel.clientHeight) panel.scrollTop = current.offsetTop - 60;
+      }
+    }
+  } else if (event.target.closest('a')) closeMenu();
 });
-document.addEventListener('focusin', event => {
-  if (!toggle.contains(event.target) && !panel.contains(event.target)) closeMenu();
-});
+function dismissOutside(event) {
+  if (expanded && !expanded.parentElement.contains(event.target)) closeMenu();
+}
+document.addEventListener('click', dismissOutside);
+document.addEventListener('focusin', dismissOutside);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+  if (event.key === 'Escape' && expanded) {
+    expanded.focus();
     closeMenu();
-    toggle.focus();
   }
 });
 

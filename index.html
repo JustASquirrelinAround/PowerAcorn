@@ -21,10 +21,10 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
   <link rel="preload" href="site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site/style.css?v=32">
-  <script src="site/shared.js?v=2" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=33">
+  <script src="site/shared.js?v=3" defer></script>
   <script src="site/page.js?v=18" defer></script>
-  <script src="site/releases.js?v=2" defer></script>
+  <script src="site/releases.js?v=3" defer></script>
   <script type="application/ld+json" id="project">
   {
     "@context": "https://schema.org",
@@ -114,14 +114,26 @@
           <a href="/install/">Install</a>
           <a href="/compatibility/">Compatibility</a>
           <a href="/releases/">Releases</a>
+          <div class="more guides">
+            <button type="button" aria-controls="guide-links" aria-expanded="false" hidden>
+              Guides<svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <div id="guide-links">
+              <a href="/ssh/">SSH shutdown</a>
+              <a href="/shutdown-timing/">Shutdown timing</a>
+              <a href="/power-recovery/">Automatic power recovery</a>
+              <a href="/troubleshooting/">Troubleshooting</a>
+              <a href="/updates/">Backups and updates</a>
+            </div>
+          </div>
           <div class="more">
             <button type="button" aria-controls="overview-links" aria-expanded="false" hidden>
               More<svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
             <div id="overview-links">
               <a href="/#screenshots">Screenshots</a>
-              <a href="/#security">Security</a>
-              <a href="/#faq">Questions</a>
+              <a href="/security/">Security</a>
+              <a href="/#faq">FAQ</a>
             </div>
           </div>
           <a class="github" href="https://github.com/JustASquirrelinAround/PowerAcorn">
@@ -277,7 +289,7 @@
       <div>
         <h2 id="security-title">Security</h2>
         <p>PowerAcorn can turn off your equipment, so it’s careful about when it acts and who can tell it to.</p>
-        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Security policy</a>
+        <a href="/security/">How PowerAcorn protects your devices</a>
       </div>
       <ul class="points">
         <li><h3>Automatic SSH shutdown requires an outage</h3><p>PowerAcorn sends a device its shutdown command automatically only when fresh readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts.</p></li>
@@ -307,12 +319,12 @@
         </table>
         <p class="note">RHEL uses the same packages as Rocky Linux and AlmaLinux but hasn’t been tested on a subscribed system. Raspberry Pi OS and DietPi are based on Debian but haven’t been tested on ARM. We tested the installer on 64-bit x86. <a href="/compatibility/">Check UPS and device compatibility</a>. See the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#before-you-start">requirements for each distribution</a>, including EPEL on Red Hat systems.</p>
         <div class="command">
-          <code>curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash</code>
+          <code tabindex="0">curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash</code>
           <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
         </div>
         <p class="release" data-release><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases">See the latest release</a></p>
         <div role="status" class="message"></div>
-        <p>To update, wait for stable power and <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#upgrade-poweracorn">back up your settings and NUT configuration</a>. Then sign in, select <strong>Update available</strong> below the version number and run <code>sudo poweracorn -up</code> on the server. It waits if any UPS is on battery. Your password, settings and shutdown switches stay in place.</p>
+        <p>To update, wait for stable power and <a href="/updates/#backup">back up your settings and NUT configuration</a>. Then sign in, select <strong>Update available</strong> below the version number and run <code>sudo poweracorn -up</code> on the server. It waits if any UPS is on battery. Your password, settings and shutdown switches stay in place.</p>
         <p>During the beta, <strong>Settings → About → Include beta versions</strong> starts on. Your first stable upgrade turns it off. Turn it back on to keep testing betas.</p>
         <ol>
           <li><h3>Run the command</h3>Open a terminal on the Linux computer or connect over SSH. The installer finds the right release for x64 or ARM64 and checks its signature.</li>
@@ -335,8 +347,37 @@
         <label hidden><input type="checkbox" autocomplete="off"> Show beta releases</label>
       </div>
       <div>
-        <p role="status">Read the latest changes and download PowerAcorn on GitHub.</p>
-        <div class="versions"></div>
+        <p role="status" hidden></p>
+        <div class="versions">
+          <!-- published builds -->
+          <details open>
+            <summary><b>Build 46</b><span class="preview">Beta</span><time datetime="2026-12-29">Dec 29, 2026</time></summary>
+            <p>If your NAS shuts down on battery and the power comes back before the UPS cuts its output, the NAS can stay off. <strong>Automatic power recovery</strong> gives compatible installations a way to restart the equipment after utility power stabilizes.</p>
+            <p><strong>Recovery is off by default.</strong> It can shut down this server and interrupt power to everything plugged into the UPS. Leave it off until you’ve verified how your equipment behaves with utility power already back. The NUT command list alone can’t confirm that the outlets will cycle.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.46">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 45</b><span class="preview">Beta</span><time datetime="2026-12-29">Dec 29, 2026</time></summary>
+            <p><strong>Shutdown → Other devices</strong> now explains why a device may have too little time to shut down. Compare its trigger with the UPS settings, expand <strong>Review shutdown timing</strong> for suggestions and choose <strong>Edit</strong> if you want to change the plan. Your existing limits, shutdown switches and UPS delays stay as configured.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.45">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 44</b><span class="preview">Beta</span><time datetime="2026-12-29">Dec 29, 2026</time></summary>
+            <p>A UPS can lose several minutes of estimated runtime in seconds under a heavy load. Build 44 gives you a second way to start shutdown and a clearer record of how much time your devices had.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.44">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 43</b><span class="preview">Beta</span><time datetime="2026-12-28">Dec 28, 2026</time></summary>
+            <ul><li><strong>SSH setup</strong> now takes five steps. The device guide opens above the login fields, so you can follow it as you go or collapse it if SSH is already working.</li><li><strong>Protected devices</strong> shows <strong>Last seen</strong> when a device blocks ping and the next SSH port check is waiting. The reachable count includes only devices with a current reply.</li><li><strong>During an outage</strong>, PowerAcorn waits until it sends a device’s shutdown request before trying that device’s SSH port as a fallback for ping. If power returns first, normal checks resume. Skipped checks don’t count as missed replies.</li></ul>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.43">Full notes on GitHub</a></div>
+          </details>
+          <details>
+            <summary><b>Build 42</b><span class="preview">Beta</span><time datetime="2026-12-28">Dec 28, 2026</time></summary>
+            <p>This build makes it easier to recover a setup, move settings to a new server and see which UPS protects the server.</p>
+            <div class="links"><a href="https://github.com/JustASquirrelinAround/PowerAcorn/releases/tag/v0.1.0-preview.42">Full notes on GitHub</a></div>
+          </details>
+          <!-- end builds -->
+        </div>
         <button class="older" type="button" hidden>Show older releases</button>
       </div>
       <dialog aria-labelledby="version-title">
@@ -351,7 +392,7 @@
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
       <div>
         <h2 id="faq-title">Questions</h2>
-        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#troubleshooting">Troubleshooting guide</a>
+        <a href="/troubleshooting/">Troubleshooting guide</a>
       </div>
       <div>
         <details>
@@ -369,7 +410,7 @@
         </details>
         <details>
           <summary>When will my NAS or router shut down?</summary>
-          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, select <strong>Add device</strong>. SSH is selected by default. Choose a guide for a Synology NAS, UniFi device or Linux computer, or follow the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#protect-a-windows-pc-or-mac">Windows and macOS setup guides</a>.</p>
+          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, select <strong>Add device</strong>. SSH is selected by default. Choose a guide for a Synology NAS, UniFi device or Linux computer, or follow the <a href="/ssh/#windows">Windows and macOS setup guides</a>.</p>
           <p>Enter the device password twice. Use <strong>Show passwords</strong> to check what you typed. If the entries differ, you’ll see a warning in red. Select <strong>Next</strong> when you see <strong>Passwords match</strong>. <strong>Verify SSH login</strong> signs in and disconnects without running any commands. Once the login works, review the command and choose a battery percentage, remaining runtime, time on battery or the UPS low battery signal.</p>
           <p>On the last step, PowerAcorn checks shutdown permission without running the command. New Windows setups force apps to close, so unsaved work can be lost. After saving, use <strong>Test connection</strong> to check again. <strong>Preview</strong> shows the plan. Turn on the switch and confirm your administrator password to enable it.</p>
           <p>PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met. If your NAS depends on the router, schedule the router last and mark it as providing the network.</p>
@@ -378,7 +419,7 @@
         <details>
           <summary>What happens when power returns?</summary>
           <p>Check each device for a “turn on when power returns” setting. Some equipment needs a manual restart. Sign in and look under <strong>Protected devices</strong> on the UPS monitor. A network reply means the device is reachable, even if its services are still starting. You can set up email alerts for devices that take longer to respond.</p>
-          <p>If the UPS never cuts power, a NAS or router may stay off. On compatible systems, <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#automatic-power-recovery">Automatic power recovery</a> can ask NUT to shut down this server and restart the UPS output after power stabilizes. This affects everything on the UPS. It’s off by default.</p>
+          <p>If the UPS never cuts power, a NAS or router may stay off. On compatible systems, <a href="/power-recovery/">Automatic power recovery</a> can ask NUT to shut down this server and restart the UPS output after power stabilizes. This affects everything on the UPS. It’s off by default.</p>
           <p>In <strong>History → Shutdowns</strong>, check the result of each attempt. If a result is uncertain, check the device directly. PowerAcorn won’t repeat a command that may have reached it during the same outage.</p>
         </details>
         <details>
@@ -410,7 +451,7 @@
       </div>
       <div class="links">
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn-Dev">Source code</a>
-        <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Security</a>
+        <a href="/security/">Security</a>
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/LICENSE">License</a>
         <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
       </div>

@@ -208,6 +208,9 @@
 
   load().then(releases => {
     if (releases.length) show(releases);
-    else status.textContent = 'Release notes couldn’t load. You can still read them on GitHub.';
+    else {
+      status.textContent = 'Showing saved release notes. Check GitHub for newer builds.';
+      status.hidden = false;
+    }
   });
 })();

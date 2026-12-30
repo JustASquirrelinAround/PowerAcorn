@@ -1,0 +1,42 @@
+{
+  "index.html": {
+    "date": "2026-12-30",
+    "hash": "1e7c919c8c679d6637800bf7ff08d0242d832ea198be749c01370da670e3afc2"
+  },
+  "install/index.html": {
+    "date": "2026-12-30",
+    "hash": "9e0d287a16b634058bf747448c5a03ae6ad54d4d9d6eea8c5bb0210e66850366"
+  },
+  "compatibility/index.html": {
+    "date": "2026-12-30",
+    "hash": "4aeff450f650fe38f65d9b06ab8906c117da4aec76f3463eca100e3d6f5e1c8c"
+  },
+  "ssh/index.html": {
+    "date": "2026-12-30",
+    "hash": "e639389433331bf38c32650649f22f880dbf0898855c2c56996919846861b0a3"
+  },
+  "shutdown-timing/index.html": {
+    "date": "2026-12-30",
+    "hash": "20c51ce578b7c3a667eb9ba678bf1bd24bc6eb16612dae81da6cd227ab9b11ec"
+  },
+  "power-recovery/index.html": {
+    "date": "2026-12-30",
+    "hash": "a017679a7e4719b19cde2b90f9bc77161896bf8ae41e3b2e6829381a19e71344"
+  },
+  "troubleshooting/index.html": {
+    "date": "2026-12-30",
+    "hash": "2f0e7679d9554570be801671fadb6d70acf0b623da52923626ceb2b4ba5cd16a"
+  },
+  "updates/index.html": {
+    "date": "2026-12-30",
+    "hash": "2052c9db676c94bbd02be314115453e27a9831cfbdd23a2e61ca0e72dfdc1883"
+  },
+  "security/index.html": {
+    "date": "2026-12-30",
+    "hash": "127ff541c8b18873b1d3ecb78f57159d5e5eddd5311bf3086c06bd58e4e8bd61"
+  },
+  "releases/index.html": {
+    "date": "2026-12-30",
+    "hash": "076e7cb70776959039d2eea9de3f3c2d80e18ab60816160e453fcb9ecd68dce6"
+  }
+}

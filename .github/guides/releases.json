@@ -1,0 +1,45 @@
+[
+  {
+    "tag": "v0.1.0-preview.46",
+    "date": "2026-12-29",
+    "beta": true,
+    "lines": [
+      "If your NAS shuts down on battery and the power comes back before the UPS cuts its output, the NAS can stay off. **Automatic power recovery** gives compatible installations a way to restart the equipment after utility power stabilizes.",
+      "**Recovery is off by default.** It can shut down this server and interrupt power to everything plugged into the UPS. Leave it off until you’ve verified how your equipment behaves with utility power already back. The NUT command list alone can’t confirm that the outlets will cycle."
+    ]
+  },
+  {
+    "tag": "v0.1.0-preview.45",
+    "date": "2026-12-29",
+    "beta": true,
+    "lines": [
+      "**Shutdown → Other devices** now explains why a device may have too little time to shut down. Compare its trigger with the UPS settings, expand **Review shutdown timing** for suggestions and choose **Edit** if you want to change the plan. Your existing limits, shutdown switches and UPS delays stay as configured."
+    ]
+  },
+  {
+    "tag": "v0.1.0-preview.44",
+    "date": "2026-12-29",
+    "beta": true,
+    "lines": [
+      "A UPS can lose several minutes of estimated runtime in seconds under a heavy load. Build 44 gives you a second way to start shutdown and a clearer record of how much time your devices had."
+    ]
+  },
+  {
+    "tag": "v0.1.0-preview.43",
+    "date": "2026-12-28",
+    "beta": true,
+    "lines": [
+      "- **SSH setup** now takes five steps. The device guide opens above the login fields, so you can follow it as you go or collapse it if SSH is already working.",
+      "- **Protected devices** shows **Last seen** when a device blocks ping and the next SSH port check is waiting. The reachable count includes only devices with a current reply.",
+      "- **During an outage**, PowerAcorn waits until it sends a device’s shutdown request before trying that device’s SSH port as a fallback for ping. If power returns first, normal checks resume. Skipped checks don’t count as missed replies."
+    ]
+  },
+  {
+    "tag": "v0.1.0-preview.42",
+    "date": "2026-12-28",
+    "beta": true,
+    "lines": [
+      "This build makes it easier to recover a setup, move settings to a new server and see which UPS protects the server."
+    ]
+  }
+]
