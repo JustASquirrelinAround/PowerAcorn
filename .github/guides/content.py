@@ -35,6 +35,12 @@ def section(source, heading, manual, command):
     if len(split) != 2:
         raise ValueError(f'Expected one section named {heading} in {manual}')
     text = re.split(r'^#{2,4} ', split[1], 1, flags=re.M)[0].strip()
+    # Manuals keep the reference after the instructions. Only publish the steps.
+    text, marker, details = text.partition('<details>')
+    if marker and ('<details>' in details or details.count('</details>') != 1
+                   or not details.endswith('</details>')):
+        raise ValueError(f'Manual details must come last: {heading}')
+    text = text.strip()
     if not text:
         raise ValueError(f'Empty section: {heading}')
     blocks = []

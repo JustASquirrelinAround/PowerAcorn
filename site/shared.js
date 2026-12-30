@@ -30,6 +30,17 @@ for (const block of document.querySelectorAll('.command')) {
   const command = block.querySelector('code');
   const copy = block.querySelector('button');
   const message = block.parentElement.querySelector('.message');
+  // Fade only the edges that still have command text beyond them.
+  if (command.hasAttribute('tabindex')) {
+    const updateEdges = () => {
+      const distance = command.scrollWidth - command.clientWidth;
+      command.classList.toggle('overflowing', distance > 1);
+      command.classList.toggle('has-start', command.scrollLeft > 1);
+      command.classList.toggle('has-end', distance - command.scrollLeft > 1);
+    };
+    command.addEventListener('scroll', updateEdges, { passive: true });
+    new ResizeObserver(updateEdges).observe(command);
+  }
   copy.hidden = false;
   copy.onclick = async () => {
     try {

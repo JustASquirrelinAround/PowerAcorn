@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PowerAcorn security</title>
-  <meta name="description" content="Learn how PowerAcorn checks SSH host keys, encrypts passwords and protects shutdown settings. Find out what leaves your server and how to report a problem.">
+  <meta name="description" content="Learn how PowerAcorn identifies devices, encrypts passwords and protects shutdown settings. Find out what leaves your server and how to report a problem.">
   <link rel="canonical" href="https://poweracorn.justasquirrelinaround.com/security/">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:site_name" content="PowerAcorn">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://poweracorn.justasquirrelinaround.com/security/">
   <meta property="og:title" content="PowerAcorn security">
-  <meta property="og:description" content="Learn how PowerAcorn checks SSH host keys, encrypts passwords and protects shutdown settings. Find out what leaves your server and how to report a problem.">
+  <meta property="og:description" content="Learn how PowerAcorn identifies devices, encrypts passwords and protects shutdown settings. Find out what leaves your server and how to report a problem.">
   <meta property="og:image" content="https://poweracorn.justasquirrelinaround.com/site/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -125,38 +125,39 @@
       <div>
         <section id="access">
           <h2>Dashboard access</h2>
-          <p>Keep PowerAcorn on a trusted network. Don't forward the dashboard port through your router. Use the HTTPS address the installer prints. If the address looks unfamiliar or a new warning appears unexpectedly, check the server before signing in. To hide readings from people who aren't signed in, open <strong>Settings → Sharing and access → Monitor access</strong>.</p>
-          <p>If PowerAcorn reports that a device's SSH host key has changed, confirm the new fingerprint directly on the device before updating the saved connection.</p>
+          <p>Keep PowerAcorn on a trusted network. Don’t forward the dashboard port through your router. Open the HTTPS address the installer prints. If the address looks unfamiliar or a new warning appears, check the server before signing in.</p>
+          <p>To keep readings private, open <strong>Settings → Sharing and access → Monitor access</strong> and require sign-in.</p>
+          <p>If PowerAcorn warns that a device’s identity changed, check its fingerprint on the device before accepting the change. A fingerprint is the code that identifies the device when PowerAcorn connects over SSH.</p>
         </section>
         <section id="passwords">
           <h2>Passwords and shutdowns</h2>
           <ul>
-            <li><strong>Automatic shutdown requires an outage.</strong> PowerAcorn acts automatically only when fresh NUT readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts. A command that may have reached a device is never sent again during the same outage.</li>
-            <li><strong>Independent server protection.</strong> Once you've set up server protection, NUT can shut down the computer running PowerAcorn even if PowerAcorn itself stops working. Check whether it's on under <strong>Shutdown → This server</strong>.</li>
-            <li><strong>SSH host keys are checked.</strong> PowerAcorn shows the SSH fingerprint during setup and stores it when you save the device. If the key changes later, PowerAcorn blocks the connection before sending a password and explains why.</li>
-            <li><strong>Saved passwords are encrypted.</strong> Device and email passwords are encrypted with AES-256-GCM using keys created on your server. PowerAcorn never shows them again and keeps them out of logs, settings backups and previews. <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md#how-saved-passwords-are-encrypted">How saved passwords are encrypted</a> has the details.</li>
-            <li><strong>Settings need an administrator.</strong> Changing settings requires signing in. Turning on shutdown for a device asks for the administrator password again. So does changing an active device's address, login or command. The administrator password is stored as an Argon2id hash, and repeated sign-in attempts are limited. A Linux administrator can <a href="/troubleshooting/#password">reset a forgotten password</a> on the server. This signs out all browsers.</li>
-            <li><strong>Services are kept apart.</strong> The web, automation and mail services run as separate Linux accounts with systemd restrictions. The web service can't read the SSH key, and the browser can't run shell commands on the server.</li>
-            <li><strong>HTTPS from the start.</strong> PowerAcorn creates and renews its own certificate. The installer checks that the dashboard responds over HTTPS using that certificate. Your browser may still show a warning because it doesn’t know who issued the certificate.</li>
+            <li>PowerAcorn sends an automatic shutdown command only when fresh readings show the UPS is on battery and your shutdown limit has been reached. Restarting the server or losing a connection won’t trigger it.</li>
+            <li>PowerAcorn won’t repeat a shutdown command that may have reached a device during the same outage.</li>
+            <li>Once you turn on server protection, Network UPS Tools (NUT) can shut down the Linux server even if PowerAcorn stops. Check <strong>Shutdown → This server</strong> to see whether it’s on.</li>
+            <li>PowerAcorn remembers each device’s identity when you save it. If that identity changes, PowerAcorn stops before sending the password.</li>
+            <li>PowerAcorn encrypts device and email passwords on your server. It never displays them again or includes them in logs, settings exports or previews.</li>
+            <li>You need an administrator login to change settings. Confirm your password when you turn on automatic shutdown or change the address, login or command for a device with shutdown enabled.</li>
           </ul>
+          <p><a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md#how-saved-passwords-are-encrypted">How password encryption works</a></p>
         </section>
         <section id="connections">
           <h2>What leaves your server</h2>
-          <p>PowerAcorn doesn't collect analytics or telemetry. Once installed, PowerAcorn connects to these places:</p>
+          <p>The installed dashboard doesn’t collect analytics.</p>
           <ul>
-            <li><strong>GitHub,</strong> to check for updates and to download them. Automatic checks run once a day and send no installed version, UPS readings, settings or credentials. GitHub can see your server's public IP address. You can turn automatic checks off under <strong>Settings → About</strong> and still check by hand.</li>
-            <li><strong>Your email provider,</strong> when you check your email settings, send a test message or get an alert. The provider receives whatever that alert reports.</li>
-            <li><strong>Devices with automatic shutdown on,</strong> to check whether they respond to ping. If there’s no reply, PowerAcorn tries the saved SSH port and closes the connection without signing in. This may leave a connection entry in the device’s SSH log. These checks never trigger shutdown. Only signed-in users see device details. If you enable recovery emails, they may include device names.</li>
-            <li><strong>Your devices over SSH,</strong> to read the host fingerprint, verify a new login, check permissions and send shutdown commands.</li>
-            <li><strong>A remote NUT server,</strong> only if you set up optional remote monitoring.</li>
+            <li>Once a day, PowerAcorn asks GitHub whether an update is available. GitHub can see the server’s public IP address. PowerAcorn sends no version number, UPS readings, settings or passwords. Turn off daily checks in <strong>Settings → About</strong> if you prefer to check manually.</li>
+            <li>Your email provider receives test messages and the alerts you choose to send. Recovery emails may include device names.</li>
+            <li>PowerAcorn checks whether protected devices respond on your network. These checks can appear in device logs and never trigger shutdown.</li>
+            <li>PowerAcorn uses SSH to check the identity of a device, verify your login, check permissions and send shutdown commands.</li>
+            <li>PowerAcorn contacts another NUT server only if you set up remote monitoring.</li>
           </ul>
-          <p>The installed monitor loads without contacting GitHub. The public project website asks GitHub for release notes and uses Cloudflare Web Analytics to measure page visits and loading times. The installed dashboard has no analytics script.</p>
+          <p>You can open the installed monitor without contacting GitHub. The public project website asks GitHub for release notes and uses Cloudflare Web Analytics to measure visits and loading times.</p>
         </section>
         <section id="report">
           <h2>Report a security issue</h2>
-          <p>Report security problems privately through <strong>Security → Report a vulnerability</strong> on GitHub. Please keep the details out of public issues.</p>
-          <p>Include the version and short source ref shown below the sidebar or at the bottom of the monitor. You can also find the build under <strong>Settings → About</strong>.</p>
-          <p>Describe what happened, who could be affected and how to reproduce it with simulated data. Leave live equipment running. Remove credentials, addresses, UPS identifiers and device names from examples. Backups, shutdown exports, logs and screenshots can contain private information. Review the contents before sharing anything.</p>
+          <p>Use <strong>Security → Report a vulnerability</strong> on GitHub. Keep the details out of public issues.</p>
+          <p>Include your PowerAcorn version from <strong>Settings → About</strong>. If you see a code marked <strong>Ref</strong> below the version, include that too. It identifies the exact copy you’re running.</p>
+          <p>Describe what happened and who could be affected. Use simulated readings if you need to show how to reproduce the problem. Leave live equipment running. Remove passwords, addresses, device names and UPS identifiers from anything you share.</p>
           <p><a href="https://github.com/JustASquirrelinAround/PowerAcorn/security/advisories/new">Report privately on GitHub</a> · <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md">Full security policy</a></p>
         </section>
       </div>

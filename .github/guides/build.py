@@ -35,7 +35,7 @@ PAGES = {
     'shutdown-timing': (
         'Shutdown timing', 'When should each device shut down?',
         'Set UPS battery and runtime limits for a NAS and router. Check the low battery warning, CyberPower outlet delays and shutdown history in PowerAcorn.',
-        'If the router shuts down first, the command for your NAS may never arrive. Work backwards from the time the NAS needs to finish.'),
+        'Start with the settings PowerAcorn suggests. It uses the limits your UPS reports when they’re available.'),
     'power-recovery': (
         'Power recovery', 'Automatic power recovery',
         'Learn when PowerAcorn can ask NUT to cycle UPS power after an outage, how long it waits and what to check before enabling automatic power recovery.',
@@ -50,7 +50,7 @@ PAGES = {
         'Check the release notes on the dashboard, then run the update on your server while utility power is steady.'),
     'security': (
         'Security', 'PowerAcorn security',
-        'Learn how PowerAcorn checks SSH host keys, encrypts passwords and protects shutdown settings. Find out what leaves your server and how to report a problem.',
+        'Learn how PowerAcorn identifies devices, encrypts passwords and protects shutdown settings. Find out what leaves your server and how to report a problem.',
         'PowerAcorn is designed for a private network. Anyone who can reach your dashboard can see UPS readings unless you require a login.'),
     'releases': (
         'Releases', 'PowerAcorn release notes',
@@ -88,20 +88,48 @@ def command(text=None):
     markup = between('        <div class="command">', '        <p class="release"')
     markup = dedent(markup)
     if text:
-        markup, count = re.subn(r'<code[^>]*>.*?</code>', lambda _: f'<code tabindex="0">{escape(text)}</code>', markup)
+        markup, count = re.subn(r'<code[^>]*>.*?</code>', lambda _: f'<code>{escape(text)}</code>', markup)
         if count != 1:
             raise ValueError("The shared command box must contain one code element")
     return '<div>\n' + indent(markup, '  ') + '  <div role="status" class="message"></div>\n</div>'
 
 
-def screenshot(name):
+# Source-pixel rectangles (left, top, width, height). A phone focuses on
+# the relevant controls or columns. The link always opens the original PNG.
+SCREENS = {
+    'devices': ('device-shutdown', 'NAS connection test and preview controls',
+                (264, 296, 976, 170), (264, 296, 388, 170)),
+    'switch': ('device-shutdown', 'Automatic shutdown enabled for the NAS',
+               (264, 296, 976, 170), (650, 296, 590, 108)),
+    'checklist': ('setup-checklist', 'UPS connection and setup checklist',
+                  (262, 218, 980, 306), (262, 218, 408, 306)),
+    'timing': ('outage-timing', 'Shutdown results for a desktop, NAS and router',
+               (230, 224, 822, 406), (238, 358, 394, 266)),
+    'events': ('history-events', 'Power restored and low battery events',
+               (264, 322, 976, 224), (508, 322, 450, 224)),
+    'shutdowns': ('history-shutdowns', 'An unconfirmed shutdown and an accepted command',
+                  (264, 324, 976, 346), (636, 324, 430, 346)),
+}
+
+
+def screenshot(key):
+    name, alt, wide, narrow = SCREENS[key]
     path = f'screenshots/{name}.png'
-    alt = re.search(f'href="{re.escape(path)}" data-alt="([^"]+)"', HOME)[1]
     with (ROOT / path).open('rb') as png:
-        png.seek(16)  # The first eight bytes in the PNG header chunk.
+        png.seek(16)
         width, height = struct.unpack('>II', png.read(8))
+    style = [f'--source:{width}']
+    for prefix, rect in [('', wide), ('phone-', narrow)]:
+        x, y, w, h = rect
+        if min(x, y) < 0 or min(w, h) <= 0 or x + w > width or y + h > height:
+            raise ValueError(f'Check the guide crop for {name}')
+        style.extend(f'--{prefix}{prop}:{value}' for prop, value in zip('xywh', rect))
     return (f'<a class="guide-screen" href="/{path}">\n'
-            f'  <img src="/{path}" width="{width}" height="{height}" loading="lazy" alt="{alt}">\n</a>')
+            f'  <span class="screen-crop" style="{";".join(style)}">\n'
+            f'    <img src="/{path}" width="{width}" height="{height}" loading="lazy" alt="{escape(alt)}">\n'
+            '  </span>\n'
+            '  <span class="screen-link"><svg aria-hidden="true"><use href="#expand"/></svg>View full screenshot</span>\n'
+            '</a>')
 
 
 def guide_body(slug):
@@ -113,9 +141,7 @@ def guide_body(slug):
         install=command(),
         update=command('sudo poweracorn -up'),
         distros=dedent(between('        <table class="distros">', '        <p class="note">')).strip(),
-        timing=screenshot('outage-timing'), events=screenshot('history-events'),
-        shutdowns=screenshot('history-shutdowns'),
-        checklist=screenshot('setup-checklist'), devices=screenshot('device-shutdown'))
+        **{key: screenshot(key) for key in SCREENS})
     source = (HERE / f'{slug}.html').read_text()
     # Keep multiline blocks aligned with the rest of the fragment.
     for name, value in parts.items():

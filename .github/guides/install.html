@@ -1,11 +1,11 @@
 <section id="before-you-start">
   <h2>Pick a Linux computer</h2>
   <p>Pick a computer that stays on and gets its power from the UPS. Plug the USB data cable into that computer so it can read the battery level even when the network is down.</p>
-  <p>You’ll need 64-bit Linux (x86-64 or ARM64), systemd and a free HTTPS port (443). <a href="/compatibility/">Check your Linux distribution and UPS model</a>.</p>
+  <p>Use a 64-bit Linux system with systemd, the service manager that starts PowerAcorn. Check that no other website on the computer is using HTTPS port 443. <a href="/compatibility/">Check your Linux distribution and UPS model</a>.</p>
 </section>
 <section id="install">
   <h2>Run the installer</h2>
-  <p>Open a terminal on the Linux computer or connect to it over SSH. Use an account with sudo access. On DietPi, you can run this as root.</p>
+  <p>Open a terminal on the Linux computer or connect to it over SSH. Use an account that can install software with <code>sudo</code>. On DietPi, you can run this as root.</p>
   $install
   <p>The installer checks the download signature, installs Network UPS Tools (NUT) if needed and asks you to choose a password for the dashboard.</p>
   <p>It uses Bash, curl, OpenSSL, awk, tar and gzip. If you’d like to check the files yourself, see the <a href="$manual#verify-and-install">manual installation steps</a>.</p>
@@ -26,7 +26,7 @@
 </section>
 <section id="update">
   <h2>Update PowerAcorn</h2>
-  <p>Wait for steady utility power and current readings from every UPS. Download your settings under <strong>Settings → Backup and restore</strong> and save your NUT configuration separately. Enabled shutdown switches stay on.</p>
+  <p>Wait for steady utility power and current readings from every UPS. Download your settings under <strong>Settings → Backup and restore</strong> and save your Network UPS Tools settings separately. Enabled shutdown switches stay on.</p>
   <p>Run this on the PowerAcorn server. If you’re signed in as root, leave off <code>sudo</code>.</p>
   $update
   <p><a href="/updates/">See the backup and update steps</a> or <a href="/troubleshooting/">troubleshoot an installation</a>.</p>

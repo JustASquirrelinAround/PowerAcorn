@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,7 +112,7 @@
           <li aria-current="page">Shutdown timing</li>
         </ol>
         <h1>When should each device shut down?</h1>
-        <p>If the router shuts down first, the command for your NAS may never arrive. Work backwards from the time the NAS needs to finish.</p>
+        <p>Start with the settings PowerAcorn suggests. It uses the limits your UPS reports when they’re available.</p>
       </div>
     </div>
     <div class="wrap faq guide-copy">
@@ -125,29 +125,29 @@
       <div>
         <section id="order">
           <h2>Keep the network up</h2>
-          <p>If your NAS depends on a router or switch, select <strong>This device provides the network</strong> on the router or switch. Schedule it later than the NAS. If a single reading crosses both devices’ limits, PowerAcorn gives the other devices on that UPS a two-second head start. That alone may be too short for a slow SSH login.</p>
-          <p>For example, a NAS set to shut down at 15 minutes remaining gets a head start on a router set to 10 minutes. Check your own UPS limits before choosing those numbers.</p>
+          <p>If your NAS needs the router or switch to receive its shutdown command, shut the NAS down first. In the router’s or switch’s settings in PowerAcorn, select <strong>This device provides the network</strong> and choose a later shutdown time.</p>
+          <p>For example, you could start the NAS shutdown at 15 minutes remaining and the router at 10 minutes. A sudden increase in load can take the battery estimate past both limits at once. If that happens, start the NAS shutdown earlier.</p>
         </section>
         <section id="limits">
           <h2>How much time is left?</h2>
-          <p>If your NAS starts shutting down at 15 minutes remaining and the UPS reports low battery at 5 minutes, the apparent gap is 10 minutes. That assumes a steady load. A sudden increase in load can take the UPS past both limits in one reading. A separate low charge limit can also come first.</p>
-          <p>Time how long the device takes to turn off during a planned test. Allow for SSH login, the slowest device and a margin for changes in load. Start earlier if the estimate drops quickly.</p>
-          <p>Check <strong>UPS devices → Edit → Supported features → Shutdown timing</strong>. A charge warning can differ from the UPS’s low-battery limit. Runtime estimates can fall several minutes in seconds under heavy load. PowerAcorn suggests limits for new devices and keeps existing choices when you upgrade.</p>
-          <p>PowerAcorn compares the charge trigger with the higher of the UPS charge warning and low charge limit. A gap below 5 percentage points shows in red. A gap of 5 to under 10 points shows in amber. For example, if the higher value is 35%, a 40% trigger shows amber and 45% clears the charge warning. A runtime trigger less than five minutes above the low runtime can still show a separate warning.</p>
-          <p>If you see <strong>Review shutdown timing</strong> under a device, compare its threshold with the UPS settings shown there. PowerAcorn shows the suggested setting beside the device. Choose <strong>Edit</strong> to adjust the plan. For older entries, PowerAcorn shows the IP address it actually uses for SSH, even if you originally entered a host name for the list.</p>
+          <p>Open <strong>UPS devices → Edit → Supported features → Shutdown timing</strong> to see when your UPS reports low battery. If the NAS starts shutting down at 15 minutes remaining and the UPS reports low battery at 5 minutes, you have about 10 minutes at a steady load.</p>
+          <p>Time a planned shutdown and leave extra time for the slowest device. If the battery percentage drops faster than the time estimate, choose <strong>Add another shutdown condition</strong>. For example, use 60% charge or 15 minutes remaining. PowerAcorn acts when either limit is reached on battery.</p>
+          <p>If you see <strong>Review shutdown timing</strong>, compare the device’s setting with the UPS warning. Choose <strong>Edit</strong> to give the device more time.</p>
         </section>
         <section id="outlets">
           <h2>When the outlets turn off</h2>
-          <p>NUT shuts down this server independently. The UPS may then turn off its outlets. The delays shown are what the driver reports. Actual timing depends on the hardware. PowerAcorn leaves these settings alone. Give devices time to finish before the server shuts down. NUT’s forced shutdown signal (FSD) won’t trigger an SSH shutdown.</p>
-          <p>The time between an SSH request and the outlets switching off includes the time until low battery, any wait in NUT, the server’s own shutdown and any delay the UPS actually applies. Some CyberPower USB models round down to whole minutes. A reported 20 seconds can leave no extra time. Allow enough time for the remote device to finish before low battery.</p>
+          <p>Network UPS Tools (NUT) protects the Linux server separately. After the server shuts down, the UPS may switch off every battery-backed outlet.</p>
+          <p>Give the other devices enough time to finish before the UPS reports low battery. Some CyberPower models round the outlet delay down to whole minutes, so a displayed 20 seconds could mean no extra time.</p>
         </section>
         <section id="results">
           <h2>Did the shutdown finish?</h2>
-          <p>Open <strong>History → Outages → Shutdown timing</strong>. <strong>Send attempt</strong> shows when PowerAcorn tried to send the command. <strong>Result recorded</strong> shows when it learned the outcome. If readings were continuous and the UPS reported low battery, you can compare both times with that signal. Older records may have only a result.</p>
-          <p>Compare <strong>History → Shutdowns</strong> with <strong>Events</strong>. For new automatic attempts, the log shows when PowerAcorn first saw the condition, what the UPS reported and when it tried to send the command. A successful reply confirms the command returned successfully. Check the device itself to confirm it powered off.</p>
-          <p><strong>Readings</strong> saves extra samples every five seconds on battery and every 15 seconds for five minutes after power returns. If the server restarts, <strong>Outages</strong> can show when PowerAcorn saw utility power again. A gap in readings leaves the duration unknown.</p>
+          <p>Open <strong>History → Outages → Shutdown timing</strong>. Compare each <strong>Send attempt</strong> with the time the UPS reported low battery. <strong>Result recorded</strong> shows when PowerAcorn heard back.</p>
+          <p><strong>Accepted</strong> means the device reported that the command ran successfully. Check the device itself to confirm that it finished shutting down. If it lost power too soon, move its shutdown earlier.</p>
           <a class="guide-screen" href="/screenshots/outage-timing.png">
-            <img src="/screenshots/outage-timing.png" width="1280" height="900" loading="lazy" alt="Shutdown attempts lined up with the UPS low battery warning during an outage">
+            <span class="screen-crop" style="--source:1280;--x:230;--y:224;--w:822;--h:406;--phone-x:238;--phone-y:358;--phone-w:394;--phone-h:266">
+              <img src="/screenshots/outage-timing.png" width="1280" height="900" loading="lazy" alt="Shutdown results for a desktop, NAS and router">
+            </span>
+            <span class="screen-link"><svg aria-hidden="true"><use href="#expand"/></svg>View full screenshot</span>
           </a>
           <p><a href="/troubleshooting/#online">Check which devices came back online</a></p>
         </section>

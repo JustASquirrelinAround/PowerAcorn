@@ -1,42 +1,42 @@
 {
   "index.html": {
     "date": "2026-12-30",
-    "hash": "1e7c919c8c679d6637800bf7ff08d0242d832ea198be749c01370da670e3afc2"
+    "hash": "e5671ff8bd1bc55d0977471bfab2fdfb40ff2b27a8790a1e257ff03485fff8ee"
   },
   "install/index.html": {
     "date": "2026-12-30",
-    "hash": "9e0d287a16b634058bf747448c5a03ae6ad54d4d9d6eea8c5bb0210e66850366"
+    "hash": "0a6dfc86bc98142ba94945c73da3ee3e27b99b81075c8c71258abb06d37540b1"
   },
   "compatibility/index.html": {
     "date": "2026-12-30",
-    "hash": "4aeff450f650fe38f65d9b06ab8906c117da4aec76f3463eca100e3d6f5e1c8c"
+    "hash": "b1e80183d498daf770120baea26994036edf4b0e46a5cc64f00c76a2b98086f3"
   },
   "ssh/index.html": {
     "date": "2026-12-30",
-    "hash": "e639389433331bf38c32650649f22f880dbf0898855c2c56996919846861b0a3"
+    "hash": "ccf536f05a4a917a53370d00f8dff4061667f857948ae7a9d816585ec2b0383d"
   },
   "shutdown-timing/index.html": {
     "date": "2026-12-30",
-    "hash": "20c51ce578b7c3a667eb9ba678bf1bd24bc6eb16612dae81da6cd227ab9b11ec"
+    "hash": "3fd37fc7e693ccd9a2ba469075d94b44a1e6f1ce5b019917faffba5af70db42c"
   },
   "power-recovery/index.html": {
     "date": "2026-12-30",
-    "hash": "a017679a7e4719b19cde2b90f9bc77161896bf8ae41e3b2e6829381a19e71344"
+    "hash": "cb12a935e2e01c5addd44e22165df792b913d44195132a9161c5a347f8c00451"
   },
   "troubleshooting/index.html": {
     "date": "2026-12-30",
-    "hash": "2f0e7679d9554570be801671fadb6d70acf0b623da52923626ceb2b4ba5cd16a"
+    "hash": "d774c2ea19dde1e20665bdee9b0d1425c4e2bf5bbc4cc864507d37edb8f701d6"
   },
   "updates/index.html": {
     "date": "2026-12-30",
-    "hash": "2052c9db676c94bbd02be314115453e27a9831cfbdd23a2e61ca0e72dfdc1883"
+    "hash": "cd332372c49f24761b7a9d9bc8feeb43e206f7be33edf2ff93aba66091da3c40"
   },
   "security/index.html": {
     "date": "2026-12-30",
-    "hash": "127ff541c8b18873b1d3ecb78f57159d5e5eddd5311bf3086c06bd58e4e8bd61"
+    "hash": "a0d8f7b17ad83d42f2644be2cd0e037ae0fc294626b4e1d3017c5f46421d80fd"
   },
   "releases/index.html": {
     "date": "2026-12-30",
-    "hash": "076e7cb70776959039d2eea9de3f3c2d80e18ab60816160e453fcb9ecd68dce6"
+    "hash": "59accfa41109e6cba41fca09e576c5143bb8ae869e26eaaba7d35a78ac740f6c"
   }
 }

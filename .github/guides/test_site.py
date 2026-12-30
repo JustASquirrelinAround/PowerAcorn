@@ -8,8 +8,8 @@ import unittest
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
-from build import PAGES, ROOT, URL
-from content import inline
+from build import PAGES, ROOT, SCREENS, URL
+from content import inline, section
 from releases import select
 
 
@@ -74,6 +74,28 @@ class Site(unittest.TestCase):
         self.assertEqual(commands('install'), [install, 'sudo poweracorn -up'])
         self.assertEqual(commands('updates'), ['sudo poweracorn -up'])
         self.assertEqual(commands('troubleshooting'), ['sudo poweracorn reset-password'])
+
+    def test_manual_reference(self):
+        source = '## Setup\nSave your work.\n\n<details>Reference</details>'
+        self.assertEqual(section(source, 'Setup', 'manual', None), '<p>Save your work.</p>')
+        for invalid in [source + '\nMore steps', source + '<details>Extra</details>',
+                        source.removesuffix('</details>'), '## Setup\n<details>Only details</details>']:
+            with self.assertRaises(ValueError):
+                section(invalid, 'Setup', 'manual', None)
+        for slug in PAGES:
+            self.assertNotIn('Technical details', self.pages[slug])
+        self.assertIn('Words used here', self.pages['ssh'])
+
+    def test_screenshot_themes(self):
+        # Desktop and phone crops use the same pixel coordinates in both themes.
+        for name, *_ in SCREENS.values():
+            with self.subTest(image=name):
+                def dimensions(suffix):
+                    with (ROOT / 'screenshots' / f'{name}{suffix}.png').open('rb') as png:
+                        self.assertEqual(png.read(8), b'\x89PNG\r\n\x1a\n')
+                        png.seek(16)
+                        return png.read(8)
+                self.assertEqual(dimensions(''), dimensions('-dark'))
 
     def test_static_notes(self):
         for slug in ['', 'releases']:

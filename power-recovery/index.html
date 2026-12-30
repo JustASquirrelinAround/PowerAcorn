@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -117,33 +117,40 @@
     </div>
     <div class="wrap faq guide-copy">
       <ol class="contents" aria-label="On this page">
-        <li><a href="#outlets">Will the outlets cycle?</a></li>
-        <li><a href="#setup">Set the two waits</a></li>
+        <li><a href="#outlets">Will my equipment turn back on?</a></li>
+        <li><a href="#setup">When will recovery start?</a></li>
         <li><a href="#checks">What can stop recovery?</a></li>
       </ol>
       <div>
         <section id="outlets">
-          <h2>Will the outlets cycle?</h2>
+          <h2>Will my equipment turn back on?</h2>
           <p>If power comes back after your NAS shuts down but before the UPS cuts power, the NAS may stay off. Its automatic startup setting needs a real interruption at the outlet.</p>
-          <p><strong>Automatic power recovery is off by default.</strong> It can shut down the PowerAcorn server and interrupt power to everything on the UPS. Leave it off unless you’ve verified that the UPS cycles its output even when utility power is already back, the server starts again and every connected device can safely lose power.</p>
+          <p><strong>Automatic power recovery is off by default.</strong> It can shut down the PowerAcorn server and interrupt power to everything on the UPS. Leave it off unless you’ve verified that the UPS switches its outlets off and back on even when utility power is already back, the server starts again and every connected device can safely lose power.</p>
           <p>Check the startup setting on each device, often called <strong>Turn on when power returns</strong>. If you can switch everything back on by hand, you can leave recovery off.</p>
         </section>
         <section id="setup">
-          <h2>Set the two waits</h2>
-          <ol>
-            <li>Open <strong>Shutdown → This server</strong>. The switch appears when PowerAcorn detects a single managed USB UPS with active native protection and NUT reports support for <code>shutdown.return</code>. That command alone can’t guarantee a restart.</li>
-            <li>On utility power, turn on <strong>Automatic power recovery</strong>. Choose how long to wait after power returns. Under <strong>Advanced timing</strong>, allow enough time for the slowest device to shut down. Confirm the equipment checks and enter your administrator password.</li>
-            <li>Both waits default to five minutes and can be set from 1 to 60 minutes. They overlap. If the last device accepts its shutdown command at 7:00 and utility power returns at 7:02, the earliest request with the defaults is 7:07. A reading gap or another outage restarts the wait for stable power.</li>
-            <li>Check <strong>UPS monitor</strong> for the scheduled time. Turn the switch off to cancel before PowerAcorn hands the request to NUT. Native low-battery shutdown always takes priority.</li>
-          </ol>
+          <h2>When will recovery start?</h2>
+          <p>If you don’t see the switch, check that this server monitors one USB UPS, server protection is on and the UPS supports switching power off and back on.</p>
+          <p>Open <strong>Shutdown → This server</strong> while the power is on. Select the <strong>Automatic power recovery</strong> switch to set the two timers.</p>
+          <ul>
+            <li><strong>Wait after utility power returns</strong> starts when the power comes back. If it goes out again, this timer starts over.</li>
+            <li><strong>Time for devices to shut down</strong> starts when the last device accepts its shutdown command. You’ll find it under <strong>Advanced timing</strong>. Allow enough time for your slowest device.</li>
+          </ul>
+          <p>Each timer is set to five minutes by default. They can run at the same time. PowerAcorn waits until both have finished.</p>
+          <p>For example, the last device accepts its command at 7:00 and power returns at 7:02. The device timer ends at 7:05 and the power timer ends at 7:07. The earliest PowerAcorn can ask Network UPS Tools (NUT) to start recovery is <strong>7:07</strong>.</p>
+          <p>Confirm the equipment checks, enter your administrator password and select <strong>Turn on recovery</strong>. You can cancel from <strong>Shutdown → This server</strong> until PowerAcorn sends the request to NUT.</p>
         </section>
         <section id="checks">
           <h2>What can stop recovery?</h2>
-          <p>Every enabled SSH device on this UPS must accept its automatic shutdown command. An accepted command doesn’t prove the device finished shutting down. If a device misses its trigger or the result is uncertain, check the devices locally. <strong>Test shutdown</strong> never starts recovery.</p>
-          <p>PowerAcorn asks NUT once. Check <strong>History → Events</strong> for the result. Under <strong>Alerts → Email rules</strong>, select <strong>Power recovery scheduled</strong> and <strong>Power recovery needs attention</strong> for email. If the router is off, email may not get through. See <a href="https://github.com/JustASquirrelinAround/PowerAcorn-Dev/blob/build-46/docs/NATIVE-PROTECTION.md#automatic-power-recovery">how recovery works</a>.</p>
+          <p>Every device set to shut down over SSH on this UPS must accept its automatic shutdown command. If a device missed its limit or the result is uncertain, check it in person. A successful reply alone can’t tell you whether the device finished shutting down.</p>
+          <p><strong>Test shutdown</strong> never starts recovery. If the battery runs low, NUT can still shut down this server immediately.</p>
+          <p>Look in <strong>History → Events</strong> for the result. To get email updates, open <strong>Alerts → Email rules</strong> and select <strong>Power recovery scheduled</strong> and <strong>Power recovery needs attention</strong>. If your router is off, the email may never reach you.</p>
           <p><a href="/shutdown-timing/#results">Check the sequence of events after an outage</a></p>
           <a class="guide-screen" href="/screenshots/history-events.png">
-            <img src="/screenshots/history-events.png" width="1280" height="920" loading="lazy" alt="History of power changes and device shutdowns across two outages">
+            <span class="screen-crop" style="--source:1280;--x:264;--y:322;--w:976;--h:224;--phone-x:508;--phone-y:322;--phone-w:450;--phone-h:224">
+              <img src="/screenshots/history-events.png" width="1280" height="920" loading="lazy" alt="Power restored and low battery events">
+            </span>
+            <span class="screen-link"><svg aria-hidden="true"><use href="#expand"/></svg>View full screenshot</span>
           </a>
         </section>
       </div>

@@ -21,8 +21,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="site/favicon.png">
   <link rel="preload" href="site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site/style.css?v=33">
-  <script src="site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=34">
+  <script src="site/shared.js?v=4" defer></script>
   <script src="site/page.js?v=18" defer></script>
   <script src="site/releases.js?v=3" defer></script>
   <script type="application/ld+json" id="project">
@@ -292,11 +292,11 @@
         <a href="/security/">How PowerAcorn protects your devices</a>
       </div>
       <ul class="points">
-        <li><h3>Automatic SSH shutdown requires an outage</h3><p>PowerAcorn sends a device its shutdown command automatically only when fresh readings show the UPS is on battery and your threshold is met. A restart, missing readings or a lost connection never counts.</p></li>
-        <li><h3>SSH keys are checked</h3><p>PowerAcorn checks the fingerprint during setup and stores it when you save the device. If the key changes, it stops before sending a password.</p></li>
-        <li><h3>Saved passwords stay encrypted</h3><p>Device and email passwords are encrypted with AES-256-GCM, using a random key created on your server. They’re never shown again or written to logs.</p></li>
-        <li><h3>No analytics</h3><p>A daily update check asks GitHub for the latest release and sends nothing about your setup. You can turn it off.</p></li>
-        <li><h3>Signed releases</h3><p>The installer and updater check each release’s signature before installing it.</p></li>
+        <li>Automatic shutdown requires fresh readings showing that the UPS is on battery and has reached your limit. A restart or a lost connection won’t trigger it.</li>
+        <li>PowerAcorn checks each device’s identity before sending its password. If the identity changes, the connection stops.</li>
+        <li>PowerAcorn encrypts device and email passwords on your server. It never shows them again or writes them to logs.</li>
+        <li>The installed dashboard has no analytics. You can turn off daily update checks under <strong>Settings → About</strong>.</li>
+        <li>The installer and updater check each release’s signature before installing it.</li>
       </ul>
     </section>
 
@@ -410,11 +410,8 @@
         </details>
         <details>
           <summary>When will my NAS or router shut down?</summary>
-          <p>Automatic shutdown starts off for each device. Under <strong>Shutdown → Other devices</strong>, select <strong>Add device</strong>. SSH is selected by default. Choose a guide for a Synology NAS, UniFi device or Linux computer, or follow the <a href="/ssh/#windows">Windows and macOS setup guides</a>.</p>
-          <p>Enter the device password twice. Use <strong>Show passwords</strong> to check what you typed. If the entries differ, you’ll see a warning in red. Select <strong>Next</strong> when you see <strong>Passwords match</strong>. <strong>Verify SSH login</strong> signs in and disconnects without running any commands. Once the login works, review the command and choose a battery percentage, remaining runtime, time on battery or the UPS low battery signal.</p>
-          <p>On the last step, PowerAcorn checks shutdown permission without running the command. New Windows setups force apps to close, so unsaved work can be lost. After saving, use <strong>Test connection</strong> to check again. <strong>Preview</strong> shows the plan. Turn on the switch and confirm your administrator password to enable it.</p>
-          <p>PowerAcorn sends the command automatically only when fresh readings show the UPS is on battery and your threshold is met. If your NAS depends on the router, schedule the router last and mark it as providing the network.</p>
-          <p>To try a real shutdown while utility power is on, choose <strong>Test shutdown…</strong> and confirm your administrator password. This sends the saved command once, even with automatic shutdown off. Make sure you can turn the device back on, especially if it provides your network connection.</p>
+          <p>You choose a battery level, remaining runtime, time on battery or the UPS low battery signal. PowerAcorn sends the command when the UPS is on battery and reaches your limit. Schedule the router last so the NAS can still receive its command.</p>
+          <p>Automatic shutdown is off by default. <a href="/ssh/">Set up SSH</a>, then use <strong>Preview</strong> to <a href="/shutdown-timing/">check the timing</a>. <strong>Test connection</strong> leaves the device running. <strong>Test shutdown</strong> can turn it off immediately.</p>
         </details>
         <details>
           <summary>What happens when power returns?</summary>
@@ -428,9 +425,8 @@
         </details>
         <details>
           <summary>How are my device passwords stored?</summary>
-          <p>PowerAcorn encrypts saved SSH and email passwords with AES-256-GCM. The 256-bit key is created at random on your server during installation and never leaves it. Each password gets its own random nonce and is tied to its device entry, so it can’t be moved to another one. SSH and email passwords use separate keys.</p>
-          <p>After you save a password, it’s never shown again and stays out of logs, settings backups and previews. Only root and the automation service can read the key. The web service can’t.</p>
-          <p>Someone with root access to the server, or a copy of its disk, could decrypt them. Use full-disk encryption if that’s a concern. <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/SECURITY.md#how-saved-passwords-are-encrypted">Read the full details</a>.</p>
+          <p>PowerAcorn encrypts SSH and email passwords on your Linux server. It keeps them out of logs, previews and settings exports. Someone with full administrator access to the server or a copy of its disk could still decrypt them.</p>
+          <p><a href="/security/#passwords">How PowerAcorn protects your passwords</a></p>
         </details>
         <details>
           <summary>Is PowerAcorn free to use?</summary>

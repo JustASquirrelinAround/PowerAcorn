@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -126,14 +126,13 @@
       <div>
         <section id="version">
           <h2>Check for updates</h2>
-          <p>PowerAcorn checks GitHub once a day. When a newer version is available, sign in and select <strong>Update available</strong> below the version number to read the release notes and copy the command. On a phone, scroll to the bottom of the page. Under <strong>Settings → About</strong> you can turn daily checks off or select <strong>Check for updates</strong> at any time. Nothing installs automatically.</p>
-          <p>Starting with Build 41, <strong>Include beta versions</strong> controls daily checks, manual checks and <code>poweracorn -up</code> for everyone on this server. It starts on during the beta. Turn it off to wait for a stable release. PowerAcorn keeps your current version until a newer eligible release is available.</p>
-          <p>When you upgrade to 1.0.0 or a later stable version for the first time, beta updates turn off. To keep testing early releases, turn <strong>Include beta versions</strong> back on in <strong>Settings → About</strong>. Later updates keep that choice. You can leave daily checks off and still check manually.</p>
+          <p>PowerAcorn checks GitHub once a day. Nothing installs automatically. Select <strong>Update available</strong> below the version number to see what changed. You can also open <strong>Settings → About → Check for updates</strong>.</p>
+          <p>To wait for a stable release, turn off <strong>Include beta versions</strong> under <strong>Settings → About</strong>. PowerAcorn turns this setting off the first time you install a stable update. You can turn it back on at any time.</p>
           <p><a href="/releases/">Read the release notes</a></p>
         </section>
         <section id="backup">
           <h2>Back up your settings</h2>
-          <p>Wait for stable utility power. Download a backup in <strong>Settings → Backup and restore</strong> and save the NUT configuration separately. Finish any interrupted UPS setup before upgrading.</p>
+          <p>Wait for stable utility power. Download a backup in <strong>Settings → Backup and restore</strong> and back up your Network UPS Tools (NUT) settings separately. Finish any interrupted UPS setup before upgrading.</p>
           <p><strong>Enabled shutdown switches stay on during upgrades.</strong> To prevent automatic shutdowns during testing, turn those switches off under <strong>Shutdown → Other devices</strong> first.</p>
           <p>The settings file includes UPS names, battery service dates, linked devices and shutdown thresholds. It leaves out passwords, API tokens, email server settings and event history. Keep it private. It can identify equipment on your network.</p>
         </section>
@@ -142,12 +141,12 @@
           <p>Run this on the PowerAcorn server while utility power is stable.</p>
           <div>
             <div class="command">
-              <code tabindex="0">sudo poweracorn -up</code>
+              <code>sudo poweracorn -up</code>
               <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
             </div>
             <div role="status" class="message"></div>
           </div>
-          <p>If you're signed in as root, run <code>poweracorn -up</code>. The updater pauses if any UPS is on battery or it can't confirm fresh online readings for every UPS. Check the monitor and try again when power and readings are back.</p>
+          <p>If you’re signed in as root, run <code>poweracorn -up</code>. The updater pauses if any UPS is on battery or it can’t confirm fresh online readings for every UPS. Check the monitor and try again when power and readings are back.</p>
         </section>
         <section id="restore">
           <h2>Restore a backup</h2>
@@ -160,7 +159,7 @@
         </section>
         <section id="archive">
           <h2>What the updater saves</h2>
-          <p>Before replacing the program, the updater saves a root-only copy of PowerAcorn configuration and credentials to <code>/var/backups/poweracorn-config.tar</code>. Each update replaces that copy. Keep it private. It excludes NUT configuration and the live databases, so keep separate backups. PowerAcorn services restart briefly. Native NUT protection stays running.</p>
+          <p>The updater saves a private copy of PowerAcorn’s settings and sign-in details on the server. Each update replaces that copy, so keep your own backup. Server protection keeps running while PowerAcorn restarts.</p>
           <p>After the update, check the version under <strong>Settings → About</strong>, then confirm readings, server protection and device switches.</p>
           <p><a href="/troubleshooting/">Get help if the update stopped</a></p>
         </section>

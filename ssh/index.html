@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -128,60 +128,80 @@
       <div>
         <section id="setup">
           <h2>Add a device</h2>
-          <p>Give the device a stable address on your network. You can usually reserve its address in your router’s settings. Keep the device awake while it needs to receive shutdown requests. For help enabling SSH, see <a href="#synology">Synology</a>, <a href="#unifi">UniFi</a>, <a href="#linux">Linux</a>, <a href="#windows">Windows</a> or <a href="#mac">Mac</a>.</p>
+          <details class="glossary">
+            <summary>Words used here</summary>
+            <dl>
+              <dt>UPS</dt><dd>An uninterruptible power supply. Its battery keeps equipment running when the power goes out.</dd>
+              <dt>NUT</dt><dd>Network UPS Tools, the software that reads your UPS and can shut down the Linux server.</dd>
+              <dt>SSH</dt><dd>Secure Shell, the encrypted connection PowerAcorn uses to sign in to another device and send the shutdown command.</dd>
+              <dt>Fingerprint</dt><dd>A short code that identifies a device’s SSH key. If it changes, check that you’re still connecting to the right device.</dd>
+              <dt>sudo</dt><dd>A way to run a command with administrator permissions. Some devices ask for your login password again.</dd>
+            </dl>
+          </details>
+          <p>If the device goes to sleep, it may miss a shutdown request. Turn off automatic sleep if you need it to respond during an outage.</p>
           <ol>
-            <li>Open <strong>Shutdown → Other devices → Add device</strong>. Name the device, enter its private IP address (IPv4 or IPv6) and select the UPS it’s plugged into. You can find the IP address in the device’s network settings or your router’s list of connected devices. Leave <strong>SSH</strong> selected and choose a <strong>Device guide</strong> for your model or operating system.</li>
-            <li><strong>SSH connection</strong> opens the guide above the login fields. Follow it to turn on SSH on the device, or collapse it if you’re ready to sign in. Keep SSH on your private network. Choose an account that can shut down the device.<p>Check the address shown and the SSH port. Choose <strong>Back</strong> to change the address. Enter the device username and type its password twice. Both entries must match, including spaces. Select <strong>Show passwords</strong> to check what you typed. If you see <strong>Passwords don’t match</strong> in red, correct either entry. <strong>Next</strong> stays disabled until both entries match. PowerAcorn hides them again when you leave this step.</p></li>
-            <li>Select <strong>Next</strong> to start <strong>Verify SSH login</strong>. PowerAcorn checks the host key, signs in once and disconnects without running commands. If the login fails, select <strong>Back</strong> to correct the details or <strong>Try again</strong> after a connection problem.</li>
-            <li>Under <strong>Shutdown command and timing</strong>, check the command and choose when it should run. Choose <strong>Add another shutdown condition</strong> to use a second limit. For example, a NAS could shut down at 60% charge or 15 minutes of runtime remaining, whichever comes first while on battery. On Synology and macOS, leave <strong>Use the saved SSH password for sudo</strong> selected if sudo asks for your login password.</li>
-            <li>In <strong>Review and save</strong>, check the destination, command and timing. PowerAcorn signs in again to check permission without running the shutdown command. If it can’t confirm permission, go back to check the command or save with shutdown off. Select <strong>Save device</strong> to store the fingerprint and encrypted password. Automatic shutdown starts off.</li>
+            <li>In <strong>Shutdown → Other devices</strong>, choose <strong>Add device</strong>. Enter a name and the device’s IP address. You can find it in your router’s list of connected devices.</li>
+            <li>Pick the UPS the device plugs into. Leave <strong>SSH</strong> selected and choose your device guide.</li>
+            <li>At <strong>SSH connection</strong>, follow the guide to turn on SSH. Use the steps for <a href="#synology">Synology</a>, <a href="#unifi">UniFi</a>, <a href="#linux">Linux</a>, <a href="#windows">Windows</a> or <a href="#mac">Mac</a>.</li>
+            <li>Check the port number. Enter the device username and its password twice. Select <strong>Next</strong> to check the login.</li>
+            <li>Review the shutdown command and choose when it should run. On the last screen, check the device and choose <strong>Save device</strong>. PowerAcorn checks permission without turning anything off.</li>
+            <li>Select <strong>Preview</strong> to check your plan. When you’re ready, turn on <strong>Automatic shutdown</strong> and confirm your PowerAcorn administrator password.</li>
           </ol>
-          <p>Use <strong>Test connection</strong> to repeat that check after saving. <strong>Preview</strong> shows what would happen during an outage. Turn on <strong>Automatic shutdown</strong> when you’re ready. You can edit the timing later without entering the device password again.</p>
+          <p>You can use <strong>Test connection</strong> at any time to check the login and permissions without shutting down the device.</p>
           <a class="guide-screen" href="/screenshots/device-shutdown.png">
-            <img src="/screenshots/device-shutdown.png" width="1280" height="1200" loading="lazy" alt="Automatic SSH shutdown settings for a NAS, router and desktop on the same UPS">
+            <span class="screen-crop" style="--source:1280;--x:264;--y:296;--w:976;--h:170;--phone-x:264;--phone-y:296;--phone-w:388;--phone-h:170">
+              <img src="/screenshots/device-shutdown.png" width="1280" height="1200" loading="lazy" alt="NAS connection test and preview controls">
+            </span>
+            <span class="screen-link"><svg aria-hidden="true"><use href="#expand"/></svg>View full screenshot</span>
           </a>
         </section>
         <section id="synology">
           <h2>Synology NAS</h2>
           <ol>
-            <li>Sign in to DSM. Open <strong>Control Panel → Terminal &amp; SNMP → Terminal</strong>.</li>
-            <li>Select <strong>Enable SSH service</strong>, note the port and choose <strong>Apply</strong>.</li>
-            <li>In PowerAcorn, select <strong>Synology NAS · DSM</strong>. Enter the port and the login for a DSM account in the administrators group.</li>
+            <li>Sign in to DSM and open <strong>Control Panel → Terminal &amp; SNMP → Terminal</strong>.</li>
+            <li>Select <strong>Enable SSH service</strong>, note the port number and choose <strong>Apply</strong>.</li>
+            <li>In PowerAcorn, choose <strong>Synology NAS · DSM</strong>. Enter the port and a DSM administrator’s login.</li>
+            <li>Leave <strong>Use the saved SSH password for sudo</strong> on if the NAS asks for that password to shut down.</li>
           </ol>
-          <p>Check that your DSM version supports <code>synopoweroff</code>. The preset is <code>sudo -S /usr/syno/sbin/synopoweroff</code>. Leave <strong>Use the saved SSH password for sudo</strong> on if the NAS asks for the same password to shut down.</p>
         </section>
         <section id="unifi">
           <h2>UniFi OS console</h2>
           <ol>
             <li>Sign in to UniFi OS on the console, such as a Dream Machine. Turn on SSH in the console settings. The Network app has separate SSH settings for switches and access points.</li>
-            <li>Set a console SSH password. In PowerAcorn, choose <strong>Ubiquiti UniFi OS console</strong> and enter <code>root</code> with that password. Your UniFi cloud login won’t work here.</li>
-            <li>Check that your version of UniFi OS supports <code>/sbin/poweroff</code>. If this console is your router, select <strong>This device provides the network</strong> and schedule it to shut down last.</li>
+            <li>Set a console SSH password. In PowerAcorn, choose <strong>Ubiquiti UniFi OS console</strong>. Use <code>root</code> and the console SSH password. Your UniFi cloud login won’t work here.</li>
+            <li>If the console is your router, select <strong>This device provides the network</strong>. Schedule it to shut down last.</li>
           </ol>
         </section>
         <section id="linux">
           <h2>Linux computer</h2>
           <ol>
-            <li>Turn on <strong>Secure Shell (SSH)</strong> or <strong>Remote Login</strong>. If there’s no switch, install and start OpenSSH Server using your distribution’s instructions.</li>
-            <li>Choose <strong>Linux</strong> in PowerAcorn and use an account with permission to shut down the computer.</li>
-            <li>On a systemd computer, check that <code>systemctl</code> is in <code>/usr/bin</code>. The preset <code>sudo -n /usr/bin/systemctl poweroff</code> requires permission to run that command without a password. If sudo needs your login password, choose <strong>Use the saved SSH password for sudo</strong>. Check the alternative shutdown command if your system uses <code>/usr/sbin/shutdown</code>.</li>
+            <li>Turn on <strong>Secure Shell (SSH)</strong> or <strong>Remote Login</strong> on the computer. If there’s no switch, install and start OpenSSH Server using your Linux distribution’s instructions.</li>
+            <li>In PowerAcorn, choose <strong>Linux</strong>. Enter the login for an account that can shut down the computer.</li>
+            <li>If the computer asks for your login password when you run administrator commands, select <strong>Use the saved SSH password for sudo</strong>. Then use <strong>Test connection</strong> to check permissions.</li>
           </ol>
         </section>
         <section id="windows">
           <h2>Windows 10 or 11</h2>
-          <p>Select <strong>Windows · OpenSSH</strong>. Search Settings for <strong>Optional features</strong> and install <strong>OpenSSH Server</strong>. In Services, set <strong>OpenSSH SSH Server</strong> to Automatic and start it. Allow inbound SSH in Windows Defender Firewall on your private network only.</p>
-          <p>Use a local account with the <strong>Shut down the system</strong> right. Enter its account name and password. A Windows Hello PIN won’t work.</p>
-          <p>New setups use <code>shutdown.exe /s /f /t 0</code>. Windows starts shutdown immediately and forces applications to close. <strong>Unsaved work can be lost.</strong> This keeps an unattended PC from waiting for someone to respond to a prompt as the battery runs down. Clear <strong>Force apps to close</strong> if you prefer to let applications delay shutdown. Existing commands stay as saved. To update an older Windows preset, open <strong>Edit → Shutdown command and timing</strong> and select <strong>Force apps to close</strong>.</p>
+          <ol>
+            <li>Search Windows Settings for <strong>Optional features</strong> and install <strong>OpenSSH Server</strong>.</li>
+            <li>Open <strong>Services</strong>. Set <strong>OpenSSH SSH Server</strong> to <strong>Automatic</strong> and start it. Allow SSH through Windows Defender Firewall on your private network only.</li>
+            <li>In PowerAcorn, select <strong>Windows · OpenSSH</strong>. Enter a local account name and password. A Windows Hello PIN won’t work. The account needs permission to shut down Windows.</li>
+            <li>Decide whether to leave <strong>Force apps to close</strong> on. With the default setting, <strong>unsaved work can be lost</strong>. If you turn it off, an app with unsaved work could prevent shutdown.</li>
+          </ol>
         </section>
         <section id="mac">
           <h2>Mac</h2>
-          <p>Turn on <strong>System Settings → General → Sharing → Remote Login</strong>. Allow the account you plan to use. Enter its short name and login password.</p>
-          <p>The preset uses <code>sudo -S /sbin/shutdown -h now</code>. Leave <strong>Use the saved SSH password for sudo</strong> checked if sudo asks for that password. The account needs permission to run the command.</p>
+          <ol>
+            <li>Open <strong>System Settings → General → Sharing → Remote Login</strong> and turn it on.</li>
+            <li>Allow access for an account that can shut down the Mac.</li>
+            <li>In PowerAcorn, choose the Mac guide. Enter the account’s short name and login password. Leave <strong>Use the saved SSH password for sudo</strong> on if the Mac asks for that password to shut down.</li>
+          </ol>
         </section>
         <section id="test">
           <h2>Test a shutdown</h2>
           <p><strong>This can turn the device off immediately.</strong> Save your work and make sure you can power it back on. If you test a router or switch, you may lose access to PowerAcorn and other devices. Be on site for that test.</p>
           <ol>
-            <li>Wait for the local UPS to be on utility power with current readings. Voltage correction (BOOST or TRIM) and battery warnings block a test. Charging is fine. Under <strong>Shutdown → Other devices</strong>, choose <strong>Test shutdown…</strong> on the device you want to turn off. You can leave <strong>Automatic shutdown</strong> off.</li>
+            <li>Wait until the UPS shows fresh readings, steady utility power and no battery warnings. It can still be charging. Under <strong>Shutdown → Other devices</strong>, choose <strong>Test shutdown…</strong> on the device you want to turn off. You can leave <strong>Automatic shutdown</strong> off.</li>
             <li>Check the SSH account, address, port and command. Enter your PowerAcorn administrator password and select <strong>Shut down now</strong>.</li>
             <li>Check the device itself. <strong>Shutdown command accepted</strong> means SSH reported success. If the connection drops, the device may already be shutting down. Check it before requesting another test.</li>
           </ol>

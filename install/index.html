@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -127,11 +127,11 @@
         <section id="before-you-start">
           <h2>Pick a Linux computer</h2>
           <p>Pick a computer that stays on and gets its power from the UPS. Plug the USB data cable into that computer so it can read the battery level even when the network is down.</p>
-          <p>You’ll need 64-bit Linux (x86-64 or ARM64), systemd and a free HTTPS port (443). <a href="/compatibility/">Check your Linux distribution and UPS model</a>.</p>
+          <p>Use a 64-bit Linux system with systemd, the service manager that starts PowerAcorn. Check that no other website on the computer is using HTTPS port 443. <a href="/compatibility/">Check your Linux distribution and UPS model</a>.</p>
         </section>
         <section id="install">
           <h2>Run the installer</h2>
-          <p>Open a terminal on the Linux computer or connect to it over SSH. Use an account with sudo access. On DietPi, you can run this as root.</p>
+          <p>Open a terminal on the Linux computer or connect to it over SSH. Use an account that can install software with <code>sudo</code>. On DietPi, you can run this as root.</p>
           <div>
             <div class="command">
               <code tabindex="0">curl -qfsS https://raw.githubusercontent.com/JustASquirrelinAround/PowerAcorn/main/install.sh | bash</code>
@@ -148,7 +148,10 @@
           <p>Open <strong>UPS devices → Add a UPS</strong>. Select your USB device, give it a name and check the driver. If NUT already sees your UPS, choose <strong>Remember these UPS devices</strong>.</p>
           <p>Open <strong>UPS monitor</strong> and check that the charge and power source match the UPS. The setup checklist keeps track of what’s left.</p>
           <a class="guide-screen" href="/screenshots/setup-checklist.png">
-            <img src="/screenshots/setup-checklist.png" width="1280" height="587" loading="lazy" alt="PowerAcorn setup checklist with completed tasks and remaining steps">
+            <span class="screen-crop" style="--source:1280;--x:262;--y:218;--w:980;--h:306;--phone-x:262;--phone-y:218;--phone-w:408;--phone-h:306">
+              <img src="/screenshots/setup-checklist.png" width="1280" height="587" loading="lazy" alt="UPS connection and setup checklist">
+            </span>
+            <span class="screen-link"><svg aria-hidden="true"><use href="#expand"/></svg>View full screenshot</span>
           </a>
         </section>
         <section id="shutdown">
@@ -160,11 +163,11 @@
         </section>
         <section id="update">
           <h2>Update PowerAcorn</h2>
-          <p>Wait for steady utility power and current readings from every UPS. Download your settings under <strong>Settings → Backup and restore</strong> and save your NUT configuration separately. Enabled shutdown switches stay on.</p>
+          <p>Wait for steady utility power and current readings from every UPS. Download your settings under <strong>Settings → Backup and restore</strong> and save your Network UPS Tools settings separately. Enabled shutdown switches stay on.</p>
           <p>Run this on the PowerAcorn server. If you’re signed in as root, leave off <code>sudo</code>.</p>
           <div>
             <div class="command">
-              <code tabindex="0">sudo poweracorn -up</code>
+              <code>sudo poweracorn -up</code>
               <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
             </div>
             <div role="status" class="message"></div>

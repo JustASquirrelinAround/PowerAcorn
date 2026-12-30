@@ -22,8 +22,8 @@
   <script>try { const theme = localStorage.getItem('poweracorn.site.theme'); if (theme) document.documentElement.dataset.theme = theme } catch {}</script>
   <link rel="icon" href="/site/favicon.png">
   <link rel="preload" href="/site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/style.css?v=33">
-  <script src="/site/shared.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site/style.css?v=34">
+  <script src="/site/shared.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -127,13 +127,13 @@
           <h2>Installation and USB setup</h2>
           <dl>
           <dt>The installer can’t reach GitHub</dt><dd>Check the server’s internet connection. If GitHub is limiting downloads, wait and try again or use the <a href="https://github.com/JustASquirrelinAround/PowerAcorn/blob/main/INSTALL.md#get-the-installer">manual download</a>.</dd>
-          <dt>The page won’t open</dt><dd>Use the printed HTTPS address. Check that the server is reachable and its firewall allows TCP port 443 from your network.</dd>
+          <dt>The page won’t open</dt><dd>Use the printed HTTPS address. Make sure you’re on the same network as the server. If the server has a firewall, allow HTTPS connections from your network.</dd>
           <dt>Setup stopped partway through</dt><dd>Open <strong>UPS devices → Add a UPS → Review recovery</strong>. Keep the USB cables connected while you review the change.</dd>
           <dt>I’m monitoring more than one UPS</dt><dd>Follow the server’s power cord to its UPS. Check that it matches the power source in <strong>Shutdown → This server</strong>. Selecting another UPS on the monitor doesn’t change server protection.</dd>
           <dt>USB setup reports a permissions error</dt><dd>Open <strong>Fix USB permissions</strong>. Reconnect only the USB data cable. Leave the power cables in place.</dd>
           <dt>The UPS is online but server protection is off</dt><dd>Open <strong>Shutdown → This server</strong>. Reading the UPS and configuring native shutdown are separate steps.</dd>
           <dt>A shutdown result is uncertain</dt><dd>Check the device directly. PowerAcorn won’t repeat a command that may have reached the device during the same outage.</dd>
-          <dt>An upgrade stopped</dt><dd>Save any backup path the installer prints. Check the rollback message and service status before retrying. Leave the installed generation record in place.</dd>
+          <dt>An upgrade stopped</dt><dd>Save any backup path the installer prints. Check the rollback message and service status before retrying. Keep the existing installation files in place.</dd>
           </dl>
           <p>For a support request, open <strong>Troubleshooting → Download diagnostics summary</strong>. Review the file for identifying information before sharing it.</p>
         </section>
@@ -142,7 +142,7 @@
           <p>Open a terminal on the PowerAcorn server, either locally or over SSH. Leave the PowerAcorn web service running. Run this command with a Linux administrator account.</p>
           <div>
             <div class="command">
-              <code tabindex="0">sudo poweracorn reset-password</code>
+              <code>sudo poweracorn reset-password</code>
               <button hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
             </div>
             <div role="status" class="message"></div>
@@ -151,20 +151,27 @@
         </section>
         <section id="ssh">
           <h2>SSH login or shutdown failed</h2>
-          <p>Use <strong>Test connection</strong> on the saved device. If login fails, check the IP address, SSH port and device account. If the host key changed, confirm the fingerprint directly on the device before trusting the new key.</p>
-          <p>If login works but the command check fails, check the command path and the account’s shutdown permissions. On Linux, a command that starts with <code>sudo -n</code> fails when sudo asks for a password. If the device accepts the SSH password for sudo, enable <strong>Use the saved SSH password for sudo</strong> and test the connection again.</p>
-          <p><strong>Shutdown command accepted</strong> means the remote command returned successfully. Check the device itself to see whether it finished powering off. Losing a network connection can look the same as a shutdown.</p>
+          <p>Choose <strong>Test connection</strong> on the saved device. If login fails, check the IP address, port and username. Use the device password, not the PowerAcorn administrator password.</p>
+          <p>If the device’s identity has changed, verify its fingerprint on the device before accepting the change. This code lets PowerAcorn check that it’s talking to the same device.</p>
+          <p>If login works but the permission check fails, check that the account can shut down the device. If it needs your login password for administrator commands, select <strong>Use the saved SSH password for sudo</strong> and test again.</p>
+          <p><strong>Shutdown command accepted</strong> means the device reported that the command ran successfully. Check the device itself to see whether it finished powering off. A network failure can also stop a device from responding.</p>
           <p><a href="/ssh/">Check the settings for your device</a> · <a href="/shutdown-timing/">Review shutdown timing</a></p>
           <a class="guide-screen" href="/screenshots/history-shutdowns.png">
-            <img src="/screenshots/history-shutdowns.png" width="1280" height="913" loading="lazy" alt="PowerAcorn’s log of SSH shutdown commands and their results">
+            <span class="screen-crop" style="--source:1280;--x:264;--y:324;--w:976;--h:346;--phone-x:636;--phone-y:324;--phone-w:430;--phone-h:346">
+              <img src="/screenshots/history-shutdowns.png" width="1280" height="913" loading="lazy" alt="An unconfirmed shutdown and an accepted command">
+            </span>
+            <span class="screen-link"><svg aria-hidden="true"><use href="#expand"/></svg>View full screenshot</span>
           </a>
         </section>
         <section id="online">
           <h2>Is the device back online?</h2>
-          <p>Sign in, select a UPS on <strong>UPS monitor</strong> and look under <strong>Protected devices</strong>. Each SSH device with automatic shutdown enabled shows its threshold, network status and last reply. <strong>History</strong> records when devices stop responding and come back.</p>
-          <p>PowerAcorn pings every 30 seconds on utility power and every 10 seconds on battery, for five minutes after power returns and briefly after a shutdown request. If the device blocks ping, PowerAcorn occasionally checks its SSH port without signing in. That can appear in the device’s logs. On steady power these checks can be up to 15 minutes apart. On battery they pause until PowerAcorn sends that device’s shutdown request. They resume when utility power returns, even if the threshold was never reached.</p>
-          <p>Only <strong>Online</strong> and <strong>Back online</strong> count toward the reachable total. After 45 seconds, <strong>Last seen</strong> tells you how old a successful reply is while the next port check waits. <strong>Unknown</strong> means there’s no reliable current result. Three completed checks without a reply mean <strong>Unreachable</strong>. A skipped check never counts as a failure. Check the router or firewall before assuming a device is off. A network reply doesn’t guarantee that file shares or other services are ready.</p>
-          <p>For email, open <strong>Alerts</strong>, set up or edit email alerts and expand <strong>Email rules</strong>. Select <strong>Utility power restored</strong> to get an email when PowerAcorn sees power return, even after the server restarts during a recorded outage. You can ask for one reminder if devices are still unreachable after power returns (5 minutes by default, adjustable from 1 to 120) and a separate message when all protected devices on that UPS respond.</p>
+          <p>Sign in, select the UPS on <strong>UPS monitor</strong> and look under <strong>Protected devices</strong>.</p>
+          <ul>
+            <li><strong>Online</strong> or <strong>Back online</strong> means the device answered. It may still be starting services such as file sharing.</li>
+            <li><strong>Last seen</strong> shows the last successful check. <strong>Unknown</strong> means PowerAcorn can’t confirm the current status.</li>
+            <li><strong>Unreachable</strong> means the device hasn’t answered. Check the router, network cable and firewall before assuming it’s off.</li>
+          </ul>
+          <p>For an email when the power comes back, open <strong>Alerts → Email rules</strong> and select <strong>Utility power restored</strong>. You can also ask for a reminder if any devices stay unreachable.</p>
         </section>
       </div>
     </div>

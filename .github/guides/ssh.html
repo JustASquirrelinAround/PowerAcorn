@@ -1,5 +1,15 @@
 <section id="setup">
   <h2>Add a device</h2>
+  <details class="glossary">
+    <summary>Words used here</summary>
+    <dl>
+      <dt>UPS</dt><dd>An uninterruptible power supply. Its battery keeps equipment running when the power goes out.</dd>
+      <dt>NUT</dt><dd>Network UPS Tools, the software that reads your UPS and can shut down the Linux server.</dd>
+      <dt>SSH</dt><dd>Secure Shell, the encrypted connection PowerAcorn uses to sign in to another device and send the shutdown command.</dd>
+      <dt>Fingerprint</dt><dd>A short code that identifies a device’s SSH key. If it changes, check that you’re still connecting to the right device.</dd>
+      <dt>sudo</dt><dd>A way to run a command with administrator permissions. Some devices ask for your login password again.</dd>
+    </dl>
+  </details>
   {{INSTALL:Add a device over SSH}}
   $devices
 </section>
